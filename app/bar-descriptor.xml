@@ -74,6 +74,23 @@
         </filter>
     </invoke-target>
 
+    <!-- music.youtube.com links opened from other apps: main.qml's openLink() (a song plays, a page opens on
+         Search). Only YouTube Music's host: www.youtube.com and youtu.be stay the Tube app's. -->
+    <invoke-target id="com.zsavajji.bbmusic.open">
+        <invoke-target-type>application</invoke-target-type>
+        <invoke-target-name>BBMusic</invoke-target-name>
+        <entry-point-id>BBMusic</entry-point-id>
+        <icon>
+            <image>icon.png</image>
+        </icon>
+        <filter>
+            <action>bb.action.OPEN</action>
+            <action>bb.action.VIEW</action>
+            <mime-type>*</mime-type>
+            <property var="uris" value="http://music.youtube.com,https://music.youtube.com"/>
+        </filter>
+    </invoke-target>
+
     <!-- The QML: app/native/assets. -->
     <asset path="assets">assets</asset>
     <!-- The translations, compiled by scripts/build-app.sh: app/native/qm. -->

@@ -17,7 +17,7 @@ QMAKE_CXXFLAGS -= -fstack-protector-all
 QMAKE_LFLAGS += -Wl,-Bsymbolic
 
 SOURCES += src/main.cpp src/EngineLink.cpp src/PlayerState.cpp src/Thumbs.cpp src/TubeSignIn.cpp src/SignInCard.cpp
-HEADERS += src/EngineLink.h src/PlayerState.h src/Thumbs.h src/TubeSignIn.h src/SignInCard.h src/UiLog.h
+HEADERS += src/EngineLink.h src/PlayerState.h src/Thumbs.h src/TubeSignIn.h src/SignInCard.h src/Links.h src/UiLog.h
 
 DESTDIR = app
 OBJECTS_DIR = obj

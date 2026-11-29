@@ -142,6 +142,12 @@ Page {
         }
     }
 
+    // A search link (main.qml's openLink()): the words in the field, and their results.
+    function searchFor(text) {
+        field.text = text;
+        runSearch(text);
+    }
+
     function runSearch(text) {
         text = text.replace(/^\s+|\s+$/g, "");
         if (text == "") {

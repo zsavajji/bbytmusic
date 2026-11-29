@@ -762,76 +762,76 @@
         <translation>Plus</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="161"/>
+        <location filename="../assets/SearchPage.qml" line="167"/>
         <source>The engine is not connected.</source>
         <translation>Le moteur n&apos;est pas connecté.</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="257"/>
+        <location filename="../assets/SearchPage.qml" line="263"/>
         <source>Search</source>
         <translation>Recherche</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="274"/>
+        <location filename="../assets/SearchPage.qml" line="280"/>
         <source>All</source>
         <translation>Tout</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="279"/>
+        <location filename="../assets/SearchPage.qml" line="285"/>
         <source>Songs</source>
         <translation>Titres</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="283"/>
+        <location filename="../assets/SearchPage.qml" line="289"/>
         <source>Artists</source>
         <translation>Artistes</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="287"/>
+        <location filename="../assets/SearchPage.qml" line="293"/>
         <source>Podcasts</source>
         <translation>Podcasts</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="304"/>
+        <location filename="../assets/SearchPage.qml" line="310"/>
         <source>No results.</source>
         <translation>Aucun résultat.</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="313"/>
+        <location filename="../assets/SearchPage.qml" line="319"/>
         <source>The search could not be done.</source>
         <translation>La recherche a échoué.</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="317"/>
+        <location filename="../assets/SearchPage.qml" line="323"/>
         <source>Retry</source>
         <translation>Réessayer</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="399"/>
-        <location filename="../assets/SearchPage.qml" line="443"/>
+        <location filename="../assets/SearchPage.qml" line="405"/>
+        <location filename="../assets/SearchPage.qml" line="449"/>
         <source>Play Next</source>
         <extracomment>puts the song right after the one playing</extracomment>
         <translation>Lire ensuite</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="406"/>
-        <location filename="../assets/SearchPage.qml" line="450"/>
+        <location filename="../assets/SearchPage.qml" line="412"/>
+        <location filename="../assets/SearchPage.qml" line="456"/>
         <source>Add to Queue</source>
         <translation>Ajouter à la file d&apos;attente</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="413"/>
-        <location filename="../assets/SearchPage.qml" line="457"/>
+        <location filename="../assets/SearchPage.qml" line="419"/>
+        <location filename="../assets/SearchPage.qml" line="463"/>
         <source>Add to Favorites</source>
         <translation>Ajouter aux favoris</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="420"/>
+        <location filename="../assets/SearchPage.qml" line="426"/>
         <source>View Album</source>
         <translation>Voir l&apos;album</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="464"/>
+        <location filename="../assets/SearchPage.qml" line="470"/>
         <source>View Podcast</source>
         <translation>Voir le podcast</translation>
     </message>
@@ -1285,29 +1285,29 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../assets/main.qml" line="74"/>
+        <location filename="../assets/main.qml" line="123"/>
         <source>Stop</source>
         <extracomment>verb, stops playback</extracomment>
         <translation>Arrêter</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="82"/>
+        <location filename="../assets/main.qml" line="131"/>
         <source>About</source>
         <extracomment>menu item, opens the page about the app</extracomment>
         <translation>À propos</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="96"/>
+        <location filename="../assets/main.qml" line="145"/>
         <source>Home</source>
         <translation>Accueil</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="111"/>
+        <location filename="../assets/main.qml" line="160"/>
         <source>Search</source>
         <translation>Recherche</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="131"/>
+        <location filename="../assets/main.qml" line="180"/>
         <source>Queue</source>
         <translation>File d&apos;attente</translation>
     </message>
@@ -1316,37 +1316,37 @@
         <translation type="obsolete">Lecture en cours</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="146"/>
+        <location filename="../assets/main.qml" line="195"/>
         <source>My library</source>
         <translation>Ma bibliothèque</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="173"/>
+        <location filename="../assets/main.qml" line="232"/>
         <source>Sign in to YouTube first, in Settings.</source>
         <translation>Connectez-vous d&apos;abord à YouTube, dans les Paramètres.</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="174"/>
+        <location filename="../assets/main.qml" line="233"/>
         <source>YouTube Music: %1</source>
         <translation>YouTube Music : %1</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="181"/>
+        <location filename="../assets/main.qml" line="240"/>
         <source>Added to Favorites</source>
         <translation>Ajouté aux favoris</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="184"/>
+        <location filename="../assets/main.qml" line="243"/>
         <source>Removed from Favorites</source>
         <translation>Retiré des favoris</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="190"/>
+        <location filename="../assets/main.qml" line="249"/>
         <source>Skipped a non-music part.</source>
         <translation>Partie non musicale ignorée.</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="190"/>
+        <location filename="../assets/main.qml" line="249"/>
         <source>Skipped: %1.</source>
         <translation>Ignoré : %1.</translation>
     </message>

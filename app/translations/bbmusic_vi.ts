@@ -759,76 +759,76 @@
         <translation>Thêm</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="161"/>
+        <location filename="../assets/SearchPage.qml" line="167"/>
         <source>The engine is not connected.</source>
         <translation>Engine chưa được kết nối.</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="257"/>
+        <location filename="../assets/SearchPage.qml" line="263"/>
         <source>Search</source>
         <translation>Tìm kiếm</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="274"/>
+        <location filename="../assets/SearchPage.qml" line="280"/>
         <source>All</source>
         <translation>Tất cả</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="279"/>
+        <location filename="../assets/SearchPage.qml" line="285"/>
         <source>Songs</source>
         <translation>Bài hát</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="283"/>
+        <location filename="../assets/SearchPage.qml" line="289"/>
         <source>Artists</source>
         <translation>Nghệ sĩ</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="287"/>
+        <location filename="../assets/SearchPage.qml" line="293"/>
         <source>Podcasts</source>
         <translation>Podcast</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="304"/>
+        <location filename="../assets/SearchPage.qml" line="310"/>
         <source>No results.</source>
         <translation>Không có kết quả.</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="313"/>
+        <location filename="../assets/SearchPage.qml" line="319"/>
         <source>The search could not be done.</source>
         <translation>Không thể thực hiện tìm kiếm.</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="317"/>
+        <location filename="../assets/SearchPage.qml" line="323"/>
         <source>Retry</source>
         <translation>Thử lại</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="399"/>
-        <location filename="../assets/SearchPage.qml" line="443"/>
+        <location filename="../assets/SearchPage.qml" line="405"/>
+        <location filename="../assets/SearchPage.qml" line="449"/>
         <source>Play Next</source>
         <extracomment>puts the song right after the one playing</extracomment>
         <translation>Phát tiếp theo</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="406"/>
-        <location filename="../assets/SearchPage.qml" line="450"/>
+        <location filename="../assets/SearchPage.qml" line="412"/>
+        <location filename="../assets/SearchPage.qml" line="456"/>
         <source>Add to Queue</source>
         <translation>Thêm vào danh sách chờ</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="413"/>
-        <location filename="../assets/SearchPage.qml" line="457"/>
+        <location filename="../assets/SearchPage.qml" line="419"/>
+        <location filename="../assets/SearchPage.qml" line="463"/>
         <source>Add to Favorites</source>
         <translation>Thêm vào mục yêu thích</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="420"/>
+        <location filename="../assets/SearchPage.qml" line="426"/>
         <source>View Album</source>
         <translation>Xem album</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="464"/>
+        <location filename="../assets/SearchPage.qml" line="470"/>
         <source>View Podcast</source>
         <translation>Xem podcast</translation>
     </message>
@@ -1282,29 +1282,29 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../assets/main.qml" line="74"/>
+        <location filename="../assets/main.qml" line="123"/>
         <source>Stop</source>
         <extracomment>verb, stops playback</extracomment>
         <translation>Dừng</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="82"/>
+        <location filename="../assets/main.qml" line="131"/>
         <source>About</source>
         <extracomment>menu item, opens the page about the app</extracomment>
         <translation>Giới thiệu</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="96"/>
+        <location filename="../assets/main.qml" line="145"/>
         <source>Home</source>
         <translation>Trang chủ</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="111"/>
+        <location filename="../assets/main.qml" line="160"/>
         <source>Search</source>
         <translation>Tìm kiếm</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="131"/>
+        <location filename="../assets/main.qml" line="180"/>
         <source>Queue</source>
         <translation>Danh sách chờ</translation>
     </message>
@@ -1313,37 +1313,37 @@
         <translation type="obsolete">Đang phát</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="146"/>
+        <location filename="../assets/main.qml" line="195"/>
         <source>My library</source>
         <translation>Thư viện của tôi</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="173"/>
+        <location filename="../assets/main.qml" line="232"/>
         <source>Sign in to YouTube first, in Settings.</source>
         <translation>Hãy đăng nhập YouTube trước, trong Cài đặt.</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="174"/>
+        <location filename="../assets/main.qml" line="233"/>
         <source>YouTube Music: %1</source>
         <translation>YouTube Music: %1</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="181"/>
+        <location filename="../assets/main.qml" line="240"/>
         <source>Added to Favorites</source>
         <translation>Đã thêm vào mục yêu thích</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="184"/>
+        <location filename="../assets/main.qml" line="243"/>
         <source>Removed from Favorites</source>
         <translation>Đã xóa khỏi mục yêu thích</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="190"/>
+        <location filename="../assets/main.qml" line="249"/>
         <source>Skipped a non-music part.</source>
         <translation>Đã bỏ qua một đoạn không phải nhạc.</translation>
     </message>
     <message>
-        <location filename="../assets/main.qml" line="190"/>
+        <location filename="../assets/main.qml" line="249"/>
         <source>Skipped: %1.</source>
         <translation>Đã bỏ qua: %1.</translation>
     </message>

@@ -13,6 +13,7 @@
 #include <QtDeclarative>
 
 #include "EngineLink.h"
+#include "Links.h"
 #include "PlayerState.h"
 #include "SignInCard.h"
 #include "Thumbs.h"
@@ -68,6 +69,7 @@ Q_DECL_EXPORT int main(int argc, char **argv)
     PlayerState player(&app);
     Thumbs thumbs(&engine, &app);
     TubeSignIn tube(&engine, &app);
+    Links links(&app);
     // Made here: QML can only make a DisplayInfo for the primary display (docs/plan/docked.md).
     bb::device::DisplayInfo externalDisplay(bb::device::DisplayInfo::secondaryDisplayId(), &app);
     QObject::connect(&engine, SIGNAL(event(QString,QVariantMap)),
@@ -89,6 +91,7 @@ Q_DECL_EXPORT int main(int argc, char **argv)
     document->setContextProperty("player", &player);
     document->setContextProperty("thumbs", &thumbs);
     document->setContextProperty("tube", &tube);
+    document->setContextProperty("links", &links);
     document->setContextProperty("externalDisplay", &externalDisplay);
     if (card)
         document->setContextProperty("card", card);

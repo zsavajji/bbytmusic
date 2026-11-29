@@ -2,6 +2,7 @@ import bb.cascades 1.4
 import bb.system 1.2
 import bbmusic 1.0
 import "quiet.js" as Quiet
+import "links.js" as Links
 
 // The root. The tabs sit on the action bar (the user, 2026-11-14: with them in the tab menu the
 // bar of a tab's first page was all but empty), and there are four, Home, Search, Queue and My
@@ -19,6 +20,51 @@ TabbedPane {
     showTabsOnActionBar: true
     property variant dockPage       // docked mode's page while it is up (DockPage.qml)
     property bool dockAuto: false   // it opened by itself, for a display: it closes by itself too
+    property variant pendingLink    // a link (links.js) waiting for the engine or for docked mode to close
+    property string linkInfoId: ""  // the info asked for a song's link, played when it comes
+
+    // A music.youtube.com link opened with BBMusic (src/Links.h): a song plays with its radio, an
+    // album, playlist, show, artist or search opens on Search.
+    function openLink(link) {
+        if (! link) {
+            return;
+        }
+        pendingLink = link;
+        if (! engine.connected) {
+            return;     // the engine is still waking: its connection comes back here
+        }
+        if (link.kind == "song") {
+            pendingLink = undefined;
+            linkInfoId = engine.request("info", {
+                "id": link.id
+            });
+            return;
+        }
+        if (dockPage) {
+            dockPage.leave();   // dockClosed() comes back here
+            return;
+        }
+        pendingLink = undefined;
+        // Now Playing on screen: it leaves, then pushes the page on its own tab (its album and artist buttons' way).
+        var s = Application.scene;
+        if (s && s.openAlbum && link.kind == "album") {
+            s.openAlbum(link.id);
+            return;
+        }
+        if (s && s.openArtist && link.kind == "artist") {
+            s.openArtist(link.id);
+            return;
+        }
+        if (s && s.leave) {
+            s.leave();
+        }
+        activeTab = searchTab;
+        if (link.kind == "search") {
+            searchPage.searchFor(link.id);
+        } else {
+            searchPage.open(link);
+        }
+    }
 
     // Docked mode for an external display (docs/plan/docked.md). `auto`: opened for a display, so
     // the display going away closes it.
@@ -41,6 +87,9 @@ TabbedPane {
         if (p == dockPage) {
             dockPage = undefined;
             dockAuto = false;
+            if (pendingLink) {
+                openLink(pendingLink);
+            }
         }
     }
 
@@ -164,6 +213,16 @@ TabbedPane {
         }
         // Every failed command and every track that could not be played: one toast, here.
         engine.reply.connect(function (id, ok, result, code, message) {
+            if (id != "" && id == root.linkInfoId) {
+                root.linkInfoId = "";
+                if (ok) {
+                    engine.request("play", {
+                        "items": [result],
+                        "index": 0,
+                        "radio": result.kind != "episode"
+                    });
+                }
+            }
             // Not for a dropped link: the bar at the top of each page says that. Nor for a request
             // whose page shows the failure itself (Quiet).
             var own = Quiet.take(id);
@@ -189,6 +248,14 @@ TabbedPane {
             if (name == "skipped") {
                 errorToast.body = fields.category == "music_offtopic" ? qsTr("Skipped a non-music part.") : qsTr("Skipped: %1.").arg(fields.category);
                 errorToast.show();
+            }
+        });
+        links.opened.connect(function (url) {
+            root.openLink(Links.parse(url));
+        });
+        engine.connectedChanged.connect(function () {
+            if (engine.connected && root.pendingLink) {
+                root.openLink(root.pendingLink);
             }
         });
         externalDisplay.attachedChanged.connect(function (on) {
