@@ -6,3 +6,4 @@ gateapp/app/assets/test.webm
 engine/third_party/
 /app/assets/cacert.pem
 debug/
+__pycache__/
