@@ -55,6 +55,7 @@ public:
     void put_segment(const std::string &key, int index, const std::vector<uint8_t> &bytes);
 
     int64_t bytes() const;
+    int64_t kept_bytes() const;   // what the kept tracks hold
     bool has(const std::string &key) const;
     static bool valid_id(std::string_view id);   // [A-Za-z0-9_-]+: it becomes a folder name
 

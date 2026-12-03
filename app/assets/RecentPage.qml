@@ -1,5 +1,7 @@
 import bb.cascades 1.4
 import bb.system 1.2
+import bbmusic 1.0
+import "offline.js" as Offline
 
 // What was listened to, the latest first, from the engine's own history (`history`): the
 // "Recently Played" of YTMusicWP's library, with no account needed. Pushed from the top of Home.
@@ -40,9 +42,11 @@ Page {
                 sub = sub != "" ? sub + " • " + t.album : t.album;
             }
             rows.push({
+                "id": t.id,
                 "title": t.title,
                 "subtitle": sub,
                 "durationText": t.duration_s > 0 ? player.fmt(t.duration_s * 1000) : "",
+                "offline": player.isOffline(t.id),
                 "thumbUrl": t.thumb ? t.thumb : "",
                 "image": art(t.thumb)
             });
@@ -52,6 +56,11 @@ Page {
             rowModel.append(rows);
         }
         asked = true;
+    }
+
+    // Keeps one song on the phone (not a list): it plays with no network once it is whole.
+    function download(index) {
+        Offline.toggle(tracks[index], engine, player, notice, qsTr("Making it available offline."), qsTr("Removed from Offline."), qsTr("This song is offline with an album or playlist: remove that from Offline."));
     }
 
     function viewAlbum(index) {
@@ -85,6 +94,10 @@ Page {
         }
     }
 
+    function onOffline() {
+        Offline.refresh(rowModel, player);
+    }
+
     function onThumb(url, size, file) {
         if (size != 120) {
             return;
@@ -113,12 +126,17 @@ Page {
             thumbs.ready.disconnect(page.onThumb);
         } catch (e2) {
         }
+        try {
+            player.offlineChanged.disconnect(page.onOffline);
+        } catch (e3) {
+        }
     }
 
     onCreationCompleted: {
         engine.reply.connect(page.onReply);
         engine.event.connect(page.onEvent);
         thumbs.ready.connect(page.onThumb);
+        player.offlineChanged.connect(page.onOffline);
         page.refresh();
     }
 
@@ -204,16 +222,20 @@ Page {
                     "on": true
                 });
             }
+            function download(index) {
+                page.download(index);
+            }
             function viewAlbum(index) {
                 page.viewAlbum(index);
             }
 
             listItemComponents: ListItemComponent {
-                StandardListItem {
+                SongRow {
                     id: row
                     title: ListItemData.title
                     description: ListItemData.subtitle
                     status: ListItemData.durationText
+                    offline: ListItemData.offline ? true : false
                     imageSource: ListItemData.image
                     contextActions: [
                         ActionSet {
@@ -239,6 +261,14 @@ Page {
                                 imageSource: "asset:///images/ic_favorite.png"
                                 onTriggered: {
                                     row.ListItem.view.favorite(row.ListItem.indexPath[0]);
+                                }
+                            }
+                            ActionItem {
+                                //: verb (keeps the song on the phone for offline play), the opposite of "Remove from Offline"
+                                title: ListItemData.offline ? qsTr("Remove from Offline") : qsTr("Make Available Offline")
+                                imageSource: ListItemData.offline ? "asset:///images/ic_clear.png" : "asset:///images/ic_offline.png"
+                                onTriggered: {
+                                    row.ListItem.view.download(row.ListItem.indexPath[0]);
                                 }
                             }
                             ActionItem {

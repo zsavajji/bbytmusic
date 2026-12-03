@@ -1,7 +1,8 @@
-// The favourites through a real Engine and its socket, with no network: the downloader reads a slow
-// fake source, so shutdown must cut it short.
+// The favourites through a real Engine and its socket, with no network. A favourite is only a list
+// entry: no source is ever opened for one.
 #include <sys/stat.h>
 
+#include <atomic>
 #include <cstdlib>
 #include <memory>
 #include <thread>
@@ -20,8 +21,9 @@ using etest::parse;
 namespace {
 
 std::string g_dir;
+std::atomic<int> g_opened{0};   // sources asked for: favourites must not ask for any
 
-// A started engine on g_dir, run on a thread of its own. Every source takes 2 s per segment.
+// A started engine on g_dir, run on a thread of its own.
 struct Running {
     std::unique_ptr<Engine> e;
     std::thread t;
@@ -31,6 +33,7 @@ struct Running {
         o.version = "test";
         o.sinks = [] { return std::make_unique<NullSink>(true); };
         o.sources = [](const Track &, std::string &err) -> std::unique_ptr<Source> {
+            g_opened++;
             ptest::FileSource::Options so;
             so.delay_ms = 2000;
             so.loops = 5;
@@ -103,6 +106,10 @@ int main() {
         CHECK(l[1]["added_at"].i64() > 0);
         CHECK(l[1]["offline"].is_bool());
         CHECK(!l[1]["offline"].boolean());
+        // nothing is downloaded for a favourite: no source asked for, no favourite reported offline
+        std::this_thread::sleep_for(std::chrono::milliseconds(500));
+        CHECK_EQ(g_opened.load(), 0);
+        CHECK(c.wait_event([](Json e) { return is_ev(e, "favorite") && e["offline"].boolean(); }, 300) < 0);
 
         // not playable, or no item to add
         CHECK_EQ(parse(c.cmd("favorite", "\"item\":" + item("MPREb_1", "album") + ",\"on\":true"), d)["error"]["code"].string(), "bad_request");
@@ -111,7 +118,7 @@ int main() {
         CHECK_EQ(parse(c.cmd("favorite"), d)["error"]["code"].string(), "bad_request");
     }
 
-    {  // restarted on the same folder: the list is still there (and the downloader is cut short at the end)
+    {  // restarted on the same folder: the list is still there
         Running r;
         Client c(r.e->port());
         CHECK(c.hello(r.e->token()));
@@ -134,13 +141,15 @@ int main() {
         CHECK(c.wait_event([](Json e) { return is_ev(e, "favorite") && e["count"].i64() == 0; }, 5000, mark2) >= 0);
         CHECK(parse(c.cmd("favorites"), d)["result"]["items"].size() == 0);
         CHECK(parse(c.cmd("favorite", "\"item\":" + item("s1") + ",\"on\":true"), d)["ok"].boolean());
-    }   // the downloader is in a 2 s read: the destructor cancels it
+    }
 
     {
         Running r;
         Client c(r.e->port());
         CHECK(c.hello(r.e->token()));
         CHECK_EQ(ids(parse(c.cmd("favorites"), d)["result"]["items"]), "s1,");
+        std::this_thread::sleep_for(std::chrono::milliseconds(500));   // no download at start-up either
+        CHECK_EQ(g_opened.load(), 0);
     }
     CHECK(etest::ms_since(t0) < 20000);
     return check_done();

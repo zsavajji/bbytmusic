@@ -21,6 +21,16 @@ CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT);
     {2, R"sql(
 CREATE TABLE favorites(track_id TEXT PRIMARY KEY, added_at INTEGER, offline INTEGER NOT NULL DEFAULT 0);
 )sql"},
+    {3, R"sql(
+CREATE TABLE downloads(id TEXT PRIMARY KEY, kind TEXT, title TEXT, subtitle TEXT, thumb TEXT, added_at INTEGER);
+CREATE TABLE download_tracks(
+  download_id TEXT NOT NULL, position INTEGER NOT NULL, track_id TEXT NOT NULL,
+  offline INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(download_id, position));
+CREATE INDEX download_tracks_track ON download_tracks(track_id);
+)sql"},
+    {4, R"sql(
+ALTER TABLE downloads ADD COLUMN paused INTEGER NOT NULL DEFAULT 0;
+)sql"},
 };
 
 }  // namespace

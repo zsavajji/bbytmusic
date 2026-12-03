@@ -21,10 +21,11 @@ targets="
 webm_demux|$S/media/webm_demux.cpp||65536
 webm_index|$S/stream/webm_index.cpp||16384
 ump|$S/stream/ump.cpp||4096
+m4a_tags|$S/media/m4a_tags.cpp||65536
 pb|$S/proto/pb.cpp||1024
 np_protocol|$S/platform/np_protocol.cpp $JSON||1024
 player_response|$S/stream/resolve.cpp $S/stream/clients.cpp $S/net/http.cpp $S/util/log.cpp $JSON|-lcurl|65536
-innertube_json|$S/innertube/search.cpp $S/innertube/next.cpp $S/innertube/items.cpp $S/innertube/client.cpp $S/net/http.cpp $S/util/log.cpp $JSON|-lcurl|65536
+innertube_json|$S/innertube/search.cpp $S/innertube/browse.cpp $S/innertube/next.cpp $S/innertube/items.cpp $S/innertube/client.cpp $S/net/http.cpp $S/util/log.cpp $JSON|-lcurl|65536
 "
 
 # yyjson is C: compile it once, without the sanitizers' fuzzing instrumentation getting in the way
@@ -64,6 +65,7 @@ echo "$targets" | while IFS='|' read -r name srcs libs maxlen; do
 		printf 'msg::track\ndat::sendData\n' > $d/s4 ;;
 	player_response) prefixed $name '\000' $F/stream/player_visionos.json; prefixed $name '\001' $F/stream/player_visionos.json ;;
 	innertube_json) seed $name $F/innertube/*.json ;;
+	m4a_tags) prefixed $name '\001' $F/media/sine_frag_2s.m4a; prefixed $name '\007' $F/media/sine_frag_2s.m4a ;;
 	esac
 	mkdir -p "$B/corpus/$name"
 	log=$B/$name.log

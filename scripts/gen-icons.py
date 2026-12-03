@@ -159,6 +159,10 @@ ICONS = {
     # A screen on a stand: docked mode, for a TV.
     "ic_tv": any_of(minus(rrect(0.12, 0.18, 0.88, 0.68, 0.07), rrect(0.12 + W, 0.18 + W, 0.88 - W, 0.68 - W, 0.03)),
                     seg(0.50, 0.68, 0.50, 0.80, W), seg(0.32, 0.82, 0.68, 0.82, W)),
+    # An arrow down onto a line: a download, kept on the phone.
+    # ic_offline.png is not drawn here: "offline" by Sentya Irma, Noun Project (CC BY 3.0, credited in AboutSheet),
+    # rendered white at 81 px with ImageMagick (strokes dilated by 3 px at 324 px, then scaled down).
+    "ic_download": any_of(seg(0.50, 0.16, 0.50, 0.54, W), head(0.50, 0.54, "d", 0.15), seg(0.20, 0.84, 0.80, 0.84, W)),
     "ic_library": any_of(rect(0.18, 0.22, 0.30, 0.80), rect(0.37, 0.22, 0.49, 0.80), seg(0.60, 0.28, 0.76, 0.76, 0.11)),
 }
 

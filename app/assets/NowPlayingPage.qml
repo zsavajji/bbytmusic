@@ -1,5 +1,6 @@
 import bb.cascades 1.4
 import bb.system 1.2
+import bbmusic 1.0
 import "quiet.js" as Quiet
 
 // Now Playing, laid out as the stock BB10 player (measured from its screenshots on the Q10):
@@ -36,6 +37,19 @@ Page {
     property string likeSetReq: ""
     property bool liked: false      // on YouTube, for the signed-in account
     property string likeId: ""      // the track the flag is for
+    property bool downloaded: false // the track is a download of its own (a song download, not an album's)
+    property bool fetching: false   // that download is not whole yet: its action stops it
+    property string dlId: ""        // the track the flag is for
+    property string dlReq: ""
+    property string dlSetReq: ""
+    property string saveReq: ""         // Download or Stop Download (save to Music) in flight
+    property bool saving: false         // the track is being saved to Music: the action then stops it
+    property string savedReq: ""        // the question of whether its file is in Music, in flight
+    property string savedId: ""         // the track the answer is for
+    property int savedCount: -1         // 1 when the track's file is in Music (-1: not known yet)
+    property string checkReq: ""        // the fresh `saved` a tap on Download asks before it decides, in flight
+    property variant checkItem          // the track that tap was on, saved if the user confirms
+    property int saveTotal: 0
     property bool signedIn: false
     property string accountReq: ""
     property bool lyricsOn: false   // stays on from song to song while this page lives
@@ -44,6 +58,14 @@ Page {
     // The page asks the engine nothing until it has risen (the user, 2026-11-28: "the ui is
     // unrelated to that and can come up"); Favorite and Like wait for their answers, disabled.
     property bool risen: false
+    // Swipe down to close (the user, 2026-12-03). Cascades has no swipe handler: the body's
+    // touchCapture follows the finger. A swipe starts above the artwork, or on the artwork while the
+    // lyrics are off and above the scrubber: the lyrics scroll and the scrubber seeks as before.
+    property double artTop: 0       // the artwork's top in the body, which starts at the window's top
+    property double scrubTop: 0     // the scrubber strip's top in the artwork
+    property double swipeY: -1      // where the finger came down, -1: no swipe
+    property double swipeX: 0
+    property double swipeDy: 0      // how far down it has followed the finger
 
     function toggleFavorite() {
         if (! player.track.id)
@@ -126,6 +148,76 @@ Page {
         });
     }
 
+    // Asks whether the track now playing has a download of its own; the id guard makes repeated
+    // calls free. (The icon beside the album is for any downloaded track: player.offline.)
+    function askDownload() {
+        var id = player.track.id;
+        if (! page.risen || ! id || id == page.dlId) {
+            return;
+        }
+        page.dlId = id;
+        page.downloaded = false;
+        page.fetching = false;
+        page.dlReq = engine.request("download", {
+            "id": id
+        });
+    }
+
+    // Asks whether the track now playing is in Music already; the id guard makes repeated calls free,
+    // `again` skips it (a save of the track just ended). The last answer asked for is the one that counts.
+    function askSaved(again) {
+        var id = player.track.id;
+        if (! page.risen || ! id || (id == page.savedId && ! again)) {
+            return;
+        }
+        if (id != page.savedId) {
+            page.savedCount = -1;
+            page.saveTotal = 0;
+            page.saving = false;
+        }
+        page.savedId = id;
+        page.savedReq = engine.request("saved", {
+            "item": player.track
+        });
+    }
+
+    // A tap on Download, with the fresh answer: not in Music, save; it is, say so.
+    function decideSave(saved, total) {
+        if (total > 0 && saved >= total) {
+            notice.body = qsTr("This song is already in Music.");
+            notice.show();
+        } else {
+            startSave();
+        }
+    }
+
+    function startSave() {
+        saveReq = engine.request("save", {
+            "item": checkItem
+        });
+    }
+
+    function toggleDownload() {
+        if (! player.track.id || page.dlId != player.track.id) {
+            return;
+        }
+        if (player.offline && ! page.downloaded) {
+            // held only by an album or playlist: nothing to remove here
+            notice.body = qsTr("This song is offline with an album or playlist: remove that from Offline.");
+            notice.show();
+        } else if (page.downloaded) {
+            page.dlSetReq = engine.request("download", {
+                "id": player.track.id,
+                "on": false
+            });
+        } else {
+            page.dlSetReq = engine.request("download", {
+                "item": player.track,
+                "on": true
+            });
+        }
+    }
+
     // Asks YouTube whether the account likes the track now playing; nothing to ask when signed out.
     function askLike() {
         var id = player.track.id;
@@ -143,6 +235,8 @@ Page {
         refreshArt();
         sync();
         askFavorite();
+        askDownload();
+        askSaved(false);
         askLike();
         askLyrics();
     }
@@ -177,6 +271,44 @@ Page {
         } else if (id == page.favReq) {
             page.favReq = "";
             page.favorite = ok && result.on && result.id == page.favId;
+        } else if (id == page.dlReq) {
+            page.dlReq = "";
+            page.downloaded = ok && result.on && result.id == page.dlId;
+            page.fetching = page.downloaded && result.offline < result.total;
+        } else if (id == page.saveReq) {
+            page.saveReq = "";
+            if (ok && result.total !== undefined) {      // the start's answer; a stop's has `stopped`
+                page.saving = result.id == player.track.id;
+                notice.body = qsTr("Downloading %n song(s) to Music.", "", result.total);
+                notice.show();
+            } else if (ok && ! result.stopped) {         // nothing was saving
+                page.saving = false;
+            }
+        } else if (id == page.savedReq) {
+            page.savedReq = "";
+            if (ok && result.id == page.savedId) {
+                page.savedCount = result.saved;
+                page.saveTotal = result.total;
+            }
+        } else if (id == page.checkReq) {
+            page.checkReq = "";
+            if (ok) {
+                if (result.id == page.savedId) {
+                    page.savedCount = result.saved;
+                    page.saveTotal = result.total;
+                }
+                page.decideSave(result.saved, result.total);
+            }
+        } else if (id == page.dlSetReq) {
+            page.dlSetReq = "";
+            if (ok) {
+                if (result.id == page.dlId) {
+                    page.downloaded = result.on;
+                    page.fetching = result.on && result.offline < result.total;
+                }
+                notice.body = result.on ? qsTr("Making it available offline.") : qsTr("Removed from Offline.");
+                notice.show();
+            }
         } else if (id == page.accountReq) {
             page.accountReq = "";
             page.signedIn = ok && result.state == "in";
@@ -201,6 +333,12 @@ Page {
     function onEvent(name, fields) {
         if (name == "favorite" && fields.id == page.favId) {
             page.favorite = fields.on;
+        } else if (name == "download" && fields.id == page.dlId) {
+            page.downloaded = fields.on;
+            page.fetching = fields.on && fields.offline < fields.total;
+        } else if (name == "save" && fields.id == player.track.id && fields.done + fields.failed >= fields.total) {
+            page.saving = false;      // over, or stopped: the file may be in Music now
+            page.askSaved(true);
         } else if (name == "account") {
             page.signedIn = fields.state == "in";
             page.likeId = "";
@@ -211,6 +349,10 @@ Page {
             page.likeId = "";       // asked again once the account has answered
             page.favId = "";
             page.askFavorite();
+            page.dlId = "";
+            page.askDownload();
+            page.savedId = "";
+            page.askSaved(false);
             page.lyricsFor = "";    // the engine may have restarted: ask again
             page.askLyrics();
         }
@@ -284,6 +426,18 @@ Page {
         backScene = Application.scene;
         Application.scene = page;
         riseIn.play();
+    }
+
+    // The end of a swipe down: it closes the page, or the page springs back.
+    function endSwipe(close) {
+        swipeStill.stop();
+        page.swipeY = -1;
+        page.swipeDy = 0;
+        if (close) {
+            page.leave();     // sinks on from where the finger left it
+        } else {
+            body.translationY = 0;
+        }
     }
 
     // Close: the content sinks and fades, then the tabs are back.
@@ -489,6 +643,38 @@ Page {
             }
         },
         ActionItem {
+            // A download of this song alone, apart from any album's: it says what a tap will do. Stop
+            // and Remove send the same request: a download stopped is removed.
+            title: ! page.downloaded && ! player.offline ? qsTr("Make Available Offline") : ! page.downloaded ? qsTr("Remove from Offline") : page.fetching ? qsTr("Stop Download") : qsTr("Remove from Offline")
+            imageSource: "asset:///images/ic_offline.png"
+            enabled: page.dlId != "" && page.dlReq == "" && page.dlSetReq == ""
+            ActionBar.placement: ActionBarPlacement.InOverflow
+            onTriggered: {
+                page.toggleDownload();
+            }
+        },
+        ActionItem {
+            property bool all: page.savedCount >= 0 && page.saveTotal > 0 && page.savedCount >= page.saveTotal   // the file is in Music
+            //: copies the song into the phone's Music folder: Download, Stop Download (stops that copy), Downloaded (the song is there)
+            title: page.saving ? qsTr("Stop Download") : all ? qsTr("Downloaded") : qsTr("Download")
+            imageSource: "asset:///images/ic_download.png"
+            enabled: player.track.id != undefined && player.track.id != "" && page.saveReq == "" && page.checkReq == ""
+            ActionBar.placement: ActionBarPlacement.InOverflow
+            onTriggered: {
+                if (page.saving) {
+                    page.saveReq = engine.request("save", {
+                        "item": player.track,
+                        "stop": true
+                    });
+                } else {
+                    page.checkItem = player.track;
+                    page.checkReq = engine.request("saved", {
+                        "item": player.track
+                    });
+                }
+            }
+        },
+        ActionItem {
             // One action for both (the user, 2026-11-20): it says what a tap will do.
             title: page.liked ? qsTr("Remove Like on YouTube") : qsTr("Like on YouTube")
             imageSource: "asset:///images/ic_like.png"
@@ -538,9 +724,40 @@ Page {
     ]
 
     Container {
+        id: body
         layout: StackLayout {
         }
         background: Color.Black
+        onTouchCapture: {
+            if (page.leaving || ! page.risen) {
+                return;
+            }
+            if (event.touchType == TouchType.Down) {
+                var y = event.windowY;
+                page.swipeY = (y < page.artTop || (! page.lyricsOn && y < page.artTop + page.scrubTop)) ? y : -1;
+                page.swipeX = event.windowX;
+            } else if (page.swipeY >= 0) {
+                var dy = event.windowY - page.swipeY;
+                var dx = Math.abs(event.windowX - page.swipeX);
+                if (event.touchType == TouchType.Move) {
+                    // down and mostly vertical: the page follows the finger
+                    page.swipeDy = dy > 0 && dx < dy ? dy : 0;
+                    body.translationY = page.swipeDy;
+                    // A finger held down to the bottom edge sent no Up (it left the page, 1.0.3.156:
+                    // "it sticks"): past a third of the screen it closes now, and a finger that stops
+                    // with no Up is taken as let go.
+                    if (page.swipeDy > ui.du(40)) {
+                        page.endSwipe(true);
+                    } else {
+                        swipeStill.start();
+                    }
+                } else {
+                    // Up or Cancel (a finger that reaches the screen's edge ends in Cancel: the page
+                    // bounced back on long swipes in 1.0.3.156): how far it followed decides
+                    page.endSwipe(page.swipeDy > ui.du(15));
+                }
+            }
+        }
         animations: [
             ParallelAnimation {
                 id: riseIn
@@ -561,6 +778,8 @@ Page {
                     page.risen = true;
                     page.accountReq = engine.request("account", {});    // then the Like
                     page.askFavorite();
+                    page.askDownload();
+                    page.askSaved(false);
                     page.askLyrics();
                 }
             },
@@ -647,6 +866,14 @@ Page {
                     }
                 }
             }
+            // The track is on the phone (a download of its own or of a list): a mark, not a button.
+            ImageView {
+                imageSource: "asset:///images/ic_offline.png"
+                visible: player.offline
+                preferredWidth: ui.du(6)
+                preferredHeight: ui.du(6)
+                verticalAlignment: VerticalAlignment.Center
+            }
             // The lyrics take the artwork's place; lit while they are on.
             ImageButton {
                 defaultImageSource: "asset:///images/ic_lyrics.png"
@@ -702,6 +929,14 @@ Page {
         Container {
             layout: DockLayout {
             }
+            attachedObjects: [
+                LayoutUpdateHandler {
+                    id: artFrame
+                    onLayoutFrameChanged: {
+                        page.artTop = layoutFrame.y;
+                    }
+                }
+            ]
             background: Color.create("#262626")
             horizontalAlignment: HorizontalAlignment.Fill
             layoutProperties: StackLayoutProperties {
@@ -743,6 +978,7 @@ Page {
                     LayoutUpdateHandler {
                         onLayoutFrameChanged: {
                             lyricsView.bottomSpace = layoutFrame.height;
+                            page.scrubTop = layoutFrame.y;
                         }
                     }
                 ]
@@ -797,6 +1033,16 @@ Page {
     }
 
     attachedObjects: [
+        Timer {
+            id: swipeStill      // a swipe whose finger stopped and sent no Up
+            singleShot: true
+            interval: 800
+            onTimeout: {
+                if (page.swipeY >= 0) {
+                    page.endSwipe(page.swipeDy > ui.du(15));
+                }
+            }
+        },
         // albumPage, queuePage and shelfPage are the strip's (MiniPlayer.qml): a page made from a
         // definition of this one lost its context when this page was destroyed, and its first
         // script call crashed the app (1.0.1.75 on the Passport, View Album, 2026-11-27).

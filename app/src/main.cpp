@@ -15,6 +15,7 @@
 #include "EngineLink.h"
 #include "Links.h"
 #include "PlayerState.h"
+#include "SongRow.h"
 #include "SignInCard.h"
 #include "Thumbs.h"
 #include "TubeSignIn.h"
@@ -77,6 +78,8 @@ Q_DECL_EXPORT int main(int argc, char **argv)
 
     // bb.cascades has no Timer: the search page's debounce and focus use this one.
     qmlRegisterType<QTimer>("bbmusic", 1, 0, "Timer");
+    // The pages' song rows, built in C++ (SongRow.cpp).
+    qmlRegisterType<SongRow>("bbmusic", 1, 0, "SongRow");
     SignInCard *card = 0;
     if (asCard)
         card = new SignInCard(&engine, &app);

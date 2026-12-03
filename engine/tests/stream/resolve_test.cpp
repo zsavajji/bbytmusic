@@ -91,6 +91,14 @@ static void choices() {
     std::string no_cfg = player(fmt(251, false), kSabr);
     no_cfg.replace(no_cfg.find("AAEC"), 4, "");
     CHECK(!parse_player_response(no_cfg, ios, si, err));
+    // AAC to save: itag 140 alone, with a direct url; SABR is no answer
+    CHECK(parse_player_response(player(fmt(251) + "," + fmt(140)), ios, si, err, Want::Aac));
+    CHECK_EQ(si.itag, 140);
+    CHECK(!si.url.empty());
+    CHECK(!parse_player_response(player(fmt(251)), ios, si, err, Want::Aac));
+    CHECK(err.find("no AAC") != std::string::npos);
+    CHECK(!parse_player_response(player(fmt(140, false), kSabr), ios, si, err, Want::Aac));
+    CHECK(err.find("no direct url") != std::string::npos);
 }
 
 static void refusals() {

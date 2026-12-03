@@ -24,7 +24,8 @@ Page {
 
     function build() {
         var rows = [];
-        rows.push(link(qsTr("Favorites"), qsTr("Kept on the phone, play offline"), "ic_favorite.png", "favorites"));
+        rows.push(link(qsTr("Favorites"), qsTr("Your favorite songs"), "ic_favorite.png", "favorites"));
+        rows.push(link(qsTr("Offline"), qsTr("Albums, playlists and songs available offline"), "ic_offline.png", "downloads"));
         rows.push({
             "rowType": "header",
             "title": qsTr("YouTube account"),
@@ -72,14 +73,19 @@ Page {
         }
         if (target == "favorites") {
             p = favoritesPage.createObject();
+        } else if (target == "downloads") {
+            p = downloadsPage.createObject();
         } else if (target == "VLLM") {
             p = albumPage.createObject();
         } else {
             p = shelfPage.createObject();
         }
         p.navPane = navPane;
-        if (target != "favorites") {
+        if (target != "favorites" && target != "downloads") {
             p.browseId = target;
+        }
+        if (target == "favorites") {
+            p.refresh();        // the page reads its list when told to, after its properties are set
         }
         navPane.push(p);
     }
@@ -205,6 +211,10 @@ Page {
         ComponentDefinition {
             id: favoritesPage
             source: "FavoritesPage.qml"
+        },
+        ComponentDefinition {
+            id: downloadsPage
+            source: "DownloadsPage.qml"
         },
         ComponentDefinition {
             id: albumPage

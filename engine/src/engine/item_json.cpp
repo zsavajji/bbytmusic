@@ -71,6 +71,30 @@ std::string played_json(const PlayedTrack &t) {
 
 bool playable(const Item &i) { return (i.kind == "song" || i.kind == "video" || i.kind == "episode") && !i.id.empty(); }
 
+// It takes an array, so the object is written out again as one.
+bool parse_item(Json item, Item &out, std::string &why) {
+    if (!item.is_object()) {
+        why = "item: an object is required";
+        return false;
+    }
+    std::string text = "[{";
+    for (auto [k, v] : item.members()) {
+        if (!v.is_string() && !v.is_number() && !v.is_bool()) continue;
+        if (text.size() > 2) text += ",";
+        text += json_quote(k) + ":" +
+                (v.is_string() ? json_quote(v.str()) : v.is_bool() ? (v.boolean() ? "true" : "false") : std::to_string(v.i64()));
+    }
+    JsonDoc doc;
+    std::string e;
+    std::vector<Item> items;
+    if (!JsonDoc::parse(text + "}]", doc, e) || !parse_items(doc.root(), items, why)) {
+        if (why.empty()) why = "item: " + e;
+        return false;
+    }
+    out = std::move(items[0]);
+    return true;
+}
+
 bool parse_items(Json array, std::vector<Item> &out, std::string &why) {
     out.clear();
     if (!array.is_array() || array.size() == 0) {

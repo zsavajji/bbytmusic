@@ -16,8 +16,13 @@ import glob, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 IMPORTS = os.path.expanduser("~/.cache/bb10-qmllint/imports/bb")
-# Types registered from C++ (app/src/main.cpp): QTimer as Timer.
-EXTRA = {"Timer": {"signals": {"timeout"}, "props": {"interval": "", "singleShot": ""}}}
+# Types registered from C++ (app/src/main.cpp): QTimer as Timer, SongRow (app/src/SongRow.h,
+# its own signals and properties only: the pages set no handler of Control's on it).
+EXTRA = {"Timer": {"signals": {"timeout"}, "props": {"interval": "", "singleShot": ""}},
+         "SongRow": {"signals": {"titleChanged", "descriptionChanged", "statusChanged", "imageSourceChanged",
+                                 "offlineChanged", "textFormatChanged", "imageShownChanged"},
+                     "props": {"title": "", "description": "", "status": "", "imageSource": "", "offline": "",
+                               "textFormat": "", "imageShown": ""}}}
 
 
 def load_types():

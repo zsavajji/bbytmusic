@@ -1,5 +1,7 @@
 import bb.cascades 1.4
 import bb.system 1.2
+import bbmusic 1.0
+import "offline.js" as Offline
 
 // An album's page (or a playlist's: the engine's `browse` answers both alike; or a podcast show's,
 // whose rows are episodes). The cover with the title, artist, year and length scrolls away with
@@ -22,6 +24,27 @@ Page {
     property string albumArtist: ""
     property string moreReq: ""
     property int pages: 0
+    // The download of this album or playlist (not of a show), as the engine's `download` answers:
+    // `dlId` is the engine's own spelling of the id, the one its events carry.
+    property string dlId: ""
+    property bool dlOn: false
+    property int dlTotal: 0
+    property int dlOffline: 0
+    property bool dlPaused: false
+    property bool dlAsked: false     // the question was answered: the action can be used
+    property bool dlBusy: false      // a download request is in flight
+    property string dlReq: ""
+    property string dlAction: ""     // what dlReq is: ask, add, remove or refresh
+    property string saveReq: ""      // a row's Download (save to Music) in flight
+    property string listSaveReq: ""  // the whole list's Download or Stop Download in flight
+    property string savesReq: ""     // the question of which saves are running, in flight
+    property bool saving: false      // this list is being saved to Music: the action then stops it
+    property string savedReq: ""     // the question of how many of its files are in Music, in flight
+    property int savedCount: -1      // how many of the list's files are in Music (-1: not known yet)
+    property int saveTotal: 0        // of how many
+    property string checkReq: ""     // the fresh `saved` a tap on Download asks before it decides, in flight
+    property bool hasDl: false       // the actions were added to the page
+    property bool hasRefresh: false
 
     function art(url, size, none) {
         var f = url ? thumbs.file(url, size) : "";
@@ -60,10 +83,12 @@ Page {
                 }
             }
             rows.push({
+                "id": t.id,
                 "rowType": isAlbum ? "track" : (isShow ? "etrack" : "ptrack"),
                 "title": isAlbum ? (first + i + 1) + ".  " + t.title : t.title,
                 "subtitle": sub,
                 "durationText": t.duration_s > 0 ? player.fmt(t.duration_s * 1000) : "",
+                "offline": player.isOffline(t.id),
                 "thumbUrl": ! isAlbum && t.thumb ? t.thumb : "",
                 "image": isAlbum ? "" : art(t.thumb, 120, "asset:///images/art_none.png")
             });
@@ -79,6 +104,127 @@ Page {
             moreReq = engine.request("browse_more", {
                 "continuation": continuation
             });
+        }
+    }
+
+    // The line under the header: empty when this is not a download.
+    function dlText() {
+        if (! dlOn) {
+            return "";
+        }
+        if (dlOffline >= dlTotal) {
+            return qsTr("Available offline");
+        }
+        if (dlPaused) {
+            return qsTr("Paused: %1 of %2").arg(dlOffline).arg(dlTotal);
+        }
+        return qsTr("Offline: %1 of %2").arg(dlOffline).arg(dlTotal);
+    }
+
+    function dlHead() {
+        if (trackModel.size() > 0) {
+            var row = trackModel.value(0);
+            row.download = dlText();
+            trackModel.replace(0, row);
+        }
+    }
+
+    function dlSend(action, args) {
+        if (dlReq != "") {
+            return;
+        }
+        dlAction = action;
+        dlReq = engine.request("download", args);
+        dlBusy = dlReq != "";
+    }
+
+    function askDownload() {
+        dlSend("ask", {
+            "id": browseId
+        });
+    }
+
+    // The bar's action: Make Available Offline; Stop Download or Remove from Offline, which the engine
+    // takes alike (a download stopped is removed).
+    function toggleDownload() {
+        removeDownload(! dlOn);
+    }
+
+    function removeDownload(on) {
+        dlSend(on ? "add" : "remove", {
+            "id": dlId,
+            "on": on
+        });
+    }
+
+    // Reading the list again: new tracks are queued, the ones gone from it are let go.
+    function refreshDownload() {
+        dlSend("refresh", {
+            "id": dlId,
+            "on": true
+        });
+    }
+
+    function dlCounts(r) {
+        dlOn = r.on;
+        dlTotal = r.total;
+        dlOffline = r.offline;
+        dlPaused = r.paused ? true : false;
+        dlHead();
+    }
+
+    // The engine's id of this list, the one its save events carry.
+    function saveId() {
+        return dlId != "" ? dlId : browseId;
+    }
+
+    // Is this list being saved already (the page was closed and opened again), and how many of its files
+    // are in Music? The last `saved` asked is the one that counts.
+    function askSaves() {
+        if (savesReq == "") {
+            savesReq = engine.request("saves", {});
+        }
+        savedReq = engine.request("saved", {
+            "id": saveId()
+        });
+    }
+
+    // A tap on Download, with the fresh count of what is in Music: none, start; some, ask; all, say so.
+    function decideSave(saved, total) {
+        if (total > 0 && saved >= total) {
+            notice.body = qsTr("All %n song(s) are already in Music.", "", total);
+            notice.show();
+        } else if (saved > 0) {
+            saveDialog.title = qsTr("Already in Music");
+            saveDialog.body = qsTr("%1 of %2 songs are already in Music. Download the other %3?").arg(saved).arg(total).arg(total - saved);
+            saveDialog.show();
+        } else {
+            startSave();
+        }
+    }
+
+    function startSave() {
+        listSaveReq = engine.request("save", {
+            "id": saveId()
+        });
+    }
+
+    function dlReplied(result) {
+        dlId = result.id;
+        dlAsked = true;
+        dlCounts(result);
+        if (dlAction == "ask") {
+            askSaves();
+        }
+        if (dlAction == "add") {
+            notice.body = qsTr("Making %n song(s) available offline.", "", result.total);
+            notice.show();
+        } else if (dlAction == "remove") {
+            notice.body = qsTr("Removed from Offline.");
+            notice.show();
+        } else if (dlAction == "refresh") {
+            notice.body = qsTr("Offline list refreshed.");
+            notice.show();
         }
     }
 
@@ -101,6 +247,7 @@ Page {
                 "artist": albumArtist,
                 "subtitle": result.subtitle ? result.subtitle : "",
                 "second": result.second_subtitle ? result.second_subtitle : "",
+                "download": dlText(),
                 "thumbUrl": result.thumb ? result.thumb : "",
                 "image": art(result.thumb, 226, "asset:///images/art_none_large.png")
             } ];
@@ -109,6 +256,22 @@ Page {
         trackModel.append(rows);
         pages = 0;
         more(result.continuation);
+        // ActionItem has no `visible`: Download is added to the page for an album or a playlist
+        // only, Refresh for a playlist only (an album does not change).
+        if (! isShow) {
+            if (! hasDl) {
+                page.addAction(downloadAction, ActionBarPlacement.InOverflow);
+                page.addAction(saveAction, ActionBarPlacement.InOverflow);
+                hasDl = true;
+            }
+            if (! isAlbum && ! hasRefresh) {
+                page.addAction(refreshAction, ActionBarPlacement.InOverflow);
+                hasRefresh = true;
+            }
+            if (! dlAsked) {
+                askDownload();
+            }
+        }
     }
 
     function fillMore(result) {
@@ -159,6 +322,11 @@ Page {
         return copy;
     }
 
+    // Keeps one song on the phone, apart from this page's own download.
+    function downloadSong(index) {
+        Offline.toggle(tracks[index], engine, player, notice, qsTr("Making it available offline."), qsTr("Removed from Offline."), qsTr("This song is offline with an album or playlist: remove that from Offline."));
+    }
+
     function viewArtist() {
         if (! info || ! info.artist_id) {
             notice.body = qsTr("This artist has no page.");
@@ -198,7 +366,69 @@ Page {
             if (ok) {
                 page.fillMore(result);
             }
+        } else if (id == page.dlReq) {
+            page.dlReq = "";
+            page.dlBusy = false;      // main.qml shows why a request failed
+            if (ok) {
+                page.dlReplied(result);
+            }
+        } else if (id == page.saveReq) {
+            page.saveReq = "";
+            if (ok) {
+                notice.body = qsTr("Downloading %n song(s) to Music.", "", result.total);
+                notice.show();
+            }
+        } else if (id == page.listSaveReq) {
+            page.listSaveReq = "";
+            if (ok && result.total !== undefined) {      // the start's answer; a stop's has `stopped`
+                page.saving = true;
+                notice.body = qsTr("Downloading %n song(s) to Music.", "", result.total);
+                notice.show();
+            }
+        } else if (id == page.savedReq) {
+            page.savedReq = "";
+            if (ok) {
+                page.savedCount = result.saved;
+                page.saveTotal = result.total;
+            }
+        } else if (id == page.checkReq) {
+            page.checkReq = "";
+            if (ok) {
+                page.savedCount = result.saved;
+                page.saveTotal = result.total;
+                page.decideSave(result.saved, result.total);
+            }
+        } else if (id == page.savesReq) {
+            page.savesReq = "";
+            if (ok) {
+                var mine = page.saveId();
+                var found = false;
+                for (var i = 0; i < result.items.length; i ++) {
+                    if (result.items[i].id == mine) {
+                        found = true;
+                    }
+                }
+                page.saving = found;
+            }
         }
+    }
+
+    // Every change of this page's download, and each of its tracks that completes.
+    function onEvent(name, fields) {
+        if (name == "download" && page.dlId != "" && fields.id == page.dlId) {
+            page.dlCounts(fields);
+        } else if (name == "save" && page.dlAsked && fields.id == page.saveId()) {
+            page.saving = fields.done + fields.failed < fields.total;
+            if (! page.saving) {      // over, or stopped: some files are in Music now
+                page.savedReq = engine.request("saved", {
+                    "id": page.saveId()
+                });
+            }
+        }
+    }
+
+    function onOffline() {
+        Offline.refresh(trackModel, player);
     }
 
     function onThumb(url, size, file) {
@@ -215,6 +445,10 @@ Page {
     function onLink() {
         if (engine.connected && page.failed) {
             page.load();
+        } else if (engine.connected && page.hasDl && ! page.dlAsked) {
+            page.askDownload();
+        } else if (engine.connected && page.dlAsked) {
+            page.askSaves();
         }
     }
 
@@ -230,8 +464,16 @@ Page {
         } catch (e9) {
         }
         try {
+            engine.event.disconnect(page.onEvent);
+        } catch (e8) {
+        }
+        try {
             thumbs.ready.disconnect(page.onThumb);
         } catch (e1) {
+        }
+        try {
+            player.offlineChanged.disconnect(page.onOffline);
+        } catch (e7) {
         }
     }
 
@@ -241,8 +483,10 @@ Page {
 
     onCreationCompleted: {
         engine.reply.connect(page.onReply);
+        engine.event.connect(page.onEvent);
         engine.connectedChanged.connect(page.onLink);
         thumbs.ready.connect(page.onThumb);
+        player.offlineChanged.connect(page.onOffline);
         load();
     }
 
@@ -377,6 +621,14 @@ Page {
                     "on": true
                 });
             }
+            function download(indexPath) {
+                page.downloadSong(indexPath[0] - 1);
+            }
+            function save(indexPath) {
+                page.saveReq = engine.request("save", {
+                    "item": page.tracks[indexPath[0] - 1]
+                });
+            }
             function radio(indexPath) {
                 engine.request("play", {
                     "items": [ page.tracks[indexPath[0] - 1] ],
@@ -442,17 +694,25 @@ Page {
                                 textStyle.color: Color.create("#969696")
                                 topMargin: 0
                             }
+                            Label {
+                                text: ListItemData.download
+                                visible: ListItemData.download != ""
+                                textStyle.fontSize: FontSize.Small
+                                textStyle.color: Color.White
+                                topMargin: 0
+                            }
                         }
                     }
                 },
                 ListItemComponent {
                     type: "track"
-                    StandardListItem {
+                    SongRow {
                         id: track
                         title: ListItemData.title
                         description: ListItemData.subtitle
                         status: ListItemData.durationText
-                        imageSpaceReserved: false
+                        offline: ListItemData.offline ? true : false
+                        imageShown: false
                         contextActions: [
                             ActionSet {
                                 title: ListItemData.title
@@ -478,6 +738,22 @@ Page {
                                     }
                                 }
                                 ActionItem {
+                                    //: verb (keeps the song on the phone for offline play), the opposite of "Remove from Offline"
+                                    title: ListItemData.offline ? qsTr("Remove from Offline") : qsTr("Make Available Offline")
+                                    imageSource: ListItemData.offline ? "asset:///images/ic_clear.png" : "asset:///images/ic_offline.png"
+                                    onTriggered: {
+                                        track.ListItem.view.download(track.ListItem.indexPath);
+                                    }
+                                }
+                                ActionItem {
+                                    //: copies the songs into the phone's Music folder as files
+                                    title: qsTr("Download")
+                                    imageSource: "asset:///images/ic_download.png"
+                                    onTriggered: {
+                                        track.ListItem.view.save(track.ListItem.indexPath);
+                                    }
+                                }
+                                ActionItem {
                                     title: qsTr("Start Radio")
                                     imageSource: "asset:///images/ic_radio.png"
                                     onTriggered: {
@@ -490,11 +766,12 @@ Page {
                 },
                 ListItemComponent {
                     type: "etrack"
-                    StandardListItem {
+                    SongRow {
                         id: etrack
                         title: ListItemData.title
                         description: ListItemData.subtitle
                         status: ListItemData.durationText
+                        offline: ListItemData.offline ? true : false
                         imageSource: ListItemData.image
                         contextActions: [
                             ActionSet {
@@ -520,17 +797,34 @@ Page {
                                         etrack.ListItem.view.favorite(etrack.ListItem.indexPath);
                                     }
                                 }
+                                ActionItem {
+                                    //: verb (keeps the song on the phone for offline play), the opposite of "Remove from Offline"
+                                    title: ListItemData.offline ? qsTr("Remove from Offline") : qsTr("Make Available Offline")
+                                    imageSource: ListItemData.offline ? "asset:///images/ic_clear.png" : "asset:///images/ic_offline.png"
+                                    onTriggered: {
+                                        etrack.ListItem.view.download(etrack.ListItem.indexPath);
+                                    }
+                                }
+                                ActionItem {
+                                    //: copies the songs into the phone's Music folder as files
+                                    title: qsTr("Download")
+                                    imageSource: "asset:///images/ic_download.png"
+                                    onTriggered: {
+                                        etrack.ListItem.view.save(etrack.ListItem.indexPath);
+                                    }
+                                }
                             }
                         ]
                     }
                 },
                 ListItemComponent {
                     type: "ptrack"
-                    StandardListItem {
+                    SongRow {
                         id: ptrack
                         title: ListItemData.title
                         description: ListItemData.subtitle
                         status: ListItemData.durationText
+                        offline: ListItemData.offline ? true : false
                         imageSource: ListItemData.image
                         contextActions: [
                             ActionSet {
@@ -554,6 +848,22 @@ Page {
                                     imageSource: "asset:///images/ic_favorite.png"
                                     onTriggered: {
                                         ptrack.ListItem.view.favorite(ptrack.ListItem.indexPath);
+                                    }
+                                }
+                                ActionItem {
+                                    //: verb (keeps the song on the phone for offline play), the opposite of "Remove from Offline"
+                                    title: ListItemData.offline ? qsTr("Remove from Offline") : qsTr("Make Available Offline")
+                                    imageSource: ListItemData.offline ? "asset:///images/ic_clear.png" : "asset:///images/ic_offline.png"
+                                    onTriggered: {
+                                        ptrack.ListItem.view.download(ptrack.ListItem.indexPath);
+                                    }
+                                }
+                                ActionItem {
+                                    //: copies the songs into the phone's Music folder as files
+                                    title: qsTr("Download")
+                                    imageSource: "asset:///images/ic_download.png"
+                                    onTriggered: {
+                                        ptrack.ListItem.view.save(ptrack.ListItem.indexPath);
                                     }
                                 }
                                 ActionItem {
@@ -590,9 +900,60 @@ Page {
             id: notice
             autoUpdateEnabled: true
         },
+        SystemDialog {
+            id: saveDialog
+            confirmButton.label: qsTr("Download")
+            cancelButton.label: qsTr("Cancel")
+            onFinished: {
+                if (value == SystemUiResult.ConfirmButtonSelection) {
+                    page.startSave();
+                }
+            }
+        },
         ComponentDefinition {
             id: shelfPage
             source: "ShelfPage.qml"
+        },
+        ActionItem {
+            id: downloadAction
+            property string step: ! page.dlOn ? "add" : page.dlOffline >= page.dlTotal ? "remove" : "stop"
+            //: the album's or playlist's offline button: Make Available Offline (keeps it on the phone), Stop Download (while songs are missing; it removes the offline copy), Remove from Offline
+            title: step == "add" ? qsTr("Make Available Offline") : step == "stop" ? qsTr("Stop Download") : qsTr("Remove from Offline")
+            imageSource: step == "stop" ? "asset:///images/ic_stop.png" : step == "remove" ? "asset:///images/ic_clear.png" : "asset:///images/ic_offline.png"
+            enabled: page.dlAsked && ! page.dlBusy
+            onTriggered: {
+                page.toggleDownload();
+            }
+        },
+        ActionItem {
+            id: saveAction
+            property bool all: page.savedCount >= 0 && page.saveTotal > 0 && page.savedCount >= page.saveTotal   // every file is in Music
+            //: copies the songs into the phone's Music folder as files: Download, Stop Download (stops that copy), Downloaded (every song is there)
+            title: page.saving ? qsTr("Stop Download") : all ? qsTr("Downloaded") : qsTr("Download")
+            imageSource: "asset:///images/ic_download.png"
+            enabled: page.dlAsked && page.listSaveReq == "" && page.checkReq == ""
+            onTriggered: {
+                if (page.saving) {
+                    page.listSaveReq = engine.request("save", {
+                        "id": page.saveId(),
+                        "stop": true
+                    });
+                } else {
+                    page.checkReq = engine.request("saved", {
+                        "id": page.saveId()
+                    });
+                }
+            }
+        },
+        ActionItem {
+            id: refreshAction
+            //: reads the playlist's songs again
+            title: qsTr("Refresh Offline")
+            imageSource: "asset:///images/ic_offline.png"
+            enabled: page.dlOn && ! page.dlBusy
+            onTriggered: {
+                page.refreshDownload();
+            }
         }
     ]
 }

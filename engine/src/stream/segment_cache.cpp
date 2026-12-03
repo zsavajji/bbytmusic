@@ -307,6 +307,14 @@ int64_t SegmentCache::bytes() const {
     return total_;
 }
 
+int64_t SegmentCache::kept_bytes() const {
+    std::lock_guard<std::mutex> lk(m_);
+    int64_t n = 0;
+    for (const auto &[key, e] : entries_)
+        if (kept(key)) n += e.bytes;
+    return n;
+}
+
 bool SegmentCache::has(const std::string &key) const {
     std::lock_guard<std::mutex> lk(m_);
     return entries_.count(key) != 0;

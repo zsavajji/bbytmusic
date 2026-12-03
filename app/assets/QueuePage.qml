@@ -1,4 +1,7 @@
 import bb.cascades 1.4
+import bb.system 1.2
+import bbmusic 1.0
+import "offline.js" as Offline
 import "queue.js" as Q
 
 // The queue as the engine has it: cover, title, artist and album, the playing row in red. A tap
@@ -30,6 +33,7 @@ Page {
         if (t.album) {
             sub = sub != "" ? sub + " • " + t.album : t.album;
         }
+        var off = player.isOffline(t.id);
         var time = t.duration_s > 0 ? player.fmt(t.duration_s * 1000) : "";
         // In rearrange mode each row's grip lies over its right end, where the time is: the time
         // then leads the line under the title (the user, 2026-11-14).
@@ -45,6 +49,8 @@ Page {
         }
         return {
             "id": t.id,
+            "off": off,         // the song's real state, to see in onOffline whether the row is stale
+            "offline": off && ! editing,    // no icon in rearrange mode: it would sit under the grip
             "current": current,
             "title": current ? "<html><span style='color:#ff4e45'>" + esc(title) + "</span></html>" : title,
             "subtitle": sub,
@@ -215,6 +221,25 @@ Page {
         }
     }
 
+    // Downloads came or went: the rows whose mark changed, in place. Not under a finger, and not
+    // while the model is ahead of `tracks`; the drop's own redraw reads the marks then.
+    function onOffline() {
+        var items = tracks;
+        if (moveFrom >= 0 || items.length != queueModel.size()) {
+            return;
+        }
+        for (var i = 0; i < items.length; i ++) {
+            if (queueModel.value(i).off != player.isOffline(items[i].id)) {
+                queueModel.replace(i, entry(items[i], i == marked));
+            }
+        }
+    }
+
+    // Keeps one song on the phone (not a list): it plays with no network once it is whole.
+    function download(index) {
+        Offline.toggle(tracks[index], engine, player, notice, qsTr("Making it available offline."), qsTr("Removed from Offline."), qsTr("This song is offline with an album or playlist: remove that from Offline."));
+    }
+
     // Called by main.qml when the page has been popped.
     // One try each: a disconnect that throws must not leave the others connected.
     function cleanup() {
@@ -234,6 +259,10 @@ Page {
             player.changed.disconnect(page.mark);
         } catch (e3) {
         }
+        try {
+            player.offlineChanged.disconnect(page.onOffline);
+        } catch (e4) {
+        }
     }
 
     onCreationCompleted: {
@@ -241,6 +270,7 @@ Page {
         engine.reply.connect(page.onReply);
         thumbs.ready.connect(page.onThumb);
         player.changed.connect(page.mark);
+        player.offlineChanged.connect(page.onOffline);
         if (engine.connected) {
             page.refresh();
         }
@@ -417,6 +447,9 @@ Page {
                     "on": true
                 });
             }
+            function download(index) {
+                page.download(index);
+            }
             // Right after the current track; "to" is the index the row ends up at.
             function playNext(index) {
                 var cur = player.index;
@@ -430,11 +463,12 @@ Page {
             }
 
             listItemComponents: ListItemComponent {
-                StandardListItem {
+                SongRow {
                     id: row
                     title: ListItemData.title
                     description: ListItemData.subtitle
                     status: ListItemData.status
+                    offline: ListItemData.offline ? true : false
                     imageSource: ListItemData.image
                     textFormat: TextFormat.Auto
                     contextActions: [
@@ -453,6 +487,14 @@ Page {
                                 imageSource: "asset:///images/ic_favorite.png"
                                 onTriggered: {
                                     row.ListItem.view.favorite(row.ListItem.indexPath[0]);
+                                }
+                            }
+                            ActionItem {
+                                //: verb (keeps the song on the phone for offline play), the opposite of "Remove from Offline"
+                                title: ListItemData.off ? qsTr("Remove from Offline") : qsTr("Make Available Offline")
+                                imageSource: ListItemData.off ? "asset:///images/ic_clear.png" : "asset:///images/ic_offline.png"
+                                onTriggered: {
+                                    row.ListItem.view.download(row.ListItem.indexPath[0]);
                                 }
                             }
                             DeleteActionItem {
@@ -480,4 +522,11 @@ Page {
             navPane: page.navPane
         }
     }
+
+    attachedObjects: [
+        SystemToast {
+            id: notice
+            autoUpdateEnabled: true
+        }
+    ]
 }

@@ -32,6 +32,8 @@ std::string played_json(const PlayedTrack &);
 // A request's "items": every element an object with a kind and an id. False with `why` otherwise,
 // or when one is of a kind that cannot be played (only songs, videos and episodes can).
 bool parse_items(Json array, std::vector<Item> &out, std::string &why);
+// One request "item" (an object) through parse_items(): the same checks, `why` says which fails.
+bool parse_item(Json item, Item &out, std::string &why);
 bool playable(const Item &);
 
 Track to_track(const Item &);

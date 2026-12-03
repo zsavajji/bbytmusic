@@ -2,6 +2,7 @@
 
 #include <chrono>
 #include <mutex>
+#include <span>
 #include <thread>
 
 #include "net/http.h"
@@ -16,6 +17,7 @@ const char kWebRemixVersion[] = "1.20260707.12.00";
 const char kWebUa[] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
                       "Chrome/140.0.0.0 Safari/537.36";
 const int kItags[] = {251, 250, 249, 140};  // Opus best first; AAC only without Opus
+const int kAacItags[] = {140};
 
 std::mutex g_visitor_mutex;
 std::string g_visitor;
@@ -59,7 +61,8 @@ void set_visitor_data(std::string visitor) {
     g_visitor = std::move(visitor);
 }
 
-bool parse_player_response(std::string_view json, const PlayerClient &client, StreamInfo &out, std::string &err) {
+bool parse_player_response(std::string_view json, const PlayerClient &client, StreamInfo &out, std::string &err,
+                           Want want) {
     const std::string name = client.name;
     JsonDoc doc;
     std::string e;
@@ -75,7 +78,8 @@ bool parse_player_response(std::string_view json, const PlayerClient &client, St
         return false;
     }
     Json sd = root["streamingData"], fmt;
-    for (int itag : kItags) {
+    const std::span<const int> itags = want == Want::Aac ? std::span<const int>(kAacItags) : std::span<const int>(kItags);
+    for (int itag : itags) {
         for (Json f : sd["adaptiveFormats"].items())
             if (f["itag"].i64() == itag) {
                 fmt = f;
@@ -84,7 +88,7 @@ bool parse_player_response(std::string_view json, const PlayerClient &client, St
         if (!fmt.is_null()) break;
     }
     if (fmt.is_null()) {
-        err = name + ": no Opus or AAC audio format";
+        err = name + (want == Want::Aac ? ": no AAC audio format" : ": no Opus or AAC audio format");
         return false;
     }
     StreamInfo si;
@@ -113,6 +117,10 @@ bool parse_player_response(std::string_view json, const PlayerClient &client, St
         si.sabr_url.clear();
         si.ustreamer_config.clear();
     }
+    if (want == Want::Aac && si.url.empty()) {
+        err = name + ": itag 140 has no direct url";
+        return false;
+    }
     if (si.url.empty() && si.sabr_url.empty()) {
         err = name + ": itag " + std::to_string(si.itag) + " has neither a direct url nor SABR";
         return false;
@@ -122,7 +130,7 @@ bool parse_player_response(std::string_view json, const PlayerClient &client, St
 }
 
 bool resolve_client(const std::string &video_id, const PlayerClient &c, StreamInfo &out, std::string &err,
-                    bool *net_error) {
+                    bool *net_error, Want want) {
     Http http;
     const std::string visitor = visitor_data(http);
     HttpRequest req;
@@ -142,7 +150,7 @@ bool resolve_client(const std::string &video_id, const PlayerClient &c, StreamIn
         err = std::string(c.name) + ": " + r.error;
     } else if (r.status != 200) {
         err = std::string(c.name) + ": http " + std::to_string(r.status);
-    } else if (parse_player_response(r.body, c, si, err)) {
+    } else if (parse_player_response(r.body, c, si, err, want)) {
         if (si.video_id.empty()) si.video_id = video_id;
         if (si.video_id == video_id) {
             out = std::move(si);
@@ -153,7 +161,7 @@ bool resolve_client(const std::string &video_id, const PlayerClient &c, StreamIn
     return false;
 }
 
-bool resolve(const std::string &video_id, StreamInfo &out, std::string &err) {
+bool resolve(const std::string &video_id, StreamInfo &out, std::string &err, Want want) {
     // A network that drops for a moment (a car between cells, 2026-11-16: "Could not resolve
     // host" from all three clients at once) is waited out rather than failing the track.
     // ponytail: the waits cannot be cancelled, so a skip during them waits too (at most ~14 s
@@ -167,7 +175,7 @@ bool resolve(const std::string &video_id, StreamInfo &out, std::string &err) {
         for (const PlayerClient &c : player_clients()) {
             StreamInfo si;
             std::string e;
-            if (resolve_client(video_id, c, si, e, &net_down)) {
+            if (resolve_client(video_id, c, si, e, &net_down, want)) {
                 if (!si.url.empty()) {
                     out = std::move(si);
                     return true;

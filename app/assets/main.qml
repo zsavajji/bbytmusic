@@ -22,6 +22,21 @@ TabbedPane {
     property bool dockAuto: false   // it opened by itself, for a display: it closes by itself too
     property variant pendingLink    // a link (links.js) waiting for the engine or for docked mode to close
     property string linkInfoId: ""  // the info asked for a song's link, played when it comes
+    property string offlineReq: ""  // the downloaded tracks' ids being asked for (player.setOffline)
+    property bool offlineAgain: false   // a change came while that was in flight: ask once more
+
+    // Which tracks are downloaded, for the marks on rows and on Now Playing. One question at a
+    // time: a download of an album can send many events, and the answer is the whole set.
+    function askOffline() {
+        if (offlineReq != "") {
+            offlineAgain = true;
+            return;
+        }
+        offlineReq = engine.request("offline", {});
+        if (offlineReq != "") {
+            Quiet.add(offlineReq);      // a failure only leaves the marks as they were: no toast
+        }
+    }
 
     // A music.youtube.com link opened with BBMusic (src/Links.h): a song plays with its radio, an
     // album, playlist, show, artist or search opens on Search.
@@ -99,6 +114,15 @@ TabbedPane {
             page.cleanup();
         }
         page.destroy();
+    }
+
+    // YouTube's bot check (LOGIN_REQUIRED, "Sign in to confirm you're not a bot") comes back once per
+    // client tried: one line says it, not the engine's whole list (the user, 2026-12-03).
+    function plainError(message) {
+        if (message.indexOf("LOGIN_REQUIRED") >= 0 || message.indexOf("not a bot") >= 0) {
+            return qsTr("YouTube wants to confirm you're not a bot. Sign in or try again later.");
+        }
+        return message;
     }
 
     function delegateFailed(message) {
@@ -223,6 +247,16 @@ TabbedPane {
                     });
                 }
             }
+            if (id != "" && id == root.offlineReq) {
+                root.offlineReq = "";
+                if (ok) {
+                    player.setOffline(result.ids ? result.ids : [], result.own ? result.own : []);
+                }
+                if (root.offlineAgain) {
+                    root.offlineAgain = false;
+                    root.askOffline();
+                }
+            }
             // Not for a dropped link: the bar at the top of each page says that. Nor for a request
             // whose page shows the failure itself (Quiet).
             var own = Quiet.take(id);
@@ -230,17 +264,33 @@ TabbedPane {
                 // "network" covers both an unreachable service and an answer the engine could
                 // not read: the engine's own words say which.
                 var text = code == "signed_out" ? qsTr("Sign in to YouTube first, in Settings.") : (message ? message : code);
-                errorToast.body = code == "network" ? qsTr("YouTube Music: %1").arg(text) : text;
+                errorToast.body = code == "network" ? qsTr("YouTube Music: %1").arg(root.plainError(text)) : root.plainError(text);
                 errorToast.show();
             }
         });
         engine.event.connect(function (name, fields) {
+            if (name == "download" && ! fields.track) {
+                root.askOffline();      // added, removed or read again: the set may have changed
+                return;
+            }
             if (name == "favorite") {
-                if (fields.on && ! fields.offline) {
+                if (fields.on) {
                     errorToast.body = qsTr("Added to Favorites");
                     errorToast.show();
                 } else if (! fields.on) {
                     errorToast.body = qsTr("Removed from Favorites");
+                    errorToast.show();
+                }
+                return;
+            }
+            if (name == "save") {
+                // Only the last event of a save: the songs before it change nothing to say.
+                if (fields.done + fields.failed == fields.total) {
+                    if (fields.stopped) {
+                        errorToast.body = qsTr("Download stopped: %n song(s) in Music.", "", fields.done);
+                    } else {
+                        errorToast.body = fields.failed == 0 ? qsTr("Downloaded %n song(s) to Music.", "", fields.total) : qsTr("Downloaded %1 of %2 songs to Music.").arg(fields.done).arg(fields.total);
+                    }
                     errorToast.show();
                 }
                 return;
@@ -254,6 +304,11 @@ TabbedPane {
             root.openLink(Links.parse(url));
         });
         engine.connectedChanged.connect(function () {
+            if (engine.connected) {
+                root.offlineReq = "";       // an answer lost with the connection
+                root.offlineAgain = false;
+                root.askOffline();
+            }
             if (engine.connected && root.pendingLink) {
                 root.openLink(root.pendingLink);
             }
@@ -266,7 +321,7 @@ TabbedPane {
             }
         });
         player.errorOccurred.connect(function (message) {
-            errorToast.body = message;
+            errorToast.body = root.plainError(message);
             errorToast.show();
         });
     }

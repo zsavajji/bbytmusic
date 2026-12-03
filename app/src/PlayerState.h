@@ -3,6 +3,7 @@
 
 #include <QElapsedTimer>
 #include <QObject>
+#include <QSet>
 #include <QString>
 #include <QTimer>
 #include <QVariantMap>
@@ -34,6 +35,9 @@ class PlayerState : public QObject
     // The current track as the engine gave it (docs/protocol.md, Item): id, album_id, thumb, ...
     Q_PROPERTY(QVariantMap track READ track NOTIFY changed)
     Q_PROPERTY(QString thumb READ thumb NOTIFY changed)
+    // The current track is downloaded (whole in the song cache): the engine's `offline` ids, kept
+    // up by its `download` events. offlineChanged() also tells a page to look at its rows again.
+    Q_PROPERTY(bool offline READ offline NOTIFY offlineChanged)
 public:
     explicit PlayerState(QObject *parent = 0);
 
@@ -54,6 +58,14 @@ public:
     QVariantMap track() const { return m_track; }
     QString thumb() const { return m_track.value("thumb").toString(); }
 
+    bool offline() const { return m_offline.contains(m_track.value("id").toString()); }
+
+    // Whether the track is downloaded; setOffline() replaces the set with the engine's `offline` ids.
+    Q_INVOKABLE bool isOffline(const QString &id) const { return m_offline.contains(id); }
+    // Whether the track is a download of its own (a song downloaded alone, so it can be removed alone).
+    Q_INVOKABLE bool isOwnOffline(const QString &id) const { return m_own.contains(id); }
+    Q_INVOKABLE void setOffline(const QVariantList &ids, const QVariantList &own);
+
     // 215000 -> "3:35", 3725000 -> "1:02:05".
     Q_INVOKABLE QString fmt(int ms) const;
 
@@ -63,6 +75,8 @@ public slots:
 signals:
     void changed();
     void positionChanged();
+    // The set of downloaded tracks grew or was replaced, or the current track's mark changed.
+    void offlineChanged();
     // An "error" event: a track could not be played.
     void errorOccurred(QString message);
 
@@ -72,12 +86,16 @@ private slots:
 private:
     void setTrack(const QVariantMap &track);
     void setPosition(const QVariantMap &fields);
+    void syncOffline();
 
     QString m_state;
     int m_index;
     QString m_title, m_artist, m_album, m_error, m_repeat, m_eq;
     QVariantMap m_track;
     bool m_shuffle;
+    QSet<QString> m_offline;
+    QSet<QString> m_own;    // of those, the songs that are a download of their own
+    bool m_offlineNow;      // what offline() was when offlineChanged() last went out
     int m_positionMs, m_durationMs, m_queueLength;
     QTimer m_tick;
     QElapsedTimer m_clock;

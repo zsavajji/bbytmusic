@@ -66,13 +66,15 @@ Reply done(std::string result) {
 }
 }  // namespace
 
-Reply Engine::tv_browse(const std::string &id) {
+bool Engine::tv_page(const std::string &id, BrowsePage &page, Reply &fail) {
     JsonDoc doc;
-    Reply fail;
-    if (!tv_call("music.youtube.com", "browse", "\"browseId\":" + json_quote(id), doc, fail)) return fail;
+    if (!tv_call("music.youtube.com", "browse", "\"browseId\":" + json_quote(id), doc, fail)) return false;
     TvPage tv;
-    if (!parse_tv_page(doc.root(), tv)) return Reply::error("network", "browse: not a TV page");
-    BrowsePage page;
+    if (!parse_tv_page(doc.root(), tv)) {
+        fail = Reply::error("network", "browse: not a TV page");
+        return false;
+    }
+    page = BrowsePage();
     page.id = id;
     if (!tv.tabs.empty()) {
         page.kind = "feed";
@@ -94,17 +96,26 @@ Reply Engine::tv_browse(const std::string &id) {
             if (playable(i)) page.items.push_back(std::move(i));
         if (!tv.continuation.empty()) page.continuation = "tvp:" + tv.continuation;
     }
+    return true;
+}
+
+Reply Engine::tv_browse(const std::string &id) {
+    BrowsePage page;
+    Reply fail;
+    if (!tv_page(id, page, fail)) return fail;
     return done(browse_page_json(page));
 }
 
-Reply Engine::tv_browse_more(const std::string &token) {
+bool Engine::tv_page_more(const std::string &token, BrowsePage &page, Reply &fail) {
     const bool feed = token.compare(0, 4, "tvf:") == 0;
     JsonDoc doc;
-    Reply fail;
-    if (!tv_call("music.youtube.com", "browse", "\"continuation\":" + json_quote(token.substr(4)), doc, fail)) return fail;
+    if (!tv_call("music.youtube.com", "browse", "\"continuation\":" + json_quote(token.substr(4)), doc, fail)) return false;
     TvPage tv;
-    if (!parse_tv_page(doc.root(), tv)) return Reply::error("network", "browse: not a TV page");
-    BrowsePage page;
+    if (!parse_tv_page(doc.root(), tv)) {
+        fail = Reply::error("network", "browse: not a TV page");
+        return false;
+    }
+    page = BrowsePage();
     if (feed) {
         if (!tv.items.empty()) page.sections.push_back({"", std::move(tv.items)});
     } else {
@@ -112,6 +123,13 @@ Reply Engine::tv_browse_more(const std::string &token) {
             if (playable(i)) page.items.push_back(std::move(i));
     }
     if (!tv.continuation.empty()) page.continuation = (feed ? "tvf:" : "tvp:") + tv.continuation;
+    return true;
+}
+
+Reply Engine::tv_browse_more(const std::string &token) {
+    BrowsePage page;
+    Reply fail;
+    if (!tv_page_more(token, page, fail)) return fail;
     return done(browse_more_json(page));
 }
 

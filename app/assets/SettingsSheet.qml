@@ -516,7 +516,7 @@ Sheet {
                         textStyle.color: Color.create("#969696")
                     }
                     Label {
-                        text: qsTr("Favorites are downloaded and never removed to make room; they count toward this space.")
+                        text: qsTr("Songs made available offline are never removed to make room; they count toward this space.")
                         multiline: true
                         topMargin: ui.du(1)
                         textStyle.base: SystemDefaults.TextStyles.SmallText

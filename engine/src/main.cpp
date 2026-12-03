@@ -1,4 +1,4 @@
-// bbmusicd, the engine: bbmusicd [--data DIR] [--wav FILE | --null] | --version
+// bbmusicd, the engine: bbmusicd [--data DIR] [--music DIR] [--wav FILE | --null] | --version
 // It listens on loopback (docs/protocol.md) until quit, a signal, the navigator's exit, the last
 // client leaving with nothing playing, or ten minutes with nothing playing and no client.
 #include <pthread.h>
@@ -45,14 +45,15 @@ bool make_dirs(const std::string &path) {
 }
 
 int usage() {
-    std::fprintf(stderr, "usage: bbmusicd [--data DIR] [--wav FILE | --null] | --version\n");
+    std::fprintf(stderr, "usage: bbmusicd [--data DIR] [--music DIR] [--wav FILE | --null] | --version\n"
+                         "  --music DIR: where `save` writes (default /accounts/1000/shared/music)\n");
     return 2;
 }
 
 }  // namespace
 
 int main(int argc, char **argv) {
-    std::string data, wav;
+    std::string data, wav, music;
     bool null_sink = false;
     for (int i = 1; i < argc; i++) {
         const std::string a = argv[i];
@@ -61,6 +62,7 @@ int main(int argc, char **argv) {
             return 0;
         }
         if (a == "--data" && i + 1 < argc) data = argv[++i];
+        else if (a == "--music" && i + 1 < argc) music = argv[++i];
         else if (a == "--wav" && i + 1 < argc) wav = argv[++i];
         else if (a == "--null") null_sink = true;
         // The navigator starts a headless entry point with arguments of its own (the package's
@@ -104,6 +106,7 @@ int main(int argc, char **argv) {
     bbm::EngineOptions o;
     o.data_dir = data;
     o.version = BBM_VERSION;
+    if (!music.empty()) o.music_dir = music;
     auto paced_null = [] { return std::make_unique<bbm::PacedSink>(std::make_unique<bbm::NullSink>()); };
     if (!wav.empty()) {
         o.sinks = [wav] { return std::make_unique<bbm::PacedSink>(std::make_unique<bbm::WavSink>(wav)); };

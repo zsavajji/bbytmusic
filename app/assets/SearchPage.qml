@@ -1,6 +1,7 @@
 import bb.cascades 1.4
 import bb.system 1.2
 import bbmusic 1.0
+import "offline.js" as Offline
 
 // The search field (focused when the page shows), suggestions while typing, the stock player's
 // segmented control as the filter, and the results under a header per kind (Songs, Albums, ...),
@@ -50,15 +51,22 @@ Page {
         return parts.join(" \u2022 ");
     }
 
+    // The time of a song or an episode.
+    function durText(item) {
+        return item.duration_s > 0 ? player.fmt(item.duration_s * 1000) : "";
+    }
+
     function makeRow(item) {
         var playable = item.kind == "song" || item.kind == "video";
         var episode = item.kind == "episode";
         return {
             "rowType": playable ? "playable" : (episode ? "episode" : "other"),
+            "id": item.id,
             "title": item.title,
             // A show: its publisher. An episode: YouTube's "Episode \u2022 Jan 27, 2025 \u2022 The Rest Is History".
             "subtitle": item.kind == "show" ? (item.artist ? item.artist : "") : about(item, playable),
-            "durationText": (playable || episode) && item.duration_s > 0 ? player.fmt(item.duration_s * 1000) : "",
+            "durationText": playable || episode ? durText(item) : "",
+            "offline": (playable || episode) && player.isOffline(item.id),
             "thumbUrl": item.thumb ? item.thumb : "",
             "image": art(item.thumb),
             "item": item
@@ -85,6 +93,11 @@ Page {
             notice.body = qsTr("Not yet");
             notice.show();
         }
+    }
+
+    // Keeps one song on the phone (not a list): it plays with no network once it is whole.
+    function download(item) {
+        Offline.toggle(item, engine, player, notice, qsTr("Making it available offline."), qsTr("Removed from Offline."), qsTr("This song is offline with an album or playlist: remove that from Offline."));
     }
 
     // An episode's album_id is its show's page.
@@ -234,6 +247,10 @@ Page {
         }
     }
 
+    function onOffline() {
+        Offline.refresh(resultModel, player);
+    }
+
     // The engine is back: repeat a search that failed. (This page stays for the life of the app.)
     function onLink() {
         if (engine.connected && page.failed) {
@@ -245,6 +262,7 @@ Page {
         engine.reply.connect(page.handleReply);
         engine.connectedChanged.connect(page.onLink);
         thumbs.ready.connect(page.onThumb);
+        player.offlineChanged.connect(page.onOffline);
         page.focusField();
     }
 
@@ -376,6 +394,9 @@ Page {
             function viewAlbum(indexPath) {
                 page.viewAlbum(dataModel.data(indexPath).item);
             }
+            function download(indexPath) {
+                page.download(dataModel.data(indexPath).item);
+            }
 
             function itemType(data, indexPath) {
                 return data.rowType;
@@ -390,11 +411,12 @@ Page {
                 },
                 ListItemComponent {
                     type: "playable"
-                    StandardListItem {
+                    SongRow {
                         id: song
                         title: ListItemData.title
                         description: ListItemData.subtitle
                         status: ListItemData.durationText
+                        offline: ListItemData.offline ? true : false
                         imageSource: ListItemData.image
                         contextActions: [
                             ActionSet {
@@ -423,6 +445,14 @@ Page {
                                     }
                                 }
                                 ActionItem {
+                                    //: verb (keeps the song on the phone for offline play), the opposite of "Remove from Offline"
+                                    title: ListItemData.offline ? qsTr("Remove from Offline") : qsTr("Make Available Offline")
+                                    imageSource: ListItemData.offline ? "asset:///images/ic_clear.png" : "asset:///images/ic_offline.png"
+                                    onTriggered: {
+                                        song.ListItem.view.download(song.ListItem.indexPath);
+                                    }
+                                }
+                                ActionItem {
                                     title: qsTr("View Album")
                                     imageSource: "asset:///images/ic_album.png"
                                     onTriggered: {
@@ -435,11 +465,12 @@ Page {
                 },
                 ListItemComponent {
                     type: "episode"
-                    StandardListItem {
+                    SongRow {
                         id: ep
                         title: ListItemData.title
                         description: ListItemData.subtitle
                         status: ListItemData.durationText
+                        offline: ListItemData.offline ? true : false
                         imageSource: ListItemData.image
                         contextActions: [
                             ActionSet {
@@ -464,6 +495,14 @@ Page {
                                     imageSource: "asset:///images/ic_favorite.png"
                                     onTriggered: {
                                         ep.ListItem.view.favorite(ep.ListItem.indexPath);
+                                    }
+                                }
+                                ActionItem {
+                                    //: verb (keeps the song on the phone for offline play), the opposite of "Remove from Offline"
+                                    title: ListItemData.offline ? qsTr("Remove from Offline") : qsTr("Make Available Offline")
+                                    imageSource: ListItemData.offline ? "asset:///images/ic_clear.png" : "asset:///images/ic_offline.png"
+                                    onTriggered: {
+                                        ep.ListItem.view.download(ep.ListItem.indexPath);
                                     }
                                 }
                                 ActionItem {

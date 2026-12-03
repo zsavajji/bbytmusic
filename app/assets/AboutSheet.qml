@@ -75,6 +75,20 @@ Sheet {
                         textStyle.base: SystemDefaults.TextStyles.SmallText
                         textStyle.color: Color.create("#969696")
                     }
+                    Label {
+                        topMargin: ui.du(2)
+                        //: %1 is the icon's name, %2 its author, as the Noun Project credits them; keep "Noun Project" and "CC BY 3.0"
+                        text: qsTr("Offline icon: \"%1\" by %2 from Noun Project (CC BY 3.0).").arg("offline").arg("Sentya Irma")
+                        multiline: true
+                        textStyle.base: SystemDefaults.TextStyles.SmallText
+                        textStyle.color: Color.create("#969696")
+                    }
+                    Label {
+                        text: "https://thenounproject.com/icon/offline-8020725/"
+                        multiline: true
+                        content.flags: TextContentFlag.ActiveText
+                        textStyle.base: SystemDefaults.TextStyles.SmallText
+                    }
                 }
                 Header {
                     title: qsTr("License")

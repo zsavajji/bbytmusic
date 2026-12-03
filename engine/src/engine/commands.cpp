@@ -338,7 +338,7 @@ void Engine::add_commands() {
             if (!req["cap_mb"].is_number() || !valid_cache_mb(req["cap_mb"].i64())) return bad("cap_mb: one of 128, 256, 512, 1024, 2048");
             const int mb = int(req["cap_mb"].i64());
             cache_.set_cap(int64_t(mb) << 20);
-            fav_requeue();   // a bigger cap may now hold the favourites that did not fit
+            dl_requeue();   // a bigger cap may now hold the downloads that did not fit
             post([this, mb] {
                 std::string err;
                 if (db_ok_ && !set_setting(db_, "cache_mb", std::to_string(mb), err)) log_warn("store: " + err);
@@ -352,6 +352,13 @@ void Engine::add_commands() {
     });
     server_.on("favorites", [this](Json) { return favorites_command(); });
     server_.on("favorite", [this](Json req) { return favorite_command(req); });
+    server_.on("downloads", [this](Json) { return downloads_command(); });
+    server_.on("download", [this](Json req) { return download_command(req); });
+    server_.on("download_tracks", [this](Json req) { return download_tracks_command(req); });
+    server_.on("offline", [this](Json) { return offline_command(); });
+    server_.on("save", [this](Json req) { return save_command(req); });
+    server_.on("saves", [this](Json) { return saves_command(); });
+    server_.on("saved", [this](Json req) { return saved_command(req); });
     server_.on("skip", [this](Json req) { return skip_command(req); });
     server_.on("lyrics", [this](Json req) { return lyrics_command(req); });
     server_.on("account", [this](Json req) { return account_command(req); });

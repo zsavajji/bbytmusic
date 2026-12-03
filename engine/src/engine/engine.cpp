@@ -39,12 +39,19 @@ Engine::~Engine() {
     stop();
     if (account_) account_->cancel_sign_in();
     {
-        std::lock_guard<std::mutex> lk(fav_mu_);
-        fav_quit_ = true;
-        if (fav_src_) fav_src_->cancel();
+        std::lock_guard<std::mutex> lk(dl_mu_);
+        dl_quit_ = true;
+        if (dl_src_) dl_src_->cancel();
     }
-    fav_cv_.notify_all();
-    if (fav_thread_.joinable()) fav_thread_.join();
+    dl_cv_.notify_all();
+    if (dl_thread_.joinable()) dl_thread_.join();
+    {
+        std::lock_guard<std::mutex> lk(save_mu_);
+        save_quit_ = true;
+    }
+    save_cancel_ = true;
+    save_cv_.notify_all();
+    if (save_thread_.joinable()) save_thread_.join();
     {
         std::lock_guard<std::mutex> lk(wq_mu_);
         worker_quit_ = true;
@@ -103,7 +110,8 @@ bool Engine::start(std::string &err) {
     add_commands();
     if (!server_.start(opt_.data_dir, err)) return false;
     worker_ = std::thread([this] { work(); });
-    fav_thread_ = std::thread([this] { fav_download(); });
+    dl_thread_ = std::thread([this] { dl_download(); });
+    save_thread_ = std::thread([this] { save_run(); });
     return true;
 }
 
@@ -158,7 +166,12 @@ bool Engine::idle_check() {
     const bool client = server_.clients() > 0;
     const bool left = had_client_ && !client;   // the last client went since the last tick
     had_client_ = client;
-    const bool idle = (st == PlayState::Stopped || st == PlayState::Paused) && !client;
+    bool saving;   // a save asked for is finished first: unlike the downloads, it is not resumed at the next start
+    {
+        std::lock_guard<std::mutex> lk(save_mu_);
+        saving = !save_counts_.empty();
+    }
+    const bool idle = (st == PlayState::Stopped || st == PlayState::Paused) && !client && !saving;
     const auto now = std::chrono::steady_clock::now();
     if (!idle) {
         idle_ = false;
@@ -205,6 +218,7 @@ void Engine::restore() {
     if (!db_ok_) return;
     account_->load(get_setting(db_, "account", ""));
     fav_restore();
+    dl_restore();
     if (int e = eq_preset_index(get_setting(db_, "eq", "off")); e >= 0) eq_.set_preset(e);
     if (Repeat r = Repeat::Off; parse_repeat(get_setting(db_, "repeat", "off"), r)) player_->set_repeat(r);
     if (std::string gl = get_setting(db_, "region", ""); valid_region(gl)) {   // before any command runs

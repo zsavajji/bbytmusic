@@ -67,7 +67,7 @@ int main() {
         CHECK(list_favorites(db, rows, err));
         CHECK_EQ(rows.size(), size_t(1));
     }
-    {  // a database at version 1 migrates to 2 with its rows intact
+    {  // a database at version 1 migrates to the latest with its rows intact
         Db raw;
         CHECK(raw.open(dir + "/v1.db", err));
         CHECK(raw.exec("CREATE TABLE tracks(id TEXT PRIMARY KEY, title TEXT, artist TEXT, album TEXT, thumb TEXT,"
@@ -79,7 +79,7 @@ int main() {
         raw.close();
         Db db;
         CHECK(open_store(db, dir + "/v1.db", err));
-        CHECK_EQ(db.user_version(), 2);
+        CHECK_EQ(db.user_version(), 4);
         auto t = get_track(db, "old", err);
         CHECK(t.has_value());
         CHECK_EQ(t->title, "Old song");

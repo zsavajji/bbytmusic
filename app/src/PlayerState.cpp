@@ -7,6 +7,7 @@ PlayerState::PlayerState(QObject *parent)
     , m_repeat("off")
     , m_eq("off")
     , m_shuffle(false)
+    , m_offlineNow(false)
     , m_positionMs(0)
     , m_durationMs(0)
     , m_queueLength(0)
@@ -48,9 +49,31 @@ void PlayerState::setPosition(const QVariantMap &fields)
     m_clock.restart();
 }
 
+void PlayerState::setOffline(const QVariantList &ids, const QVariantList &own)
+{
+    m_offline.clear();
+    foreach (const QVariant &id, ids)
+        m_offline.insert(id.toString());
+    m_own.clear();
+    foreach (const QVariant &id, own)
+        m_own.insert(id.toString());
+    m_offlineNow = offline();
+    emit offlineChanged();
+}
+
+// The current track changed: tell only when its own mark did (the pages' rows have not changed).
+void PlayerState::syncOffline()
+{
+    if (offline() != m_offlineNow) {
+        m_offlineNow = offline();
+        emit offlineChanged();
+    }
+}
+
 void PlayerState::setTrack(const QVariantMap &track)
 {
     m_track = track;
+    syncOffline();
     m_title = track["title"].toString();
     m_artist = track["artist"].toString();
     m_album = track["album"].toString();
@@ -99,6 +122,17 @@ void PlayerState::onEvent(QString name, QVariantMap f)
             m_eq = f["eq"].toString();
         if (f.contains("shuffle"))
             m_shuffle = f["shuffle"].toBool();
+    } else if (name == "download") {
+        // A track of a download (or a song) just completed; the other changes are main.qml's to ask about.
+        const QString track = f["track"].toString();
+        if (!track.isEmpty() && f["on"].toBool()) {
+            m_offline.insert(track);
+            if (track == f["id"].toString())
+                m_own.insert(track);   // a song's own download completing
+            m_offlineNow = offline();
+            emit offlineChanged();
+        }
+        return;
     } else if (name == "error") {
         emit errorOccurred(f["message"].toString());
         return;

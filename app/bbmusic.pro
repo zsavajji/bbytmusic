@@ -16,8 +16,8 @@ QMAKE_CXXFLAGS -= -fstack-protector-all
 # Loaded into a process that already holds the system's libraries: bind our references to our own definitions.
 QMAKE_LFLAGS += -Wl,-Bsymbolic
 
-SOURCES += src/main.cpp src/EngineLink.cpp src/PlayerState.cpp src/Thumbs.cpp src/TubeSignIn.cpp src/SignInCard.cpp
-HEADERS += src/EngineLink.h src/PlayerState.h src/Thumbs.h src/TubeSignIn.h src/SignInCard.h src/Links.h src/UiLog.h
+SOURCES += src/main.cpp src/EngineLink.cpp src/PlayerState.cpp src/Thumbs.cpp src/TubeSignIn.cpp src/SignInCard.cpp src/SongRow.cpp
+HEADERS += src/EngineLink.h src/PlayerState.h src/Thumbs.h src/TubeSignIn.h src/SignInCard.h src/SongRow.h src/Links.h src/UiLog.h
 
 DESTDIR = app
 OBJECTS_DIR = obj

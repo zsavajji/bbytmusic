@@ -16,10 +16,11 @@ Container {
     visible: player.loaded
     horizontalAlignment: HorizontalAlignment.Fill
     // 7.2 du was a fifth taller than the first strip (the user, 2026-11-14); on 2026-11-27 they asked
-    // for twice that on the Passport (the only 1440 px wide screen) and 1.2 times on the others.
-    preferredHeight: mini.stripWidth >= 1440 ? ui.du(14.4) : ui.du(8.64)
-    property double caret: mini.stripWidth >= 1440 ? ui.du(5) : ui.du(3.6)   // the hint grows with the strip (it was 3 du)
-    property int textScale: mini.stripWidth >= 1440 ? 110 : 100   // %, apparently of Medium rather than SmallText: 200 filled the strip (1.0.3.101), 135 was still too big (.103)
+    // for twice that on the Passport (the only 1440 px wide screen) and 1.2 times on the others; on
+    // 2026-12-03 for 0.75 times that on the Passport (14.4 du, 5 du and 110 % before), all three.
+    preferredHeight: mini.stripWidth >= 1440 ? ui.du(10.8) : ui.du(8.64)
+    property double caret: mini.stripWidth >= 1440 ? ui.du(3.75) : ui.du(3.6)   // the hint grows with the strip (it was 3 du)
+    property int textScale: mini.stripWidth >= 1440 ? 83 : 100   // %, apparently of Medium rather than SmallText: 200 filled the strip (1.0.3.101), 135 was still too big (.103)
     background: Color.create("#262626")
     layout: DockLayout {
     }
