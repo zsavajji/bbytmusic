@@ -39,7 +39,7 @@ Sheet {
                     }
                     Label {
                         horizontalAlignment: HorizontalAlignment.Center
-                        text: qsTr("Version %1").arg("1.0.3")
+                        text: qsTr("Version %1").arg("1.0.4")
                         textStyle.base: SystemDefaults.TextStyles.SubtitleText
                         textStyle.color: Color.create("#969696")
                     }
