@@ -59,17 +59,18 @@ void Thumbs::flush()
     m_pending.clear();
 }
 
-void Thumbs::store(const QString &url, int size, const QString &path)
+// Records a file; true when it is new to the pages.
+bool Thumbs::store(const QString &url, int size, const QString &path)
 {
     if (path.isEmpty())
-        return;
+        return false;
     const QString key = keyOf(url, size);
     const QString fileUrl = "file://" + path;
     m_asked.remove(key);
     if (m_files.value(key) == fileUrl)
-        return;
+        return false;
     m_files.insert(key, fileUrl);
-    emit ready(url, size, fileUrl);
+    return true;
 }
 
 void Thumbs::onReply(QString id, bool ok, QVariant result, QString, QString)
@@ -82,14 +83,26 @@ void Thumbs::onReply(QString id, bool ok, QVariant result, QString, QString)
     if (!ok)
         return;
     const QVariantMap files = result.toMap().value("files").toMap();
-    for (QVariantMap::const_iterator i = files.constBegin(); i != files.constEnd(); ++i)
-        store(i.key(), size, i.value().toString());
+    QVariantMap fresh;
+    for (QVariantMap::const_iterator i = files.constBegin(); i != files.constEnd(); ++i) {
+        if (store(i.key(), size, i.value().toString()))
+            fresh.insert(i.key(), m_files.value(keyOf(i.key(), size)));
+    }
+    if (!fresh.isEmpty())
+        emit ready(fresh, size);
 }
 
 void Thumbs::onEvent(QString name, QVariantMap fields)
 {
-    if (name == "thumb")
-        store(fields.value("url").toString(), fields.value("size").toInt(), fields.value("file").toString());
+    if (name != "thumb")
+        return;
+    const QString url = fields.value("url").toString();
+    const int size = fields.value("size").toInt();
+    if (store(url, size, fields.value("file").toString())) {
+        QVariantMap one;
+        one.insert(url, m_files.value(keyOf(url, size)));
+        emit ready(one, size);
+    }
 }
 
 // A new engine has forgotten what it was asked: what is still unanswered is asked again once

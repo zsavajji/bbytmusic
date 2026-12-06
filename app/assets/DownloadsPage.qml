@@ -339,13 +339,14 @@ Page {
         }
     }
 
-    function onThumb(url, size, file) {
+    function onThumb(files, size) {
         if (size != 120) {
             return;
         }
         for (var i = 0; i < rowModel.size(); i ++) {
             var row = rowModel.value(i);
-            if (row.thumbUrl == url && row.image != file) {
+            var file = row.thumbUrl ? files[row.thumbUrl] : undefined;
+            if (file && row.image != file) {
                 row.image = file;
                 rowModel.replace(i, row);
             }

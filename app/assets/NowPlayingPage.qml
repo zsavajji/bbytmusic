@@ -129,8 +129,9 @@ Page {
         artFile = thumbs.file(player.thumb, 544);
     }
 
-    function onThumb(url, size, file) {
-        if (size == 544 && url == player.thumb) {
+    function onThumb(files, size) {
+        var file = player.thumb ? files[player.thumb] : undefined;
+        if (size == 544 && file) {
             artFile = file;
         }
     }

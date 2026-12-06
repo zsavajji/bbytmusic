@@ -84,7 +84,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../assets/DownloadsPage.qml" line="388"/>
+        <location filename="../assets/DownloadsPage.qml" line="389"/>
         <source>%n item(s)</source>
         <translation>
             <numerusform>%n item</numerusform>
@@ -125,7 +125,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../assets/FavoritesPage.qml" line="348"/>
+        <location filename="../assets/FavoritesPage.qml" line="349"/>
         <source>%n track(s)</source>
         <translation>
             <numerusform>%n track</numerusform>
@@ -143,7 +143,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../assets/NowPlayingPage.qml" line="282"/>
+        <location filename="../assets/NowPlayingPage.qml" line="283"/>
         <source>Downloading %n song(s) to Music.</source>
         <translation>
             <numerusform>Downloading %n song to Music.</numerusform>
@@ -154,7 +154,7 @@
 <context>
     <name>QueuePage</name>
     <message numerus="yes">
-        <location filename="../assets/QueuePage.qml" line="394"/>
+        <location filename="../assets/QueuePage.qml" line="395"/>
         <source>%n track(s)</source>
         <translation>
             <numerusform>%n track</numerusform>
@@ -165,7 +165,7 @@
 <context>
     <name>RecentPage</name>
     <message numerus="yes">
-        <location filename="../assets/RecentPage.qml" line="170"/>
+        <location filename="../assets/RecentPage.qml" line="171"/>
         <source>%n track(s)</source>
         <translation>
             <numerusform>%n track</numerusform>

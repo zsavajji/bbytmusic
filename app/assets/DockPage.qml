@@ -139,8 +139,9 @@ Page {
         artFile = big != "" ? big : thumbs.file(player.thumb, 544);
     }
 
-    function onThumb(url, size, file) {
-        if (url == player.thumb && (size == page.artSize || (size == 544 && page.artFile == ""))) {
+    function onThumb(files, size) {
+        var file = player.thumb ? files[player.thumb] : undefined;
+        if (file && (size == page.artSize || (size == 544 && page.artFile == ""))) {
             artFile = file;
         }
     }

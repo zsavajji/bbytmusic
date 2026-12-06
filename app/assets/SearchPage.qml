@@ -112,13 +112,14 @@ Page {
 
     // ponytail: every row is looked at for each thumbnail that arrives; an index by url if a
     // long result list ever stutters.
-    function onThumb(url, size, file) {
+    function onThumb(files, size) {
         if (size != 120) {
             return;
         }
         for (var i = 0; i < resultModel.size(); i ++) {
             var row = resultModel.value(i);
-            if (row.thumbUrl == url && row.image != file) {
+            var file = row.thumbUrl ? files[row.thumbUrl] : undefined;
+            if (file && row.image != file) {
                 row.image = file;
                 resultModel.replace(i, row);
             }

@@ -16,7 +16,9 @@ class EngineLink;
 // Artwork for QML. The UI makes no network request (Qt 4.8 cannot speak today's TLS): the engine
 // fetches a thumbnail into data/thumbs/ and this class hands QML the file. file() answers at once
 // with what is known; what is not is asked of the engine in one `thumbs` command per turn of the
-// event loop, and ready() follows for each as it arrives.
+// event loop, and ready() follows once per answer with the files it brought (url -> file url):
+// a page then walks its rows once per answer, not once per picture (a 500-song playlist held
+// the main thread up to 23 s that way, debug/users/VX, 2026-12-03).
 class Thumbs : public QObject
 {
     Q_OBJECT
@@ -32,7 +34,7 @@ public:
     Q_INVOKABLE QString tint(const QString &fileUrl) const;
 
 signals:
-    void ready(QString url, int size, QString file);
+    void ready(QVariantMap files, int size);
 
 private slots:
     void flush();
@@ -41,7 +43,7 @@ private slots:
     void onConnectedChanged();
 
 private:
-    void store(const QString &url, int size, const QString &path);
+    bool store(const QString &url, int size, const QString &path);
 
     EngineLink *m_engine;
     QHash<QString, QString> m_files;      // "<size>|<url>" -> file url

@@ -63,7 +63,7 @@
 <context>
     <name>AlbumPage</name>
     <message>
-        <location filename="../assets/AlbumPage.qml" line="932"/>
+        <location filename="../assets/AlbumPage.qml" line="933"/>
         <source>Downloaded</source>
         <extracomment>copies the songs into the phone&apos;s Music folder as files: Download, Stop Download (stops that copy), Downloaded (every song is there)</extracomment>
         <translation>Scaricato</translation>
@@ -178,61 +178,61 @@
         </translation>
     </message>
     <message>
-        <location filename="../assets/AlbumPage.qml" line="497"/>
+        <location filename="../assets/AlbumPage.qml" line="498"/>
         <source>Shuffle</source>
         <extracomment>verb, plays the list in random order</extracomment>
         <translation>Casuale</translation>
     </message>
     <message>
-        <location filename="../assets/AlbumPage.qml" line="515"/>
+        <location filename="../assets/AlbumPage.qml" line="516"/>
         <source>Play</source>
         <extracomment>verb, starts playback</extracomment>
         <translation>Riproduci</translation>
     </message>
     <message>
-        <location filename="../assets/AlbumPage.qml" line="524"/>
-        <location filename="../assets/AlbumPage.qml" line="720"/>
-        <location filename="../assets/AlbumPage.qml" line="780"/>
-        <location filename="../assets/AlbumPage.qml" line="833"/>
+        <location filename="../assets/AlbumPage.qml" line="525"/>
+        <location filename="../assets/AlbumPage.qml" line="721"/>
+        <location filename="../assets/AlbumPage.qml" line="781"/>
+        <location filename="../assets/AlbumPage.qml" line="834"/>
         <source>Play Next</source>
         <extracomment>puts the song right after the one playing</extracomment>
         <translation>Riproduci dopo</translation>
     </message>
     <message>
-        <location filename="../assets/AlbumPage.qml" line="532"/>
-        <location filename="../assets/AlbumPage.qml" line="727"/>
-        <location filename="../assets/AlbumPage.qml" line="787"/>
-        <location filename="../assets/AlbumPage.qml" line="840"/>
+        <location filename="../assets/AlbumPage.qml" line="533"/>
+        <location filename="../assets/AlbumPage.qml" line="728"/>
+        <location filename="../assets/AlbumPage.qml" line="788"/>
+        <location filename="../assets/AlbumPage.qml" line="841"/>
         <source>Add to Queue</source>
         <translation>Aggiungi alla coda</translation>
     </message>
     <message>
-        <location filename="../assets/AlbumPage.qml" line="540"/>
+        <location filename="../assets/AlbumPage.qml" line="541"/>
         <source>View Artist</source>
         <translation>Vedi artista</translation>
     </message>
     <message>
-        <location filename="../assets/AlbumPage.qml" line="588"/>
+        <location filename="../assets/AlbumPage.qml" line="589"/>
         <source>This page could not be loaded.</source>
         <translation>Impossibile caricare questa pagina.</translation>
     </message>
     <message>
-        <location filename="../assets/AlbumPage.qml" line="592"/>
+        <location filename="../assets/AlbumPage.qml" line="593"/>
         <source>Retry</source>
         <translation>Riprova</translation>
     </message>
     <message>
-        <location filename="../assets/AlbumPage.qml" line="734"/>
-        <location filename="../assets/AlbumPage.qml" line="794"/>
-        <location filename="../assets/AlbumPage.qml" line="847"/>
+        <location filename="../assets/AlbumPage.qml" line="735"/>
+        <location filename="../assets/AlbumPage.qml" line="795"/>
+        <location filename="../assets/AlbumPage.qml" line="848"/>
         <source>Add to Favorites</source>
         <translation>Aggiungi ai preferiti</translation>
     </message>
     <message>
-        <location filename="../assets/AlbumPage.qml" line="742"/>
-        <location filename="../assets/AlbumPage.qml" line="802"/>
-        <location filename="../assets/AlbumPage.qml" line="855"/>
-        <location filename="../assets/AlbumPage.qml" line="921"/>
+        <location filename="../assets/AlbumPage.qml" line="743"/>
+        <location filename="../assets/AlbumPage.qml" line="803"/>
+        <location filename="../assets/AlbumPage.qml" line="856"/>
+        <location filename="../assets/AlbumPage.qml" line="922"/>
         <source>Make Available Offline</source>
         <extracomment>verb (keeps the song on the phone for offline play), the opposite of &quot;Remove from Offline&quot;
 ----------
@@ -244,8 +244,8 @@ the album&apos;s or playlist&apos;s offline button: Make Available Offline (keep
         <translation>Rendi disponibile offline</translation>
     </message>
     <message>
-        <location filename="../assets/AlbumPage.qml" line="757"/>
-        <location filename="../assets/AlbumPage.qml" line="870"/>
+        <location filename="../assets/AlbumPage.qml" line="758"/>
+        <location filename="../assets/AlbumPage.qml" line="871"/>
         <source>Start Radio</source>
         <translation>Avvia radio</translation>
     </message>
@@ -260,10 +260,10 @@ the album&apos;s or playlist&apos;s offline button: Make Available Offline (keep
         <translation type="obsolete">Riprendi offline</translation>
     </message>
     <message>
-        <location filename="../assets/AlbumPage.qml" line="742"/>
-        <location filename="../assets/AlbumPage.qml" line="802"/>
-        <location filename="../assets/AlbumPage.qml" line="855"/>
-        <location filename="../assets/AlbumPage.qml" line="921"/>
+        <location filename="../assets/AlbumPage.qml" line="743"/>
+        <location filename="../assets/AlbumPage.qml" line="803"/>
+        <location filename="../assets/AlbumPage.qml" line="856"/>
+        <location filename="../assets/AlbumPage.qml" line="922"/>
         <source>Remove from Offline</source>
         <extracomment>verb (keeps the song on the phone for offline play), the opposite of &quot;Remove from Offline&quot;
 ----------
@@ -275,13 +275,13 @@ the album&apos;s or playlist&apos;s offline button: Make Available Offline (keep
         <translation>Rimuovi dall&apos;offline</translation>
     </message>
     <message>
-        <location filename="../assets/AlbumPage.qml" line="906"/>
+        <location filename="../assets/AlbumPage.qml" line="907"/>
         <source>Cancel</source>
         <translation>Annulla</translation>
     </message>
     <message>
-        <location filename="../assets/AlbumPage.qml" line="921"/>
-        <location filename="../assets/AlbumPage.qml" line="932"/>
+        <location filename="../assets/AlbumPage.qml" line="922"/>
+        <location filename="../assets/AlbumPage.qml" line="933"/>
         <source>Stop Download</source>
         <extracomment>the album&apos;s or playlist&apos;s offline button: Make Available Offline (keeps it on the phone), Stop Download (while songs are missing; it removes the offline copy), Remove from Offline
 ----------
@@ -289,7 +289,7 @@ copies the songs into the phone&apos;s Music folder as files: Download, Stop Dow
         <translation>Interrompi il download</translation>
     </message>
     <message>
-        <location filename="../assets/AlbumPage.qml" line="951"/>
+        <location filename="../assets/AlbumPage.qml" line="952"/>
         <source>Refresh Offline</source>
         <extracomment>reads the playlist&apos;s songs again</extracomment>
         <translation>Aggiorna offline</translation>
@@ -300,11 +300,11 @@ copies the songs into the phone&apos;s Music folder as files: Download, Stop Dow
         <translation type="obsolete">Rimuovi download</translation>
     </message>
     <message>
-        <location filename="../assets/AlbumPage.qml" line="750"/>
-        <location filename="../assets/AlbumPage.qml" line="810"/>
-        <location filename="../assets/AlbumPage.qml" line="863"/>
-        <location filename="../assets/AlbumPage.qml" line="905"/>
-        <location filename="../assets/AlbumPage.qml" line="932"/>
+        <location filename="../assets/AlbumPage.qml" line="751"/>
+        <location filename="../assets/AlbumPage.qml" line="811"/>
+        <location filename="../assets/AlbumPage.qml" line="864"/>
+        <location filename="../assets/AlbumPage.qml" line="906"/>
+        <location filename="../assets/AlbumPage.qml" line="933"/>
         <source>Download</source>
         <extracomment>copies the songs into the phone&apos;s Music folder as files
 ----------
@@ -342,7 +342,7 @@ copies the songs into the phone&apos;s Music folder as files: Download, Stop Dow
 <context>
     <name>DockPage</name>
     <message>
-        <location filename="../assets/DockPage.qml" line="323"/>
+        <location filename="../assets/DockPage.qml" line="324"/>
         <source>Loading...</source>
         <translation>Caricamento...</translation>
     </message>
@@ -351,42 +351,42 @@ copies the songs into the phone&apos;s Music folder as files: Download, Stop Dow
         <translation type="obsolete">Chiudi</translation>
     </message>
     <message>
-        <location filename="../assets/DockPage.qml" line="340"/>
+        <location filename="../assets/DockPage.qml" line="341"/>
         <source>Hide Lyrics</source>
         <translation>Nascondi testo</translation>
     </message>
     <message>
-        <location filename="../assets/DockPage.qml" line="340"/>
+        <location filename="../assets/DockPage.qml" line="341"/>
         <source>Show Lyrics</source>
         <translation>Mostra testo</translation>
     </message>
     <message>
-        <location filename="../assets/DockPage.qml" line="411"/>
+        <location filename="../assets/DockPage.qml" line="412"/>
         <source>Previous</source>
         <translation>Precedente</translation>
     </message>
     <message>
-        <location filename="../assets/DockPage.qml" line="431"/>
+        <location filename="../assets/DockPage.qml" line="432"/>
         <source>Pause</source>
         <translation>Pausa</translation>
     </message>
     <message>
-        <location filename="../assets/DockPage.qml" line="431"/>
+        <location filename="../assets/DockPage.qml" line="432"/>
         <source>Play</source>
         <translation>Riproduci</translation>
     </message>
     <message>
-        <location filename="../assets/DockPage.qml" line="450"/>
+        <location filename="../assets/DockPage.qml" line="451"/>
         <source>Next</source>
         <translation>Successivo</translation>
     </message>
     <message>
-        <location filename="../assets/DockPage.qml" line="350"/>
+        <location filename="../assets/DockPage.qml" line="351"/>
         <source>Remove from Favorites</source>
         <translation>Rimuovi dai preferiti</translation>
     </message>
     <message>
-        <location filename="../assets/DockPage.qml" line="350"/>
+        <location filename="../assets/DockPage.qml" line="351"/>
         <source>Add to Favorites</source>
         <translation>Aggiungi ai preferiti</translation>
     </message>
@@ -469,12 +469,12 @@ copies the songs into the phone&apos;s Music folder as files: Download, Stop Dow
         </translation>
     </message>
     <message>
-        <location filename="../assets/DownloadsPage.qml" line="387"/>
+        <location filename="../assets/DownloadsPage.qml" line="388"/>
         <source>Offline</source>
         <translation>Offline</translation>
     </message>
     <message numerus="yes">
-        <location filename="../assets/DownloadsPage.qml" line="388"/>
+        <location filename="../assets/DownloadsPage.qml" line="389"/>
         <source>%n item(s)</source>
         <translation>
             <numerusform>%n elemento</numerusform>
@@ -510,33 +510,33 @@ copies the songs into the phone&apos;s Music folder as files: Download, Stop Dow
         <translation>%1 brani su %2 sono già in Musica. Copiare gli altri %3?</translation>
     </message>
     <message>
-        <location filename="../assets/DownloadsPage.qml" line="413"/>
+        <location filename="../assets/DownloadsPage.qml" line="414"/>
         <source>Copying into Music</source>
         <translation>Copia in Musica in corso</translation>
     </message>
     <message>
-        <location filename="../assets/DownloadsPage.qml" line="447"/>
+        <location filename="../assets/DownloadsPage.qml" line="448"/>
         <source>Songs not offline yet wait for the network and for room in the song cache (Settings, cache size).</source>
         <translation>I brani non ancora offline attendono la rete e spazio nella cache dei brani (Impostazioni, Spazio per i brani).</translation>
     </message>
     <message>
-        <location filename="../assets/DownloadsPage.qml" line="462"/>
+        <location filename="../assets/DownloadsPage.qml" line="463"/>
         <source>Nothing offline yet. Open an album or a playlist and choose Make Available Offline, or choose it on a song: it is kept on the phone and plays without the network.</source>
         <translation>Niente offline per ora. Apri un album o una playlist e scegli Rendi disponibile offline, oppure sceglilo su un brano: resta sul telefono e si riproduce senza rete.</translation>
     </message>
     <message>
-        <location filename="../assets/DownloadsPage.qml" line="480"/>
+        <location filename="../assets/DownloadsPage.qml" line="481"/>
         <source>This page could not be loaded.</source>
         <translation>Impossibile caricare questa pagina.</translation>
     </message>
     <message>
-        <location filename="../assets/DownloadsPage.qml" line="484"/>
+        <location filename="../assets/DownloadsPage.qml" line="485"/>
         <source>Retry</source>
         <translation>Riprova</translation>
     </message>
     <message>
-        <location filename="../assets/DownloadsPage.qml" line="534"/>
-        <location filename="../assets/DownloadsPage.qml" line="588"/>
+        <location filename="../assets/DownloadsPage.qml" line="535"/>
+        <location filename="../assets/DownloadsPage.qml" line="589"/>
         <source>Copy into Music</source>
         <extracomment>copies the songs into the phone&apos;s Music folder; Stop Copy stops that copy
 ----------
@@ -544,8 +544,8 @@ copies the songs into the phone&apos;s Music folder; Stop Copy stops that copy</
         <translation>Copia in Musica</translation>
     </message>
     <message>
-        <location filename="../assets/DownloadsPage.qml" line="534"/>
-        <location filename="../assets/DownloadsPage.qml" line="588"/>
+        <location filename="../assets/DownloadsPage.qml" line="535"/>
+        <location filename="../assets/DownloadsPage.qml" line="589"/>
         <source>Stop Copy</source>
         <extracomment>copies the songs into the phone&apos;s Music folder; Stop Copy stops that copy
 ----------
@@ -553,12 +553,12 @@ copies the songs into the phone&apos;s Music folder; Stop Copy stops that copy</
         <translation>Interrompi la copia</translation>
     </message>
     <message>
-        <location filename="../assets/DownloadsPage.qml" line="624"/>
+        <location filename="../assets/DownloadsPage.qml" line="625"/>
         <source>Copy</source>
         <translation>Copia</translation>
     </message>
     <message>
-        <location filename="../assets/DownloadsPage.qml" line="625"/>
+        <location filename="../assets/DownloadsPage.qml" line="626"/>
         <source>Cancel</source>
         <translation>Annulla</translation>
     </message>
@@ -570,18 +570,18 @@ copies the songs into the phone&apos;s Music folder</extracomment>
         <translation type="obsolete">Scarica</translation>
     </message>
     <message>
-        <location filename="../assets/DownloadsPage.qml" line="541"/>
-        <location filename="../assets/DownloadsPage.qml" line="595"/>
+        <location filename="../assets/DownloadsPage.qml" line="542"/>
+        <location filename="../assets/DownloadsPage.qml" line="596"/>
         <source>Remove from Offline</source>
         <translation>Rimuovi dall&apos;offline</translation>
     </message>
     <message>
-        <location filename="../assets/DownloadsPage.qml" line="580"/>
+        <location filename="../assets/DownloadsPage.qml" line="581"/>
         <source>Resume Offline</source>
         <translation>Riprendi offline</translation>
     </message>
     <message>
-        <location filename="../assets/DownloadsPage.qml" line="580"/>
+        <location filename="../assets/DownloadsPage.qml" line="581"/>
         <source>Pause Offline</source>
         <translation>Metti in pausa offline</translation>
     </message>
@@ -681,23 +681,23 @@ copies the songs into the phone&apos;s Music folder</extracomment>
         <translation type="obsolete">Download aggiornato.</translation>
     </message>
     <message>
-        <location filename="../assets/FavoritesPage.qml" line="310"/>
+        <location filename="../assets/FavoritesPage.qml" line="311"/>
         <source>Shuffle</source>
         <translation>Casuale</translation>
     </message>
     <message>
-        <location filename="../assets/FavoritesPage.qml" line="325"/>
+        <location filename="../assets/FavoritesPage.qml" line="326"/>
         <source>Play All</source>
         <extracomment>plays every song of the list</extracomment>
         <translation>Riproduci tutto</translation>
     </message>
     <message>
-        <location filename="../assets/FavoritesPage.qml" line="347"/>
+        <location filename="../assets/FavoritesPage.qml" line="348"/>
         <source>Favorites</source>
         <translation>Preferiti</translation>
     </message>
     <message numerus="yes">
-        <location filename="../assets/FavoritesPage.qml" line="348"/>
+        <location filename="../assets/FavoritesPage.qml" line="349"/>
         <source>%n track(s)</source>
         <translation>
             <numerusform>%n brano</numerusform>
@@ -750,28 +750,28 @@ copies the songs into the phone&apos;s Music folder</extracomment>
         <translation>%1 brani su %2 sono già in Musica. Copiare gli altri %3?</translation>
     </message>
     <message>
-        <location filename="../assets/FavoritesPage.qml" line="351"/>
+        <location filename="../assets/FavoritesPage.qml" line="352"/>
         <source>No favorites yet. Add a song from its menu.</source>
         <translation>Nessun preferito per ora. Aggiungi un brano dal suo menu.</translation>
     </message>
     <message>
-        <location filename="../assets/FavoritesPage.qml" line="351"/>
+        <location filename="../assets/FavoritesPage.qml" line="352"/>
         <source>This list has no songs.</source>
         <translation>Questo elenco non contiene brani.</translation>
     </message>
     <message>
-        <location filename="../assets/FavoritesPage.qml" line="369"/>
+        <location filename="../assets/FavoritesPage.qml" line="370"/>
         <source>This page could not be loaded.</source>
         <translation>Impossibile caricare questa pagina.</translation>
     </message>
     <message>
-        <location filename="../assets/FavoritesPage.qml" line="373"/>
+        <location filename="../assets/FavoritesPage.qml" line="374"/>
         <source>Retry</source>
         <translation>Riprova</translation>
     </message>
     <message>
-        <location filename="../assets/FavoritesPage.qml" line="429"/>
-        <location filename="../assets/FavoritesPage.qml" line="483"/>
+        <location filename="../assets/FavoritesPage.qml" line="430"/>
+        <location filename="../assets/FavoritesPage.qml" line="484"/>
         <source>Play Next</source>
         <extracomment>puts the song right after the one playing
 ----------
@@ -779,14 +779,14 @@ puts the song right after the one playing</extracomment>
         <translation>Riproduci dopo</translation>
     </message>
     <message>
-        <location filename="../assets/FavoritesPage.qml" line="436"/>
-        <location filename="../assets/FavoritesPage.qml" line="490"/>
+        <location filename="../assets/FavoritesPage.qml" line="437"/>
+        <location filename="../assets/FavoritesPage.qml" line="491"/>
         <source>Add to Queue</source>
         <translation>Aggiungi alla coda</translation>
     </message>
     <message>
-        <location filename="../assets/FavoritesPage.qml" line="444"/>
-        <location filename="../assets/FavoritesPage.qml" line="512"/>
+        <location filename="../assets/FavoritesPage.qml" line="445"/>
+        <location filename="../assets/FavoritesPage.qml" line="513"/>
         <source>Make Available Offline</source>
         <extracomment>verb (keeps the song on the phone for offline play), the opposite of &quot;Remove from Offline&quot;
 ----------
@@ -799,9 +799,9 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation type="obsolete">Scarica</translation>
     </message>
     <message>
-        <location filename="../assets/FavoritesPage.qml" line="444"/>
-        <location filename="../assets/FavoritesPage.qml" line="512"/>
-        <location filename="../assets/FavoritesPage.qml" line="578"/>
+        <location filename="../assets/FavoritesPage.qml" line="445"/>
+        <location filename="../assets/FavoritesPage.qml" line="513"/>
+        <location filename="../assets/FavoritesPage.qml" line="579"/>
         <source>Remove from Offline</source>
         <extracomment>verb (keeps the song on the phone for offline play), the opposite of &quot;Remove from Offline&quot;
 ----------
@@ -809,36 +809,36 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation>Rimuovi dall&apos;offline</translation>
     </message>
     <message>
-        <location filename="../assets/FavoritesPage.qml" line="545"/>
+        <location filename="../assets/FavoritesPage.qml" line="546"/>
         <source>Copy</source>
         <translation>Copia</translation>
     </message>
     <message>
-        <location filename="../assets/FavoritesPage.qml" line="546"/>
+        <location filename="../assets/FavoritesPage.qml" line="547"/>
         <source>Cancel</source>
         <translation>Annulla</translation>
     </message>
     <message>
-        <location filename="../assets/FavoritesPage.qml" line="560"/>
+        <location filename="../assets/FavoritesPage.qml" line="561"/>
         <source>Copy into Music</source>
         <extracomment>copies the songs into the phone&apos;s Music folder; Stop Copy stops that copy</extracomment>
         <translation>Copia in Musica</translation>
     </message>
     <message>
-        <location filename="../assets/FavoritesPage.qml" line="560"/>
+        <location filename="../assets/FavoritesPage.qml" line="561"/>
         <source>Stop Copy</source>
         <extracomment>copies the songs into the phone&apos;s Music folder; Stop Copy stops that copy</extracomment>
         <translation>Interrompi la copia</translation>
     </message>
     <message>
-        <location filename="../assets/FavoritesPage.qml" line="590"/>
+        <location filename="../assets/FavoritesPage.qml" line="591"/>
         <source>Refresh Offline</source>
         <extracomment>reads the playlist&apos;s songs again</extracomment>
         <translation>Aggiorna offline</translation>
     </message>
     <message>
-        <location filename="../assets/FavoritesPage.qml" line="451"/>
-        <location filename="../assets/FavoritesPage.qml" line="497"/>
+        <location filename="../assets/FavoritesPage.qml" line="452"/>
+        <location filename="../assets/FavoritesPage.qml" line="498"/>
         <source>View Album</source>
         <translation>Vedi album</translation>
     </message>
@@ -870,12 +870,12 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation>Elenco offline aggiornato.</translation>
     </message>
     <message>
-        <location filename="../assets/FavoritesPage.qml" line="458"/>
+        <location filename="../assets/FavoritesPage.qml" line="459"/>
         <source>Remove from Favorites</source>
         <translation>Rimuovi dai preferiti</translation>
     </message>
     <message>
-        <location filename="../assets/FavoritesPage.qml" line="504"/>
+        <location filename="../assets/FavoritesPage.qml" line="505"/>
         <source>Add to Favorites</source>
         <translation>Aggiungi ai preferiti</translation>
     </message>
@@ -1013,70 +1013,70 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
 <context>
     <name>NowPlayingPage</name>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="327"/>
+        <location filename="../assets/NowPlayingPage.qml" line="328"/>
         <source>Liked on YouTube</source>
         <translation>Piaciuto su YouTube</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="327"/>
+        <location filename="../assets/NowPlayingPage.qml" line="328"/>
         <source>Like removed on YouTube</source>
         <translation>Mi piace rimosso su YouTube</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="259"/>
+        <location filename="../assets/NowPlayingPage.qml" line="260"/>
         <source>This track has no album page.</source>
         <translation>Questo brano non ha una pagina dell&apos;album.</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="259"/>
+        <location filename="../assets/NowPlayingPage.qml" line="260"/>
         <source>This artist has no page.</source>
         <translation>Questo artista non ha una pagina.</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="648"/>
+        <location filename="../assets/NowPlayingPage.qml" line="649"/>
         <source>Remove from Offline</source>
         <translation>Rimuovi dall&apos;offline</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="648"/>
+        <location filename="../assets/NowPlayingPage.qml" line="649"/>
         <source>Make Available Offline</source>
         <translation>Rendi disponibile offline</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="648"/>
-        <location filename="../assets/NowPlayingPage.qml" line="659"/>
+        <location filename="../assets/NowPlayingPage.qml" line="649"/>
+        <location filename="../assets/NowPlayingPage.qml" line="660"/>
         <source>Stop Download</source>
         <extracomment>copies the song into the phone&apos;s Music folder: Download, Stop Download (stops that copy), Downloaded (the song is there)</extracomment>
         <translation>Interrompi il download</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="659"/>
+        <location filename="../assets/NowPlayingPage.qml" line="660"/>
         <source>Downloaded</source>
         <extracomment>copies the song into the phone&apos;s Music folder: Download, Stop Download (stops that copy), Downloaded (the song is there)</extracomment>
         <translation>Scaricato</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="833"/>
+        <location filename="../assets/NowPlayingPage.qml" line="834"/>
         <source>Close</source>
         <translation>Chiudi</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="589"/>
+        <location filename="../assets/NowPlayingPage.qml" line="590"/>
         <source>Previous</source>
         <translation>Precedente</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="187"/>
+        <location filename="../assets/NowPlayingPage.qml" line="188"/>
         <source>This song is already in Music.</source>
         <translation>Questo brano è già in Musica.</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="206"/>
+        <location filename="../assets/NowPlayingPage.qml" line="207"/>
         <source>This song is offline with an album or playlist: remove that from Offline.</source>
         <translation>Questo brano è offline con un album o una playlist: rimuovilo dall&apos;offline da lì.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../assets/NowPlayingPage.qml" line="282"/>
+        <location filename="../assets/NowPlayingPage.qml" line="283"/>
         <source>Downloading %n song(s) to Music.</source>
         <translation>
             <numerusform>Scaricamento di %n brano in Musica.</numerusform>
@@ -1084,54 +1084,54 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         </translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="309"/>
+        <location filename="../assets/NowPlayingPage.qml" line="310"/>
         <source>Making it available offline.</source>
         <translation>Sto rendendo disponibile offline.</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="309"/>
+        <location filename="../assets/NowPlayingPage.qml" line="310"/>
         <source>Removed from Offline.</source>
         <translation>Rimosso dall&apos;offline.</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="601"/>
+        <location filename="../assets/NowPlayingPage.qml" line="602"/>
         <source>Pause</source>
         <extracomment>verbs, the button that pauses or starts playback</extracomment>
         <translation>Pausa</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="601"/>
+        <location filename="../assets/NowPlayingPage.qml" line="602"/>
         <source>Play</source>
         <extracomment>verbs, the button that pauses or starts playback</extracomment>
         <translation>Riproduci</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="612"/>
+        <location filename="../assets/NowPlayingPage.qml" line="613"/>
         <source>Next</source>
         <translation>Successivo</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="623"/>
+        <location filename="../assets/NowPlayingPage.qml" line="624"/>
         <source>Queue</source>
         <translation>Coda</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="543"/>
+        <location filename="../assets/NowPlayingPage.qml" line="544"/>
         <source>View Podcast</source>
         <translation>Vedi podcast</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="543"/>
+        <location filename="../assets/NowPlayingPage.qml" line="544"/>
         <source>View Album</source>
         <translation>Vedi album</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="550"/>
+        <location filename="../assets/NowPlayingPage.qml" line="551"/>
         <source>View Artist</source>
         <translation>Vedi artista</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="523"/>
+        <location filename="../assets/NowPlayingPage.qml" line="524"/>
         <source>Start Radio</source>
         <translation>Avvia radio</translation>
     </message>
@@ -1151,14 +1151,14 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation type="obsolete">Rimosso dai download.</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="634"/>
-        <location filename="../assets/NowPlayingPage.qml" line="892"/>
+        <location filename="../assets/NowPlayingPage.qml" line="635"/>
+        <location filename="../assets/NowPlayingPage.qml" line="893"/>
         <source>Remove from Favorites</source>
         <translation>Rimuovi dai preferiti</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="634"/>
-        <location filename="../assets/NowPlayingPage.qml" line="892"/>
+        <location filename="../assets/NowPlayingPage.qml" line="635"/>
+        <location filename="../assets/NowPlayingPage.qml" line="893"/>
         <source>Add to Favorites</source>
         <translation>Aggiungi ai preferiti</translation>
     </message>
@@ -1167,7 +1167,7 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation type="obsolete">Rimuovi download</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="659"/>
+        <location filename="../assets/NowPlayingPage.qml" line="660"/>
         <source>Download</source>
         <extracomment>copies the song into the phone&apos;s Music folder: Download, Stop Download (stops that copy), Downloaded (the song is there)</extracomment>
         <translation>Scarica</translation>
@@ -1178,47 +1178,47 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation type="obsolete">Salva in Musica</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="679"/>
+        <location filename="../assets/NowPlayingPage.qml" line="680"/>
         <source>Like on YouTube</source>
         <translation>Mi piace su YouTube</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="679"/>
+        <location filename="../assets/NowPlayingPage.qml" line="680"/>
         <source>Remove Like on YouTube</source>
         <translation>Rimuovi Mi piace su YouTube</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="703"/>
+        <location filename="../assets/NowPlayingPage.qml" line="704"/>
         <source>Equalizer (Off)</source>
         <translation>Equalizzatore (disattivo)</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="703"/>
+        <location filename="../assets/NowPlayingPage.qml" line="704"/>
         <source>Equalizer (On)</source>
         <translation>Equalizzatore (attivo)</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="714"/>
+        <location filename="../assets/NowPlayingPage.qml" line="715"/>
         <source>Properties</source>
         <translation>Proprietà</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="825"/>
+        <location filename="../assets/NowPlayingPage.qml" line="826"/>
         <source>Loading...</source>
         <translation>Caricamento...</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="880"/>
+        <location filename="../assets/NowPlayingPage.qml" line="881"/>
         <source>Hide Lyrics</source>
         <translation>Nascondi testo</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="880"/>
+        <location filename="../assets/NowPlayingPage.qml" line="881"/>
         <source>Show Lyrics</source>
         <translation>Mostra testo</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="533"/>
+        <location filename="../assets/NowPlayingPage.qml" line="534"/>
         <source>Docked Mode</source>
         <translation>Modalità dock</translation>
     </message>
@@ -1236,102 +1236,102 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation type="obsolete">Scaricamento in corso.</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="240"/>
+        <location filename="../assets/QueuePage.qml" line="241"/>
         <source>Making it available offline.</source>
         <translation>Sto rendendo disponibile offline.</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="240"/>
+        <location filename="../assets/QueuePage.qml" line="241"/>
         <source>Removed from Offline.</source>
         <translation>Rimosso dall&apos;offline.</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="240"/>
+        <location filename="../assets/QueuePage.qml" line="241"/>
         <source>This song is offline with an album or playlist: remove that from Offline.</source>
         <translation>Questo brano è offline con un album o una playlist: rimuovilo dall&apos;offline da lì.</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="283"/>
+        <location filename="../assets/QueuePage.qml" line="284"/>
         <source>Done</source>
         <extracomment>the button that switches the queue to a mode where rows can be dragged (Edit Order), and back (Done)</extracomment>
         <translation>Fine</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="283"/>
+        <location filename="../assets/QueuePage.qml" line="284"/>
         <source>Edit Order</source>
         <extracomment>the button that switches the queue to a mode where rows can be dragged (Edit Order), and back (Done)</extracomment>
         <translation>Modifica ordine</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="294"/>
+        <location filename="../assets/QueuePage.qml" line="295"/>
         <source>Shuffle: On</source>
         <translation>Casuale: attivo</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="294"/>
+        <location filename="../assets/QueuePage.qml" line="295"/>
         <source>Shuffle: Off</source>
         <translation>Casuale: disattivo</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="310"/>
+        <location filename="../assets/QueuePage.qml" line="311"/>
         <source>Sort by Title</source>
         <translation>Ordina per titolo</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="318"/>
+        <location filename="../assets/QueuePage.qml" line="319"/>
         <source>Sort by Artist</source>
         <translation>Ordina per artista</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="326"/>
+        <location filename="../assets/QueuePage.qml" line="327"/>
         <source>Sort by Album</source>
         <translation>Ordina per album</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="334"/>
+        <location filename="../assets/QueuePage.qml" line="335"/>
         <source>Sort by Length</source>
         <translation>Ordina per durata</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="343"/>
+        <location filename="../assets/QueuePage.qml" line="344"/>
         <source>Pause</source>
         <extracomment>verbs, the button that pauses or starts playback</extracomment>
         <translation>Pausa</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="343"/>
+        <location filename="../assets/QueuePage.qml" line="344"/>
         <source>Play</source>
         <extracomment>verbs, the button that pauses or starts playback</extracomment>
         <translation>Riproduci</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="354"/>
+        <location filename="../assets/QueuePage.qml" line="355"/>
         <source>Next</source>
         <translation>Successivo</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="365"/>
+        <location filename="../assets/QueuePage.qml" line="366"/>
         <source>Previous</source>
         <translation>Precedente</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="378"/>
+        <location filename="../assets/QueuePage.qml" line="379"/>
         <source>Clear</source>
         <extracomment>verb, empties the queue</extracomment>
         <translation>Svuota</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="393"/>
+        <location filename="../assets/QueuePage.qml" line="394"/>
         <source>Drag a row to move it</source>
         <translation>Trascinare una riga per spostarla</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="393"/>
+        <location filename="../assets/QueuePage.qml" line="394"/>
         <source>Queue</source>
         <translation>Coda</translation>
     </message>
     <message numerus="yes">
-        <location filename="../assets/QueuePage.qml" line="394"/>
+        <location filename="../assets/QueuePage.qml" line="395"/>
         <source>%n track(s)</source>
         <translation>
             <numerusform>%n brano</numerusform>
@@ -1339,29 +1339,29 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         </translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="397"/>
+        <location filename="../assets/QueuePage.qml" line="398"/>
         <source>The queue is empty. Play something from Search.</source>
         <translation>La coda è vuota. Riprodurre un brano da Cerca.</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="479"/>
+        <location filename="../assets/QueuePage.qml" line="480"/>
         <source>Play Next</source>
         <extracomment>puts the song right after the one playing</extracomment>
         <translation>Riproduci dopo</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="486"/>
+        <location filename="../assets/QueuePage.qml" line="487"/>
         <source>Add to Favorites</source>
         <translation>Aggiungi ai preferiti</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="494"/>
+        <location filename="../assets/QueuePage.qml" line="495"/>
         <source>Make Available Offline</source>
         <extracomment>verb (keeps the song on the phone for offline play), the opposite of &quot;Remove from Offline&quot;</extracomment>
         <translation>Rendi disponibile offline</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="494"/>
+        <location filename="../assets/QueuePage.qml" line="495"/>
         <source>Remove from Offline</source>
         <extracomment>verb (keeps the song on the phone for offline play), the opposite of &quot;Remove from Offline&quot;</extracomment>
         <translation>Rimuovi dall&apos;offline</translation>
@@ -1372,7 +1372,7 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation type="obsolete">Scarica</translation>
     </message>
     <message>
-        <location filename="../assets/QueuePage.qml" line="502"/>
+        <location filename="../assets/QueuePage.qml" line="503"/>
         <source>Remove</source>
         <extracomment>removes the song from the queue</extracomment>
         <translation>Rimuovi</translation>
@@ -1405,18 +1405,18 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation>Questo brano non ha una pagina dell&apos;album.</translation>
     </message>
     <message>
-        <location filename="../assets/RecentPage.qml" line="147"/>
+        <location filename="../assets/RecentPage.qml" line="148"/>
         <source>Play All</source>
         <extracomment>plays every song of the list</extracomment>
         <translation>Riproduci tutto</translation>
     </message>
     <message>
-        <location filename="../assets/RecentPage.qml" line="169"/>
+        <location filename="../assets/RecentPage.qml" line="170"/>
         <source>Recently played</source>
         <translation>Riprodotti di recente</translation>
     </message>
     <message numerus="yes">
-        <location filename="../assets/RecentPage.qml" line="170"/>
+        <location filename="../assets/RecentPage.qml" line="171"/>
         <source>%n track(s)</source>
         <translation>
             <numerusform>%n brano</numerusform>
@@ -1424,44 +1424,44 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         </translation>
     </message>
     <message>
-        <location filename="../assets/RecentPage.qml" line="173"/>
+        <location filename="../assets/RecentPage.qml" line="174"/>
         <source>Nothing yet. What you listen to shows up here.</source>
         <translation>Ancora niente. I brani ascoltati compariranno qui.</translation>
     </message>
     <message>
-        <location filename="../assets/RecentPage.qml" line="191"/>
+        <location filename="../assets/RecentPage.qml" line="192"/>
         <source>This page could not be loaded.</source>
         <translation>Impossibile caricare questa pagina.</translation>
     </message>
     <message>
-        <location filename="../assets/RecentPage.qml" line="195"/>
+        <location filename="../assets/RecentPage.qml" line="196"/>
         <source>Retry</source>
         <translation>Riprova</translation>
     </message>
     <message>
-        <location filename="../assets/RecentPage.qml" line="246"/>
+        <location filename="../assets/RecentPage.qml" line="247"/>
         <source>Play Next</source>
         <extracomment>puts the song right after the one playing</extracomment>
         <translation>Riproduci dopo</translation>
     </message>
     <message>
-        <location filename="../assets/RecentPage.qml" line="253"/>
+        <location filename="../assets/RecentPage.qml" line="254"/>
         <source>Add to Queue</source>
         <translation>Aggiungi alla coda</translation>
     </message>
     <message>
-        <location filename="../assets/RecentPage.qml" line="260"/>
+        <location filename="../assets/RecentPage.qml" line="261"/>
         <source>Add to Favorites</source>
         <translation>Aggiungi ai preferiti</translation>
     </message>
     <message>
-        <location filename="../assets/RecentPage.qml" line="268"/>
+        <location filename="../assets/RecentPage.qml" line="269"/>
         <source>Make Available Offline</source>
         <extracomment>verb (keeps the song on the phone for offline play), the opposite of &quot;Remove from Offline&quot;</extracomment>
         <translation>Rendi disponibile offline</translation>
     </message>
     <message>
-        <location filename="../assets/RecentPage.qml" line="268"/>
+        <location filename="../assets/RecentPage.qml" line="269"/>
         <source>Remove from Offline</source>
         <extracomment>verb (keeps the song on the phone for offline play), the opposite of &quot;Remove from Offline&quot;</extracomment>
         <translation>Rimuovi dall&apos;offline</translation>
@@ -1472,7 +1472,7 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation type="obsolete">Scarica</translation>
     </message>
     <message>
-        <location filename="../assets/RecentPage.qml" line="275"/>
+        <location filename="../assets/RecentPage.qml" line="276"/>
         <source>View Album</source>
         <translation>Vedi album</translation>
     </message>
@@ -1509,77 +1509,77 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation>Questo brano non ha una pagina dell&apos;album.</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="150"/>
+        <location filename="../assets/SearchPage.qml" line="151"/>
         <source>More</source>
         <translation>Altro</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="180"/>
+        <location filename="../assets/SearchPage.qml" line="181"/>
         <source>The engine is not connected.</source>
         <translation>Il motore non è connesso.</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="281"/>
+        <location filename="../assets/SearchPage.qml" line="282"/>
         <source>Search</source>
         <translation>Cerca</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="298"/>
+        <location filename="../assets/SearchPage.qml" line="299"/>
         <source>All</source>
         <translation>Tutti</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="303"/>
+        <location filename="../assets/SearchPage.qml" line="304"/>
         <source>Songs</source>
         <translation>Brani</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="307"/>
+        <location filename="../assets/SearchPage.qml" line="308"/>
         <source>Artists</source>
         <translation>Artisti</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="311"/>
+        <location filename="../assets/SearchPage.qml" line="312"/>
         <source>Podcasts</source>
         <translation>Podcast</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="328"/>
+        <location filename="../assets/SearchPage.qml" line="329"/>
         <source>No results.</source>
         <translation>Nessun risultato.</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="337"/>
+        <location filename="../assets/SearchPage.qml" line="338"/>
         <source>The search could not be done.</source>
         <translation>Impossibile eseguire la ricerca.</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="341"/>
+        <location filename="../assets/SearchPage.qml" line="342"/>
         <source>Retry</source>
         <translation>Riprova</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="427"/>
-        <location filename="../assets/SearchPage.qml" line="480"/>
+        <location filename="../assets/SearchPage.qml" line="428"/>
+        <location filename="../assets/SearchPage.qml" line="481"/>
         <source>Play Next</source>
         <extracomment>puts the song right after the one playing</extracomment>
         <translation>Riproduci dopo</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="434"/>
-        <location filename="../assets/SearchPage.qml" line="487"/>
+        <location filename="../assets/SearchPage.qml" line="435"/>
+        <location filename="../assets/SearchPage.qml" line="488"/>
         <source>Add to Queue</source>
         <translation>Aggiungi alla coda</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="441"/>
-        <location filename="../assets/SearchPage.qml" line="494"/>
+        <location filename="../assets/SearchPage.qml" line="442"/>
+        <location filename="../assets/SearchPage.qml" line="495"/>
         <source>Add to Favorites</source>
         <translation>Aggiungi ai preferiti</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="449"/>
-        <location filename="../assets/SearchPage.qml" line="502"/>
+        <location filename="../assets/SearchPage.qml" line="450"/>
+        <location filename="../assets/SearchPage.qml" line="503"/>
         <source>Make Available Offline</source>
         <extracomment>verb (keeps the song on the phone for offline play), the opposite of &quot;Remove from Offline&quot;
 ----------
@@ -1587,8 +1587,8 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation>Rendi disponibile offline</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="449"/>
-        <location filename="../assets/SearchPage.qml" line="502"/>
+        <location filename="../assets/SearchPage.qml" line="450"/>
+        <location filename="../assets/SearchPage.qml" line="503"/>
         <source>Remove from Offline</source>
         <extracomment>verb (keeps the song on the phone for offline play), the opposite of &quot;Remove from Offline&quot;
 ----------
@@ -1603,12 +1603,12 @@ verb (keeps the song on the phone), the opposite of &quot;Remove Download&quot;<
         <translation type="obsolete">Scarica</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="456"/>
+        <location filename="../assets/SearchPage.qml" line="457"/>
         <source>View Album</source>
         <translation>Vedi album</translation>
     </message>
     <message>
-        <location filename="../assets/SearchPage.qml" line="509"/>
+        <location filename="../assets/SearchPage.qml" line="510"/>
         <source>View Podcast</source>
         <translation>Vedi podcast</translation>
     </message>
@@ -1895,7 +1895,7 @@ verb (keeps the song on the phone), the opposite of &quot;Remove Download&quot;<
     </message>
     <message>
         <location filename="../assets/ShelfPage.qml" line="88"/>
-        <location filename="../assets/ShelfPage.qml" line="413"/>
+        <location filename="../assets/ShelfPage.qml" line="414"/>
         <source>This page could not be loaded.</source>
         <translation>Impossibile caricare questa pagina.</translation>
     </message>
@@ -1905,7 +1905,7 @@ verb (keeps the song on the phone), the opposite of &quot;Remove Download&quot;<
     </message>
     <message>
         <location filename="../assets/ShelfPage.qml" line="87"/>
-        <location filename="../assets/ShelfPage.qml" line="417"/>
+        <location filename="../assets/ShelfPage.qml" line="418"/>
         <source>Retry</source>
         <translation>Riprova</translation>
     </message>
@@ -1933,32 +1933,32 @@ verb (keeps the song on the phone), the opposite of &quot;Remove Download&quot;<
         </translation>
     </message>
     <message>
-        <location filename="../assets/ShelfPage.qml" line="404"/>
+        <location filename="../assets/ShelfPage.qml" line="405"/>
         <source>Nothing here yet.</source>
         <translation>Ancora niente qui.</translation>
     </message>
     <message>
-        <location filename="../assets/ShelfPage.qml" line="526"/>
-        <location filename="../assets/ShelfPage.qml" line="580"/>
+        <location filename="../assets/ShelfPage.qml" line="527"/>
+        <location filename="../assets/ShelfPage.qml" line="581"/>
         <source>Play Next</source>
         <extracomment>puts the song right after the one playing</extracomment>
         <translation>Riproduci dopo</translation>
     </message>
     <message>
-        <location filename="../assets/ShelfPage.qml" line="533"/>
-        <location filename="../assets/ShelfPage.qml" line="587"/>
+        <location filename="../assets/ShelfPage.qml" line="534"/>
+        <location filename="../assets/ShelfPage.qml" line="588"/>
         <source>Add to Queue</source>
         <translation>Aggiungi alla coda</translation>
     </message>
     <message>
-        <location filename="../assets/ShelfPage.qml" line="540"/>
-        <location filename="../assets/ShelfPage.qml" line="594"/>
+        <location filename="../assets/ShelfPage.qml" line="541"/>
+        <location filename="../assets/ShelfPage.qml" line="595"/>
         <source>Add to Favorites</source>
         <translation>Aggiungi ai preferiti</translation>
     </message>
     <message>
-        <location filename="../assets/ShelfPage.qml" line="548"/>
-        <location filename="../assets/ShelfPage.qml" line="602"/>
+        <location filename="../assets/ShelfPage.qml" line="549"/>
+        <location filename="../assets/ShelfPage.qml" line="603"/>
         <source>Make Available Offline</source>
         <extracomment>verb (keeps the song on the phone for offline play), the opposite of &quot;Remove from Offline&quot;
 ----------
@@ -1966,8 +1966,8 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation>Rendi disponibile offline</translation>
     </message>
     <message>
-        <location filename="../assets/ShelfPage.qml" line="548"/>
-        <location filename="../assets/ShelfPage.qml" line="602"/>
+        <location filename="../assets/ShelfPage.qml" line="549"/>
+        <location filename="../assets/ShelfPage.qml" line="603"/>
         <source>Remove from Offline</source>
         <extracomment>verb (keeps the song on the phone for offline play), the opposite of &quot;Remove from Offline&quot;
 ----------
@@ -1975,8 +1975,8 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation>Rimuovi dall&apos;offline</translation>
     </message>
     <message>
-        <location filename="../assets/ShelfPage.qml" line="556"/>
-        <location filename="../assets/ShelfPage.qml" line="610"/>
+        <location filename="../assets/ShelfPage.qml" line="557"/>
+        <location filename="../assets/ShelfPage.qml" line="611"/>
         <source>Download</source>
         <extracomment>copies the songs into the phone&apos;s Music folder as files
 ----------
@@ -1984,12 +1984,12 @@ copies the songs into the phone&apos;s Music folder as files</extracomment>
         <translation>Scarica</translation>
     </message>
     <message>
-        <location filename="../assets/ShelfPage.qml" line="617"/>
+        <location filename="../assets/ShelfPage.qml" line="618"/>
         <source>View Podcast</source>
         <translation>Vedi podcast</translation>
     </message>
     <message>
-        <location filename="../assets/ShelfPage.qml" line="704"/>
+        <location filename="../assets/ShelfPage.qml" line="705"/>
         <source>Play</source>
         <extracomment>verb, starts playback</extracomment>
         <translation>Riproduci</translation>
