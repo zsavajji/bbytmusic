@@ -1,0 +1,47 @@
+# Changelog
+
+## 1.0.4 (2026-12-06)
+
+### FIXED
+- The app no longer freezes while a large playlist (hundreds of songs) loads its covers; the engine
+  kept playing but the screen stopped answering for up to half a minute.
+- Writing the app's log no longer holds up the screen on a busy phone.
+
+## 1.0.3
+
+### NEW
+- **Lyrics** in Now Playing: synced lyrics follow the song, a tap on a line jumps to it, and Sync
+  brings the view back to the current line after you scroll.
+- **Docked Mode**: a full-screen player with large artwork, big controls and lyrics on demand. It
+  opens by itself on an external display (HDMI or Miracast) or from Now Playing's menu, and keeps
+  the screen awake.
+- **Make Available Offline**: keep an album, a playlist or a single song in the app to play without
+  a connection. Pause, resume or stop it, and follow its progress on the new Offline page (Library).
+  Offline songs carry an icon on their row and in Now Playing.
+- **Download**: save an album, a playlist or a song into Music/BBMusic as tagged `.m4a` files (title,
+  artist, album, track number, cover) for the stock Music app. Albums go under their artist,
+  playlists in their own folder. Downloads can be stopped, and songs already in Music are counted
+  first so only the missing ones are copied.
+- **music.youtube.com links** open in BBMusic: a song plays with its radio; an album, playlist,
+  artist or search opens in the app.
+- Settings, "When the app closes": choose whether a paused song stays ready to resume from the
+  headset or the overlay after you close the app.
+- Swipe down on Now Playing to close it.
+
+### IMPROVED
+- The engine closes with the app when nothing is playing, instead of staying in the background.
+- Faster start: the engine answers about 2.5 s sooner on phones with many saved covers.
+- Now Playing opens at once and loads its details afterwards.
+- Song rows look like the system's own lists and show the offline icon before the time.
+- Docked Mode fits the Q10 and the Classic: smaller text, the current lyric line centred.
+- The mini-player strip on the Passport is smaller.
+- Favorites are a plain list again; use Make Available Offline to keep songs on the phone.
+- When YouTube asks to confirm you are not a bot, one message says "Please sign in to continue."
+- The engine uses OpenSSL in place of wolfSSL, and the app and engine are built for the
+  processor's NEON instructions.
+
+### FIXED
+- The Classic's Back key closes Now Playing instead of sending the app to the background.
+- BBMusic no longer takes the media keys every time it starts with a saved queue.
+- Opening an album, the queue or a shelf from Now Playing no longer crashes once the player has
+  closed.
