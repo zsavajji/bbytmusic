@@ -1013,70 +1013,70 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
 <context>
     <name>NowPlayingPage</name>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="328"/>
+        <location filename="../assets/NowPlayingPage.qml" line="357"/>
         <source>Liked on YouTube</source>
         <translation>YouTube पर पसंद किया</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="328"/>
+        <location filename="../assets/NowPlayingPage.qml" line="357"/>
         <source>Like removed on YouTube</source>
         <translation>YouTube पर पसंद हटाई गई</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="260"/>
+        <location filename="../assets/NowPlayingPage.qml" line="289"/>
         <source>This track has no album page.</source>
         <translation>इस ट्रैक का कोई एल्बम पेज नहीं है।</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="260"/>
+        <location filename="../assets/NowPlayingPage.qml" line="289"/>
         <source>This artist has no page.</source>
         <translation>इस कलाकार का कोई पेज नहीं है।</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="649"/>
+        <location filename="../assets/NowPlayingPage.qml" line="682"/>
         <source>Remove from Offline</source>
         <translation>ऑफ़लाइन से हटाएं</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="649"/>
+        <location filename="../assets/NowPlayingPage.qml" line="682"/>
         <source>Make Available Offline</source>
         <translation>ऑफ़लाइन उपलब्ध कराएं</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="649"/>
-        <location filename="../assets/NowPlayingPage.qml" line="660"/>
+        <location filename="../assets/NowPlayingPage.qml" line="682"/>
+        <location filename="../assets/NowPlayingPage.qml" line="693"/>
         <source>Stop Download</source>
         <extracomment>copies the song into the phone&apos;s Music folder: Download, Stop Download (stops that copy), Downloaded (the song is there)</extracomment>
         <translation>डाउनलोड रोकें</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="660"/>
+        <location filename="../assets/NowPlayingPage.qml" line="693"/>
         <source>Downloaded</source>
         <extracomment>copies the song into the phone&apos;s Music folder: Download, Stop Download (stops that copy), Downloaded (the song is there)</extracomment>
         <translation>डाउनलोड हो गया</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="834"/>
+        <location filename="../assets/NowPlayingPage.qml" line="868"/>
         <source>Close</source>
         <translation>बंद करें</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="590"/>
+        <location filename="../assets/NowPlayingPage.qml" line="623"/>
         <source>Previous</source>
         <translation>पिछला</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="188"/>
+        <location filename="../assets/NowPlayingPage.qml" line="217"/>
         <source>This song is already in Music.</source>
         <translation>यह गाना पहले से संगीत में है।</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="207"/>
+        <location filename="../assets/NowPlayingPage.qml" line="236"/>
         <source>This song is offline with an album or playlist: remove that from Offline.</source>
         <translation>यह गाना किसी एल्बम या प्लेलिस्ट के साथ ऑफ़लाइन है: उसे वहीं से ऑफ़लाइन से हटाएं।</translation>
     </message>
     <message numerus="yes">
-        <location filename="../assets/NowPlayingPage.qml" line="283"/>
+        <location filename="../assets/NowPlayingPage.qml" line="312"/>
         <source>Downloading %n song(s) to Music.</source>
         <translation>
             <numerusform>%n गाना संगीत में डाउनलोड हो रहा है।</numerusform>
@@ -1084,54 +1084,54 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         </translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="310"/>
+        <location filename="../assets/NowPlayingPage.qml" line="339"/>
         <source>Making it available offline.</source>
         <translation>ऑफ़लाइन उपलब्ध कराया जा रहा है।</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="310"/>
+        <location filename="../assets/NowPlayingPage.qml" line="339"/>
         <source>Removed from Offline.</source>
         <translation>ऑफ़लाइन से हटाया गया।</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="602"/>
+        <location filename="../assets/NowPlayingPage.qml" line="635"/>
         <source>Pause</source>
         <extracomment>verbs, the button that pauses or starts playback</extracomment>
         <translation>पॉज़</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="602"/>
+        <location filename="../assets/NowPlayingPage.qml" line="635"/>
         <source>Play</source>
         <extracomment>verbs, the button that pauses or starts playback</extracomment>
         <translation>चलाएं</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="613"/>
+        <location filename="../assets/NowPlayingPage.qml" line="646"/>
         <source>Next</source>
         <translation>अगला</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="624"/>
+        <location filename="../assets/NowPlayingPage.qml" line="657"/>
         <source>Queue</source>
         <translation>कतार</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="544"/>
+        <location filename="../assets/NowPlayingPage.qml" line="577"/>
         <source>View Podcast</source>
         <translation>पॉडकास्ट देखें</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="544"/>
+        <location filename="../assets/NowPlayingPage.qml" line="577"/>
         <source>View Album</source>
         <translation>एल्बम देखें</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="551"/>
+        <location filename="../assets/NowPlayingPage.qml" line="584"/>
         <source>View Artist</source>
         <translation>कलाकार देखें</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="524"/>
+        <location filename="../assets/NowPlayingPage.qml" line="557"/>
         <source>Start Radio</source>
         <translation>रेडियो शुरू करें</translation>
     </message>
@@ -1151,14 +1151,14 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation type="obsolete">डाउनलोड से हटाया गया।</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="635"/>
-        <location filename="../assets/NowPlayingPage.qml" line="893"/>
+        <location filename="../assets/NowPlayingPage.qml" line="668"/>
+        <location filename="../assets/NowPlayingPage.qml" line="973"/>
         <source>Remove from Favorites</source>
         <translation>पसंदीदा से हटाएं</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="635"/>
-        <location filename="../assets/NowPlayingPage.qml" line="893"/>
+        <location filename="../assets/NowPlayingPage.qml" line="668"/>
+        <location filename="../assets/NowPlayingPage.qml" line="973"/>
         <source>Add to Favorites</source>
         <translation>पसंदीदा में जोड़ें</translation>
     </message>
@@ -1167,7 +1167,7 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation type="obsolete">डाउनलोड हटाएं</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="660"/>
+        <location filename="../assets/NowPlayingPage.qml" line="693"/>
         <source>Download</source>
         <extracomment>copies the song into the phone&apos;s Music folder: Download, Stop Download (stops that copy), Downloaded (the song is there)</extracomment>
         <translation>डाउनलोड करें</translation>
@@ -1178,47 +1178,47 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation type="obsolete">संगीत में सहेजें</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="680"/>
+        <location filename="../assets/NowPlayingPage.qml" line="713"/>
         <source>Like on YouTube</source>
         <translation>YouTube पर पसंद करें</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="680"/>
+        <location filename="../assets/NowPlayingPage.qml" line="713"/>
         <source>Remove Like on YouTube</source>
         <translation>YouTube पर पसंद हटाएं</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="704"/>
+        <location filename="../assets/NowPlayingPage.qml" line="737"/>
         <source>Equalizer (Off)</source>
         <translation>इक्वलाइज़र (बंद)</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="704"/>
+        <location filename="../assets/NowPlayingPage.qml" line="737"/>
         <source>Equalizer (On)</source>
         <translation>इक्वलाइज़र (चालू)</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="715"/>
+        <location filename="../assets/NowPlayingPage.qml" line="748"/>
         <source>Properties</source>
         <translation>विवरण</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="826"/>
+        <location filename="../assets/NowPlayingPage.qml" line="860"/>
         <source>Loading...</source>
         <translation>लोड हो रहा है...</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="881"/>
+        <location filename="../assets/NowPlayingPage.qml" line="961"/>
         <source>Hide Lyrics</source>
         <translation>बोल छिपाएँ</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="881"/>
+        <location filename="../assets/NowPlayingPage.qml" line="961"/>
         <source>Show Lyrics</source>
         <translation>बोल दिखाएँ</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="534"/>
+        <location filename="../assets/NowPlayingPage.qml" line="567"/>
         <source>Docked Mode</source>
         <translation>डॉक मोड</translation>
     </message>
@@ -2115,6 +2115,59 @@ copies the songs into the phone&apos;s Music folder as files</extracomment>
         <location filename="../assets/TrackInfo.qml" line="37"/>
         <source>Close</source>
         <translation>बंद करें</translation>
+    </message>
+</context>
+<context>
+    <name>UpNext</name>
+    <message>
+        <location filename="../assets/UpNext.qml" line="43"/>
+        <source>Playing</source>
+        <extracomment>shown on the row of the song that is playing now</extracomment>
+        <translation>चल रहा है</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="164"/>
+        <source>Making it available offline.</source>
+        <translation>ऑफ़लाइन उपलब्ध कराया जा रहा है।</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="164"/>
+        <source>Removed from Offline.</source>
+        <translation>ऑफ़लाइन से हटाया गया।</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="164"/>
+        <source>This song is offline with an album or playlist: remove that from Offline.</source>
+        <translation>यह गाना किसी एल्बम या प्लेलिस्ट के साथ ऑफ़लाइन है: उसे वहीं से ऑफ़लाइन से हटाएं।</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="253"/>
+        <source>Play Next</source>
+        <extracomment>puts the song right after the one playing</extracomment>
+        <translation>अगला चलाएं</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="260"/>
+        <source>Add to Favorites</source>
+        <translation>पसंदीदा में जोड़ें</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="268"/>
+        <source>Remove from Offline</source>
+        <extracomment>verb (keeps the song on the phone for offline play), the opposite of &quot;Remove from Offline&quot;</extracomment>
+        <translation>ऑफ़लाइन से हटाएं</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="268"/>
+        <source>Make Available Offline</source>
+        <extracomment>verb (keeps the song on the phone for offline play), the opposite of &quot;Remove from Offline&quot;</extracomment>
+        <translation>ऑफ़लाइन उपलब्ध कराएं</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="276"/>
+        <source>Remove</source>
+        <extracomment>removes the song from the queue</extracomment>
+        <translation>हटाएं</translation>
     </message>
 </context>
 <context>

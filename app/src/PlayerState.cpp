@@ -1,5 +1,8 @@
 #include "PlayerState.h"
 
+#include <audio/audio_manager_device.h>
+#include <audio/audio_manager_volume.h>
+
 PlayerState::PlayerState(QObject *parent)
     : QObject(parent)
     , m_state("stopped")
@@ -16,6 +19,17 @@ PlayerState::PlayerState(QObject *parent)
     m_tick.setInterval(250);
     connect(&m_tick, SIGNAL(timeout()), this, SLOT(tick()));
     m_tick.start();
+}
+
+double PlayerState::volume() const
+{
+    double level = 0;
+    return audio_manager_get_output_level(AUDIO_DEVICE_DEFAULT, &level) == 0 ? level : -1;
+}
+
+void PlayerState::setVolume(double percent)
+{
+    audio_manager_set_output_level(AUDIO_DEVICE_DEFAULT, qBound(0.0, percent, 100.0));
 }
 
 QString PlayerState::fmt(int ms) const

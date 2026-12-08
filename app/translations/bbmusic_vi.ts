@@ -997,124 +997,124 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
 <context>
     <name>NowPlayingPage</name>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="328"/>
+        <location filename="../assets/NowPlayingPage.qml" line="357"/>
         <source>Liked on YouTube</source>
         <translation>Đã thích trên YouTube</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="328"/>
+        <location filename="../assets/NowPlayingPage.qml" line="357"/>
         <source>Like removed on YouTube</source>
         <translation>Đã bỏ thích trên YouTube</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="260"/>
+        <location filename="../assets/NowPlayingPage.qml" line="289"/>
         <source>This track has no album page.</source>
         <translation>Bài hát này không có trang album.</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="260"/>
+        <location filename="../assets/NowPlayingPage.qml" line="289"/>
         <source>This artist has no page.</source>
         <translation>Nghệ sĩ này không có trang.</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="649"/>
+        <location filename="../assets/NowPlayingPage.qml" line="682"/>
         <source>Remove from Offline</source>
         <translation>Xóa khỏi ngoại tuyến</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="649"/>
+        <location filename="../assets/NowPlayingPage.qml" line="682"/>
         <source>Make Available Offline</source>
         <translation>Cho phép dùng ngoại tuyến</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="649"/>
-        <location filename="../assets/NowPlayingPage.qml" line="660"/>
+        <location filename="../assets/NowPlayingPage.qml" line="682"/>
+        <location filename="../assets/NowPlayingPage.qml" line="693"/>
         <source>Stop Download</source>
         <extracomment>copies the song into the phone&apos;s Music folder: Download, Stop Download (stops that copy), Downloaded (the song is there)</extracomment>
         <translation>Dừng tải xuống</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="660"/>
+        <location filename="../assets/NowPlayingPage.qml" line="693"/>
         <source>Downloaded</source>
         <extracomment>copies the song into the phone&apos;s Music folder: Download, Stop Download (stops that copy), Downloaded (the song is there)</extracomment>
         <translation>Đã tải xuống</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="834"/>
+        <location filename="../assets/NowPlayingPage.qml" line="868"/>
         <source>Close</source>
         <translation>Đóng</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="590"/>
+        <location filename="../assets/NowPlayingPage.qml" line="623"/>
         <source>Previous</source>
         <translation>Trước</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="188"/>
+        <location filename="../assets/NowPlayingPage.qml" line="217"/>
         <source>This song is already in Music.</source>
         <translation>Bài hát này đã có trong Nhạc.</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="207"/>
+        <location filename="../assets/NowPlayingPage.qml" line="236"/>
         <source>This song is offline with an album or playlist: remove that from Offline.</source>
         <translation>Bài hát này có ngoại tuyến cùng một album hoặc danh sách phát: hãy xóa khỏi ngoại tuyến ở đó.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../assets/NowPlayingPage.qml" line="283"/>
+        <location filename="../assets/NowPlayingPage.qml" line="312"/>
         <source>Downloading %n song(s) to Music.</source>
         <translation>
             <numerusform>Đang tải %n bài hát vào Nhạc.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="310"/>
+        <location filename="../assets/NowPlayingPage.qml" line="339"/>
         <source>Making it available offline.</source>
         <translation>Đang đưa vào chế độ ngoại tuyến.</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="310"/>
+        <location filename="../assets/NowPlayingPage.qml" line="339"/>
         <source>Removed from Offline.</source>
         <translation>Đã xóa khỏi ngoại tuyến.</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="602"/>
+        <location filename="../assets/NowPlayingPage.qml" line="635"/>
         <source>Pause</source>
         <extracomment>verbs, the button that pauses or starts playback</extracomment>
         <translation>Tạm dừng</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="602"/>
+        <location filename="../assets/NowPlayingPage.qml" line="635"/>
         <source>Play</source>
         <extracomment>verbs, the button that pauses or starts playback</extracomment>
         <translation>Phát</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="613"/>
+        <location filename="../assets/NowPlayingPage.qml" line="646"/>
         <source>Next</source>
         <translation>Tiếp theo</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="624"/>
+        <location filename="../assets/NowPlayingPage.qml" line="657"/>
         <source>Queue</source>
         <translation>Danh sách chờ</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="544"/>
+        <location filename="../assets/NowPlayingPage.qml" line="577"/>
         <source>View Podcast</source>
         <translation>Xem podcast</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="544"/>
+        <location filename="../assets/NowPlayingPage.qml" line="577"/>
         <source>View Album</source>
         <translation>Xem album</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="551"/>
+        <location filename="../assets/NowPlayingPage.qml" line="584"/>
         <source>View Artist</source>
         <translation>Xem nghệ sĩ</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="524"/>
+        <location filename="../assets/NowPlayingPage.qml" line="557"/>
         <source>Start Radio</source>
         <translation>Bắt đầu radio</translation>
     </message>
@@ -1133,14 +1133,14 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation type="obsolete">Đã xóa khỏi mục tải xuống.</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="635"/>
-        <location filename="../assets/NowPlayingPage.qml" line="893"/>
+        <location filename="../assets/NowPlayingPage.qml" line="668"/>
+        <location filename="../assets/NowPlayingPage.qml" line="973"/>
         <source>Remove from Favorites</source>
         <translation>Xóa khỏi mục yêu thích</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="635"/>
-        <location filename="../assets/NowPlayingPage.qml" line="893"/>
+        <location filename="../assets/NowPlayingPage.qml" line="668"/>
+        <location filename="../assets/NowPlayingPage.qml" line="973"/>
         <source>Add to Favorites</source>
         <translation>Thêm vào mục yêu thích</translation>
     </message>
@@ -1149,7 +1149,7 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation type="obsolete">Xóa bản tải xuống</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="660"/>
+        <location filename="../assets/NowPlayingPage.qml" line="693"/>
         <source>Download</source>
         <extracomment>copies the song into the phone&apos;s Music folder: Download, Stop Download (stops that copy), Downloaded (the song is there)</extracomment>
         <translation>Tải xuống</translation>
@@ -1160,47 +1160,47 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation type="obsolete">Lưu vào Nhạc</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="680"/>
+        <location filename="../assets/NowPlayingPage.qml" line="713"/>
         <source>Like on YouTube</source>
         <translation>Thích trên YouTube</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="680"/>
+        <location filename="../assets/NowPlayingPage.qml" line="713"/>
         <source>Remove Like on YouTube</source>
         <translation>Bỏ thích trên YouTube</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="704"/>
+        <location filename="../assets/NowPlayingPage.qml" line="737"/>
         <source>Equalizer (Off)</source>
         <translation>Bộ chỉnh âm (tắt)</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="704"/>
+        <location filename="../assets/NowPlayingPage.qml" line="737"/>
         <source>Equalizer (On)</source>
         <translation>Bộ chỉnh âm (bật)</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="715"/>
+        <location filename="../assets/NowPlayingPage.qml" line="748"/>
         <source>Properties</source>
         <translation>Thuộc tính</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="826"/>
+        <location filename="../assets/NowPlayingPage.qml" line="860"/>
         <source>Loading...</source>
         <translation>Đang tải...</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="881"/>
+        <location filename="../assets/NowPlayingPage.qml" line="961"/>
         <source>Hide Lyrics</source>
         <translation>Ẩn lời bài hát</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="881"/>
+        <location filename="../assets/NowPlayingPage.qml" line="961"/>
         <source>Show Lyrics</source>
         <translation>Hiện lời bài hát</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="534"/>
+        <location filename="../assets/NowPlayingPage.qml" line="567"/>
         <source>Docked Mode</source>
         <translation>Chế độ đế cắm</translation>
     </message>
@@ -2094,6 +2094,59 @@ copies the songs into the phone&apos;s Music folder as files</extracomment>
         <location filename="../assets/TrackInfo.qml" line="37"/>
         <source>Close</source>
         <translation>Đóng</translation>
+    </message>
+</context>
+<context>
+    <name>UpNext</name>
+    <message>
+        <location filename="../assets/UpNext.qml" line="43"/>
+        <source>Playing</source>
+        <extracomment>shown on the row of the song that is playing now</extracomment>
+        <translation>Đang phát</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="164"/>
+        <source>Making it available offline.</source>
+        <translation>Đang đưa vào chế độ ngoại tuyến.</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="164"/>
+        <source>Removed from Offline.</source>
+        <translation>Đã xóa khỏi ngoại tuyến.</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="164"/>
+        <source>This song is offline with an album or playlist: remove that from Offline.</source>
+        <translation>Bài hát này có ngoại tuyến cùng một album hoặc danh sách phát: hãy xóa khỏi ngoại tuyến ở đó.</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="253"/>
+        <source>Play Next</source>
+        <extracomment>puts the song right after the one playing</extracomment>
+        <translation>Phát tiếp theo</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="260"/>
+        <source>Add to Favorites</source>
+        <translation>Thêm vào mục yêu thích</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="268"/>
+        <source>Remove from Offline</source>
+        <extracomment>verb (keeps the song on the phone for offline play), the opposite of &quot;Remove from Offline&quot;</extracomment>
+        <translation>Xóa khỏi ngoại tuyến</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="268"/>
+        <source>Make Available Offline</source>
+        <extracomment>verb (keeps the song on the phone for offline play), the opposite of &quot;Remove from Offline&quot;</extracomment>
+        <translation>Cho phép dùng ngoại tuyến</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="276"/>
+        <source>Remove</source>
+        <extracomment>removes the song from the queue</extracomment>
+        <translation>Xóa</translation>
     </message>
 </context>
 <context>

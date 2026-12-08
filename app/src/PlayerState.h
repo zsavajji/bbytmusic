@@ -66,6 +66,10 @@ public:
     Q_INVOKABLE bool isOwnOffline(const QString &id) const { return m_own.contains(id); }
     Q_INVOKABLE void setOffline(const QVariantList &ids, const QVariantList &own);
 
+    // The system's media volume, 0..100, the one the volume keys move; -1 when it cannot be read.
+    Q_INVOKABLE double volume() const;
+    Q_INVOKABLE void setVolume(double percent);
+
     // 215000 -> "3:35", 3725000 -> "1:02:05".
     Q_INVOKABLE QString fmt(int ms) const;
 

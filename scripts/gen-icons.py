@@ -104,7 +104,16 @@ NOTE = any_of(ellipse(0.36, 0.72, 0.13, 0.10), rect(0.43, 0.24, 0.49, 0.72),
 STAR = [(0.50 + r * math.sin(i * math.pi / 5), 0.53 - r * math.cos(i * math.pi / 5))
         for i, r in ((i, 0.38 if i % 2 == 0 else 0.16) for i in range(10))]
 
+# A speaker, left of centre: a small box and a cone opening to the right. The volume ends of
+# Now Playing's up-next view: quiet as it is, loud with two waves (arcs of rings, cut to a wedge).
+SPEAKER = any_of(rect(0.20, 0.40, 0.34, 0.60), tri(0.34, 0.40, 0.34, 0.60, 0.54, 0.74),
+                 tri(0.34, 0.40, 0.54, 0.26, 0.54, 0.74))
+WAVES = both(any_of(ring(0.50, 0.50, 0.22, 0.06), ring(0.50, 0.50, 0.36, 0.06)),
+             lambda x, y: x > 0.60 and abs(y - 0.50) <= (x - 0.50))
+
 ICONS = {
+    "ic_volume_low": SPEAKER,
+    "ic_volume_high": any_of(SPEAKER, WAVES),
     "ic_play": tri(0.30, 0.24, 0.30, 0.76, 0.76, 0.50),
     "ic_pause": any_of(rect(0.28, 0.24, 0.43, 0.76), rect(0.57, 0.24, 0.72, 0.76)),
     "ic_stop": rect(0.27, 0.27, 0.73, 0.73),

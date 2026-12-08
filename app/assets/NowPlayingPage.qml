@@ -9,7 +9,9 @@ import "quiet.js" as Quiet
 // scrubber lying over its lower edge, and Previous / Play-Pause / Next on the action bar with
 // Play-Pause as the Signature action. What YTMusicWP's player adds is in the action menu: the
 // queue, the album, the artist, the track's radio, Share, the equalizer, Properties. (No Stop:
-// Pause does that, the user, 2026-11-14.)
+// Pause does that, the user, 2026-11-14.) A tap on the artwork opens the up-next view, as in the
+// stock player (the user, 2026-12-08): a volume slider takes the title's row, the queue (UpNext.qml)
+// fills the space and the artwork shrinks to a strip at the bottom over the scrubber, a tap on which closes it.
 Page {
     id: page
     // The page is shown by taking the whole screen (present()), not pushed and not in a sheet: both
@@ -66,6 +68,11 @@ Page {
     property double swipeY: -1      // where the finger came down, -1: no swipe
     property double swipeX: 0
     property double swipeDy: 0      // how far down it has followed the finger
+    // The up-next view: the queue in place of the artwork, a volume slider in place of the title.
+    property bool upNext: false
+    property double scrubH: 0       // the scrubber strip's height
+    property bool volSetting: false // the slider is being set from the system's volume, not by a finger
+    property bool volTouch: false   // a finger is on the volume slider
 
     function toggleFavorite() {
         if (! player.track.id)
@@ -98,9 +105,31 @@ Page {
         Quiet.add(page.lyricsReq);      // the view says it when there are none: no toast
     }
 
+    function toggleUpNext() {
+        page.upNext = ! page.upNext;
+        if (page.upNext) {
+            page.readVolume();
+            volPoll.start();
+        } else {
+            volPoll.stop();
+        }
+    }
+
+    // The slider follows the system's volume (the volume keys move it too), unless a finger is on it.
+    function readVolume() {
+        var v = player.volume();
+        if (v >= 0 && ! page.volTouch) {
+            page.volSetting = true;
+            volume.value = v;
+            page.volSetting = false;
+        }
+    }
+
     function toggleLyrics() {
         page.lyricsOn = ! page.lyricsOn;
         if (page.lyricsOn) {
+            page.upNext = false;
+            volPoll.stop();
             page.askLyrics();
             lyricsView.update(player.positionMs);
         }
@@ -480,6 +509,10 @@ Page {
     // Called when the page leaves the screen.
     // One try each: a disconnect that throws must not leave the others connected.
     function cleanup() {
+        volPoll.stop();
+        if (upNextView.control) {
+            upNextView.control.cleanup();
+        }
         try {
             player.positionChanged.disconnect(page.onPosition);
         } catch (e0) {
@@ -735,7 +768,7 @@ Page {
             }
             if (event.touchType == TouchType.Down) {
                 var y = event.windowY;
-                page.swipeY = (y < page.artTop || (! page.lyricsOn && y < page.artTop + page.scrubTop)) ? y : -1;
+                page.swipeY = page.upNext ? -1 : (y < page.artTop || (! page.lyricsOn && y < page.artTop + page.scrubTop)) ? y : -1;
                 page.swipeX = event.windowX;
             } else if (page.swipeY >= 0) {
                 var dy = event.windowY - page.swipeY;
@@ -804,6 +837,7 @@ Page {
         // Title and artist: 10 du on the Q10. Close sits at their right: on the bar it pushed
         // Previous / Play / Next off their usual places (the user, 2026-11-27).
         Container {
+            visible: ! page.upNext
             leftPadding: ui.du(2)
             rightPadding: ui.du(1)
             topPadding: ui.du(0.5)
@@ -838,6 +872,52 @@ Page {
                 onClicked: {
                     page.leave();
                 }
+            }
+        }
+        // The volume, in the title's place while the queue is up: the system's media volume, as the keys move it.
+        Container {
+            visible: page.upNext
+            preferredHeight: ui.du(10)
+            leftPadding: ui.du(2)
+            rightPadding: ui.du(1)
+            topPadding: ui.du(0.5)
+            bottomPadding: ui.du(0.5)
+            layout: StackLayout {
+                orientation: LayoutOrientation.LeftToRight
+            }
+            ImageView {
+                imageSource: "asset:///images/ic_volume_low.png"
+                preferredWidth: ui.du(6)
+                preferredHeight: ui.du(6)
+                verticalAlignment: VerticalAlignment.Center
+            }
+            Slider {
+                id: volume
+                fromValue: 0
+                toValue: 100
+                verticalAlignment: VerticalAlignment.Center
+                layoutProperties: StackLayoutProperties {
+                    spaceQuota: 1
+                }
+                onTouch: {
+                    if (event.touchType == TouchType.Down) {
+                        page.volTouch = true;
+                    } else if (event.touchType == TouchType.Up || event.touchType == TouchType.Cancel) {
+                        page.volTouch = false;
+                    }
+                }
+                // Only under a finger: a value the slider sets by itself must never mute the phone.
+                onImmediateValueChanged: {
+                    if (page.volTouch && ! page.volSetting) {
+                        player.setVolume(immediateValue);
+                    }
+                }
+            }
+            ImageView {
+                imageSource: "asset:///images/ic_volume_high.png"
+                preferredWidth: ui.du(6)
+                preferredHeight: ui.du(6)
+                verticalAlignment: VerticalAlignment.Center
             }
         }
         Container {
@@ -926,10 +1006,33 @@ Page {
             }
         }
 
-        // The artwork fills what is left; the scrubber lies over its lower edge.
+        // The queue, made once the page has risen so its rows are there at the first tap (made on
+        // that tap, it came up empty for the engine's 0.6 s answer, the user, 2026-12-08).
+        ControlDelegate {
+            id: upNextView
+            delegateActive: page.risen
+            visible: page.upNext
+            horizontalAlignment: HorizontalAlignment.Fill
+            verticalAlignment: VerticalAlignment.Fill
+            layoutProperties: StackLayoutProperties {
+                spaceQuota: 1
+            }
+            sourceComponent: ComponentDefinition {
+                UpNext {
+                    horizontalAlignment: HorizontalAlignment.Fill
+                    verticalAlignment: VerticalAlignment.Fill
+                }
+            }
+        }
+
+        // The artwork fills what is left; the scrubber lies over its lower edge. In the up-next
+        // view it is a strip at the bottom with the scrubber, no lyrics.
         Container {
             layout: DockLayout {
             }
+            // The strip keeps the scrubber (the user, 2026-12-08), with 14 du of artwork above it to tap.
+            minHeight: page.upNext ? ui.du(14) + page.scrubH : 0
+            maxHeight: page.upNext ? ui.du(14) + page.scrubH : 100000
             attachedObjects: [
                 LayoutUpdateHandler {
                     id: artFrame
@@ -941,7 +1044,7 @@ Page {
             background: Color.create("#262626")
             horizontalAlignment: HorizontalAlignment.Fill
             layoutProperties: StackLayoutProperties {
-                spaceQuota: 1
+                spaceQuota: page.upNext ? -1 : 1
             }
             ImageView {
                 imageSource: page.artFile != "" ? page.artFile : "asset:///images/art_none_large.png"
@@ -949,10 +1052,15 @@ Page {
                 loadEffect: ImageViewLoadEffect.None
                 horizontalAlignment: HorizontalAlignment.Fill
                 verticalAlignment: VerticalAlignment.Fill
+                gestureHandlers: TapHandler {
+                    onTapped: {
+                        page.toggleUpNext();
+                    }
+                }
             }
             LyricsView {
                 id: lyricsView
-                visible: page.lyricsOn
+                visible: page.lyricsOn && ! page.upNext
                 onSeekTo: {
                     engine.request("seek", {
                         "ms": ms
@@ -961,7 +1069,7 @@ Page {
             }
             ActivityIndicator {
                 running: player.state == "loading"
-                visible: player.state == "loading"
+                visible: player.state == "loading" && ! page.upNext
                 horizontalAlignment: HorizontalAlignment.Center
                 verticalAlignment: VerticalAlignment.Center
                 preferredWidth: ui.du(12)
@@ -979,6 +1087,7 @@ Page {
                     LayoutUpdateHandler {
                         onLayoutFrameChanged: {
                             lyricsView.bottomSpace = layoutFrame.height;
+                            page.scrubH = layoutFrame.height;
                             page.scrubTop = layoutFrame.y;
                         }
                     }
@@ -1034,6 +1143,13 @@ Page {
     }
 
     attachedObjects: [
+        Timer {
+            id: volPoll         // the system's volume, now and then, while the queue is up
+            interval: 500
+            onTimeout: {
+                page.readVolume();
+            }
+        },
         Timer {
             id: swipeStill      // a swipe whose finger stopped and sent no Up
             singleShot: true

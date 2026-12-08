@@ -1013,70 +1013,70 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
 <context>
     <name>NowPlayingPage</name>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="328"/>
+        <location filename="../assets/NowPlayingPage.qml" line="357"/>
         <source>Liked on YouTube</source>
         <translation>Liké sur YouTube</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="328"/>
+        <location filename="../assets/NowPlayingPage.qml" line="357"/>
         <source>Like removed on YouTube</source>
         <translation>Like retiré sur YouTube</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="260"/>
+        <location filename="../assets/NowPlayingPage.qml" line="289"/>
         <source>This track has no album page.</source>
         <translation>Ce titre n&apos;a pas de page d&apos;album.</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="260"/>
+        <location filename="../assets/NowPlayingPage.qml" line="289"/>
         <source>This artist has no page.</source>
         <translation>Cet artiste n&apos;a pas de page.</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="649"/>
+        <location filename="../assets/NowPlayingPage.qml" line="682"/>
         <source>Remove from Offline</source>
         <translation>Retirer du hors ligne</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="649"/>
+        <location filename="../assets/NowPlayingPage.qml" line="682"/>
         <source>Make Available Offline</source>
         <translation>Rendre disponible hors ligne</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="649"/>
-        <location filename="../assets/NowPlayingPage.qml" line="660"/>
+        <location filename="../assets/NowPlayingPage.qml" line="682"/>
+        <location filename="../assets/NowPlayingPage.qml" line="693"/>
         <source>Stop Download</source>
         <extracomment>copies the song into the phone&apos;s Music folder: Download, Stop Download (stops that copy), Downloaded (the song is there)</extracomment>
         <translation>Arrêter le téléchargement</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="660"/>
+        <location filename="../assets/NowPlayingPage.qml" line="693"/>
         <source>Downloaded</source>
         <extracomment>copies the song into the phone&apos;s Music folder: Download, Stop Download (stops that copy), Downloaded (the song is there)</extracomment>
         <translation>Téléchargé</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="834"/>
+        <location filename="../assets/NowPlayingPage.qml" line="868"/>
         <source>Close</source>
         <translation>Fermer</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="590"/>
+        <location filename="../assets/NowPlayingPage.qml" line="623"/>
         <source>Previous</source>
         <translation>Précédent</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="188"/>
+        <location filename="../assets/NowPlayingPage.qml" line="217"/>
         <source>This song is already in Music.</source>
         <translation>Ce titre est déjà dans Musique.</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="207"/>
+        <location filename="../assets/NowPlayingPage.qml" line="236"/>
         <source>This song is offline with an album or playlist: remove that from Offline.</source>
         <translation>Ce titre est hors ligne avec un album ou une playlist : retirez-le du hors ligne à cet endroit.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../assets/NowPlayingPage.qml" line="283"/>
+        <location filename="../assets/NowPlayingPage.qml" line="312"/>
         <source>Downloading %n song(s) to Music.</source>
         <translation>
             <numerusform>Téléchargement de %n titre dans Musique.</numerusform>
@@ -1084,54 +1084,54 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         </translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="310"/>
+        <location filename="../assets/NowPlayingPage.qml" line="339"/>
         <source>Making it available offline.</source>
         <translation>Mise à disposition hors ligne.</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="310"/>
+        <location filename="../assets/NowPlayingPage.qml" line="339"/>
         <source>Removed from Offline.</source>
         <translation>Retiré du hors ligne.</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="602"/>
+        <location filename="../assets/NowPlayingPage.qml" line="635"/>
         <source>Pause</source>
         <extracomment>verbs, the button that pauses or starts playback</extracomment>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="602"/>
+        <location filename="../assets/NowPlayingPage.qml" line="635"/>
         <source>Play</source>
         <extracomment>verbs, the button that pauses or starts playback</extracomment>
         <translation>Lire</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="613"/>
+        <location filename="../assets/NowPlayingPage.qml" line="646"/>
         <source>Next</source>
         <translation>Suivant</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="624"/>
+        <location filename="../assets/NowPlayingPage.qml" line="657"/>
         <source>Queue</source>
         <translation>File d&apos;attente</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="544"/>
+        <location filename="../assets/NowPlayingPage.qml" line="577"/>
         <source>View Podcast</source>
         <translation>Voir le podcast</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="544"/>
+        <location filename="../assets/NowPlayingPage.qml" line="577"/>
         <source>View Album</source>
         <translation>Voir l&apos;album</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="551"/>
+        <location filename="../assets/NowPlayingPage.qml" line="584"/>
         <source>View Artist</source>
         <translation>Voir l&apos;artiste</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="524"/>
+        <location filename="../assets/NowPlayingPage.qml" line="557"/>
         <source>Start Radio</source>
         <translation>Lancer la radio</translation>
     </message>
@@ -1151,14 +1151,14 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation type="obsolete">Retiré des téléchargements.</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="635"/>
-        <location filename="../assets/NowPlayingPage.qml" line="893"/>
+        <location filename="../assets/NowPlayingPage.qml" line="668"/>
+        <location filename="../assets/NowPlayingPage.qml" line="973"/>
         <source>Remove from Favorites</source>
         <translation>Retirer des favoris</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="635"/>
-        <location filename="../assets/NowPlayingPage.qml" line="893"/>
+        <location filename="../assets/NowPlayingPage.qml" line="668"/>
+        <location filename="../assets/NowPlayingPage.qml" line="973"/>
         <source>Add to Favorites</source>
         <translation>Ajouter aux favoris</translation>
     </message>
@@ -1167,7 +1167,7 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation type="obsolete">Retirer le téléchargement</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="660"/>
+        <location filename="../assets/NowPlayingPage.qml" line="693"/>
         <source>Download</source>
         <extracomment>copies the song into the phone&apos;s Music folder: Download, Stop Download (stops that copy), Downloaded (the song is there)</extracomment>
         <translation>Télécharger</translation>
@@ -1178,47 +1178,47 @@ verb (keeps the song on the phone for offline play), the opposite of &quot;Remov
         <translation type="obsolete">Enregistrer dans Musique</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="680"/>
+        <location filename="../assets/NowPlayingPage.qml" line="713"/>
         <source>Like on YouTube</source>
         <translation>Liker sur YouTube</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="680"/>
+        <location filename="../assets/NowPlayingPage.qml" line="713"/>
         <source>Remove Like on YouTube</source>
         <translation>Retirer le like sur YouTube</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="704"/>
+        <location filename="../assets/NowPlayingPage.qml" line="737"/>
         <source>Equalizer (Off)</source>
         <translation>Égaliseur (désactivé)</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="704"/>
+        <location filename="../assets/NowPlayingPage.qml" line="737"/>
         <source>Equalizer (On)</source>
         <translation>Égaliseur (activé)</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="715"/>
+        <location filename="../assets/NowPlayingPage.qml" line="748"/>
         <source>Properties</source>
         <translation>Propriétés</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="826"/>
+        <location filename="../assets/NowPlayingPage.qml" line="860"/>
         <source>Loading...</source>
         <translation>Chargement...</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="881"/>
+        <location filename="../assets/NowPlayingPage.qml" line="961"/>
         <source>Hide Lyrics</source>
         <translation>Masquer les paroles</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="881"/>
+        <location filename="../assets/NowPlayingPage.qml" line="961"/>
         <source>Show Lyrics</source>
         <translation>Afficher les paroles</translation>
     </message>
     <message>
-        <location filename="../assets/NowPlayingPage.qml" line="534"/>
+        <location filename="../assets/NowPlayingPage.qml" line="567"/>
         <source>Docked Mode</source>
         <translation>Mode station d’accueil</translation>
     </message>
@@ -2115,6 +2115,59 @@ copies the songs into the phone&apos;s Music folder as files</extracomment>
         <location filename="../assets/TrackInfo.qml" line="37"/>
         <source>Close</source>
         <translation>Fermer</translation>
+    </message>
+</context>
+<context>
+    <name>UpNext</name>
+    <message>
+        <location filename="../assets/UpNext.qml" line="43"/>
+        <source>Playing</source>
+        <extracomment>shown on the row of the song that is playing now</extracomment>
+        <translation>En lecture</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="164"/>
+        <source>Making it available offline.</source>
+        <translation>Mise à disposition hors ligne.</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="164"/>
+        <source>Removed from Offline.</source>
+        <translation>Retiré du hors ligne.</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="164"/>
+        <source>This song is offline with an album or playlist: remove that from Offline.</source>
+        <translation>Ce titre est hors ligne avec un album ou une playlist : retirez-le du hors ligne à cet endroit.</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="253"/>
+        <source>Play Next</source>
+        <extracomment>puts the song right after the one playing</extracomment>
+        <translation>Lire ensuite</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="260"/>
+        <source>Add to Favorites</source>
+        <translation>Ajouter aux favoris</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="268"/>
+        <source>Remove from Offline</source>
+        <extracomment>verb (keeps the song on the phone for offline play), the opposite of &quot;Remove from Offline&quot;</extracomment>
+        <translation>Retirer du hors ligne</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="268"/>
+        <source>Make Available Offline</source>
+        <extracomment>verb (keeps the song on the phone for offline play), the opposite of &quot;Remove from Offline&quot;</extracomment>
+        <translation>Rendre disponible hors ligne</translation>
+    </message>
+    <message>
+        <location filename="../assets/UpNext.qml" line="276"/>
+        <source>Remove</source>
+        <extracomment>removes the song from the queue</extracomment>
+        <translation>Retirer</translation>
     </message>
 </context>
 <context>
