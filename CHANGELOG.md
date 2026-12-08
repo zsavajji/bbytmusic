@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.5 (2026-12-08)
+
+### NEW
+- **Up next** in Now Playing, as in the stock player: tap the artwork to see the queue with a volume
+  slider above it. Tap a song to play it, or hold it for Play Next, Add to Favorites, Make Available
+  Offline and Remove. The artwork and the scrubber stay at the bottom; tap the artwork to go back.
+
 ## 1.0.4 (2026-12-06)
 
 ### FIXED
