@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.6 (2026-12-19)
+
+### FIXED
+- A song no longer stops with "http 403" when YouTube refuses its stream address: the app carries
+  on through YouTube's other way of streaming the same song (SABR), and uses it directly for the
+  next hour. Copying a song into Music ("Download") still needs the direct address.
+
+### CHANGED
+- The app identifies itself to YouTube Music with the current web and TV client versions.
+
 ## 1.0.5 (2026-12-08)
 
 ### NEW

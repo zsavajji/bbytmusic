@@ -14,7 +14,7 @@ without one. Measured on 2026-12-19 from the Mac with the Python probes in `tool
   stream protection status 2), also from a fresh /player answer started mid-song.
 - TV, TV_DOWNGRADED, TV_SAMSUNG, TV_SIMPLY, anonymous or with the OAuth token: no formats
   ("The page needs to be reloaded", or the bot check).
-- Some users get `dash: bytes …: http 403` on VISIONOS' direct urls. 1.0.5.168 moves such a track
+- Some users get `dash: bytes …: http 403` on VISIONOS' direct urls. 1.0.6 moves such a track
   to the answer's SABR url (`engine/src/stream/fallback_source.*`). Whether that is enough for
   them is not known: no log from them yet.
 
