@@ -33,8 +33,9 @@ public:
 };
 // init() + read(0) + read(1) + … is the same file whichever Source gave it (gate 0.2).
 
-// DASH when the StreamInfo has a direct url (SABR instead if prefer_sabr and it has SABR),
-// else SABR; nullptr if it has neither. Not opened yet.
+// The direct url when the StreamInfo has one, falling back to its SABR url if the url is refused (403);
+// SABR at once if prefer_sabr, if there is no url, or if urls were refused within the last hour; nullptr if
+// it has neither. Not opened yet.
 std::unique_ptr<Source> make_source(const StreamInfo &info, bool prefer_sabr = false);
 
 }  // namespace bbm

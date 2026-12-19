@@ -2,6 +2,7 @@
 // Needs the network. Keeps every byte in memory: never write media or urls to the repo.
 #include "check.h"
 #include "stream/dash_source.h"
+#include "stream/fallback_source.h"
 #include "stream/resolve.h"
 #include "stream/sabr_source.h"
 
@@ -46,7 +47,7 @@ int main() {
                 info.client.c_str(), info.itag, info.mime.c_str(), (long long)info.content_length,
                 (long long)info.duration_ms, info.url.empty() ? "NO" : "yes", info.sabr_url.empty() ? "NO" : "yes");
     CHECK(!info.url.empty() && !info.sabr_url.empty());
-    CHECK(dynamic_cast<DashSource *>(make_source(info).get()) != nullptr);
+    CHECK(dynamic_cast<FallbackSource *>(make_source(info).get()) != nullptr);
     CHECK(dynamic_cast<SabrSource *>(make_source(info, true).get()) != nullptr);
     if (info.url.empty() || info.sabr_url.empty()) return check_done();
 
@@ -113,6 +114,23 @@ int main() {
         }
     }
     std::printf("seek reads: %.2f s, sabr %d requests\n", since(t), sabr2.requests() - before);
+
+    // a url YouTube refuses (its signature spoiled: 403): the same answer's SABR url takes over
+    {
+        StreamInfo bad = info;
+        if (size_t p = bad.url.find("sig="); p != std::string::npos) bad.url[p + 4] = bad.url[p + 4] == 'A' ? 'B' : 'A';
+        FallbackSource fb(bad);
+        t = std::chrono::steady_clock::now();
+        ok = fb.open(err);
+        CHECK(ok);
+        if (!ok) std::fprintf(stderr, "fallback open: %s\n", err.c_str());
+        CHECK(fb.on_sabr());
+        std::vector<Bytes> f;
+        ok = ok && read_all(fb, f, err);
+        CHECK(ok);
+        CHECK(f == d);
+        std::printf("refused url: SABR took over, %zu segments equal to DASH's, %.2f s\n", f.size(), since(t));
+    }
 
     // the fallbacks, SABR only: the same bytes through IOS and ANDROID
     for (const char *name : {"IOS", "ANDROID"}) {

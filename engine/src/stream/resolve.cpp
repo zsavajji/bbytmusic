@@ -13,7 +13,7 @@ namespace bbm {
 namespace {
 
 // The visitor data comes from a WEB_REMIX search, as tools/gates/player_matrix.py gets it.
-const char kWebRemixVersion[] = "1.20260707.12.00";
+const char kWebRemixVersion[] = "1.20261213.16.00";
 const char kWebUa[] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
                       "Chrome/140.0.0.0 Safari/537.36";
 const int kItags[] = {251, 250, 249, 140};  // Opus best first; AAC only without Opus

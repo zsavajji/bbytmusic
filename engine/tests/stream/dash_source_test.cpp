@@ -1,6 +1,7 @@
 // DashSource and make_source against a fake server holding a synthetic WebM file.
 #include "check.h"
 #include "stream/dash_source.h"
+#include "stream/fallback_source.h"
 #include "stream/sabr_source.h"
 #include "stream/webm_fixture.h"
 
@@ -116,11 +117,11 @@ int main() {
         DashSource src(si, fake.sender());
         CHECK(!src.open(err));
     }
-    // make_source: DASH by default, SABR when asked for or when there is no url
+    // make_source: the url (with SABR behind it) by default, SABR when asked for or when there is no url
     StreamInfo both = fake.info();
     both.sabr_url = "https://example.invalid/sabr";
     both.ustreamer_config = "AAEC";
-    CHECK(dynamic_cast<DashSource *>(make_source(both).get()) != nullptr);
+    CHECK(dynamic_cast<FallbackSource *>(make_source(both).get()) != nullptr);
     CHECK(dynamic_cast<SabrSource *>(make_source(both, true).get()) != nullptr);
     StreamInfo sabr_only = both;
     sabr_only.url.clear();

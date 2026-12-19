@@ -17,6 +17,7 @@ public:
     int64_t duration_ms() const override { return index_.duration_ms; }
     int segment_at(int64_t ms) const override { return index_.segment_at(ms); }
     bool read(int index, Segment &out, std::string &err) override;
+    bool refused() const { return refused_; }   // the last GET was answered 403: YouTube refuses this url
     // Aborts the open() or read() under way; one that starts afterwards runs normally.
     void cancel() override { cancelled_ = true; }
 
@@ -27,6 +28,7 @@ private:
     std::vector<uint8_t> init_;
     WebmIndex index_;
     std::atomic<bool> cancelled_{false};
+    bool refused_ = false;
 };
 
 }  // namespace bbm

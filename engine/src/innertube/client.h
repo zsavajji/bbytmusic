@@ -10,11 +10,11 @@
 namespace bbm {
 
 // The web client the search and next requests identify as. The version was checked against the
-// live service on 2026-11-14; YouTube accepts old versions for a long time, but bump it if
+// live service on 2026-12-19; YouTube accepts old versions for a long time, but bump it if
 // responses start to change shape.
 inline constexpr const char *kClientName = "WEB_REMIX";
 inline constexpr const char *kClientNameId = "67";   // X-YouTube-Client-Name
-inline constexpr const char *kClientVersion = "1.20260707.12.00";
+inline constexpr const char *kClientVersion = "1.20261213.16.00";
 // What player_matrix.py sends; a desktop browser's user agent.
 inline constexpr const char *kWebUserAgent =
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "

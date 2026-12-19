@@ -14,6 +14,7 @@ bool DashSource::get(int64_t first, int64_t last, std::vector<uint8_t> &out, std
                    {"Accept-Encoding", "identity"}};
     req.cancel = &cancelled_;
     HttpResponse r = send_(req);
+    refused_ = r.error.empty() && r.status == 403;
     const std::string what = "dash: bytes " + std::to_string(first) + "-" + std::to_string(last) + ": ";
     if (!r.error.empty()) {
         err = what + r.error;
