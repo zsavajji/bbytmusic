@@ -11,6 +11,7 @@
 
 #include "check.h"
 #include "stream/cached_source.h"
+#include "stream/resolve.h"
 #include "stream/segment_cache.h"
 #include "stream/webm_fixture.h"
 
@@ -21,7 +22,7 @@ namespace {
 // One synthetic track and what was asked of it.
 struct Fake {
     webm_fixture::File file = webm_fixture::make({0, 10000, 20000, 30000}, {1000, 900, 1100, 700}, 38000.0);
-    int made = 0, opens = 0, cancels = 0, fail_at = -1;
+    int made = 0, opens = 0, cancels = 0, fail_at = -1, reloads = 0;   // reloads: opens that fail as SABR asking for a reload
     int stale_at = -1;   // this segment fails on every Source made before `stale_until` (an expired url)
     int stale_until = 0;
     std::vector<int> reads;
@@ -33,6 +34,7 @@ public:
     explicit FakeSource(Fake &f) : f_(f), born_(f.made) {}
     bool open(std::string &err) override {
         f_.opens++;
+        if (f_.reloads > 0) { f_.reloads--; set_reload_token("vidR", "t"); err = "reload (test)"; return false; }
         init_ = f_.file.head;
         return parse_webm_index(init_, f_.length(), 0, idx_, err);
     }
@@ -345,6 +347,24 @@ int main() {
         CHECK(play(c, f, "huge", {0, 1, 2, 3}));
         CHECK(c.bytes() <= 1500);
         CHECK_EQ(c.bytes(), disk_bytes(dir));
+    }
+
+    // SABR asking for the /player answer again at open: asked once more, and only once.
+    {
+        SegmentCache c(temp_dir(), big);
+        Fake f;
+        f.reloads = 1;
+        CHECK(play(c, f, "vidR", {0, 1}));
+        CHECK_EQ(f.made, 2);
+        Fake g;
+        g.reloads = 9;
+        std::string err;
+        CHECK(!source(c, g, "vidS")->open(err));   // another video's token: no second try
+        CHECK_EQ(g.made, 1);
+        c.remove("vidR.251");
+        CHECK(!source(c, g, "vidR")->open(err));
+        CHECK_EQ(g.made, 3);
+        set_reload_token("", "");
     }
 
     // cancel() passes through; an id that is not a file name is played without the cache.

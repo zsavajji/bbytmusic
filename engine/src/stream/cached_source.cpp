@@ -1,5 +1,6 @@
 #include "stream/cached_source.h"
 
+#include "stream/resolve.h"
 #include "util/log.h"
 
 namespace bbm {
@@ -12,6 +13,14 @@ CachedSource::~CachedSource() {
 }
 
 bool CachedSource::open_inner(std::string &err) {
+    if (open_once(err)) return true;
+    if (cancelled_ || !has_reload_token(id_)) return false;
+    log_warn("cache: " + id_ + ": " + err + "; resolving again with its token");
+    err.clear();
+    return open_once(err);
+}
+
+bool CachedSource::open_once(std::string &err) {
     StreamInfo info;
     std::unique_ptr<Source> src = make_(info, err);
     if (!src) {

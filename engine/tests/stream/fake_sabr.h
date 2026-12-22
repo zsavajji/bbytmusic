@@ -117,7 +117,7 @@ struct FakeSabr {
         else if (fail_rn == rn && fail == "attest")
             ump_write_part(out, ump::STREAM_PROTECTION_STATUS, PbWriter().varint(1, 3).data());
         else if (fail_rn == rn && fail == "reload")
-            ump_write_part(out, ump::RELOAD_PLAYER_RESPONSE, Bytes{});
+            ump_write_part(out, ump::RELOAD_PLAYER_RESPONSE, PbWriter().message(1, PbWriter().string(1, "tok\"1")).data());
         else if (fail_rn == rn && fail == "redirect")
             ump_write_part(out, ump::SABR_REDIRECT, PbWriter().string(1, "https://other.invalid/sabr?y=2").data());
         else

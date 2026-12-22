@@ -6,6 +6,7 @@
 #include <utility>
 
 #include "proto/pb.h"
+#include "stream/resolve.h"
 #include "stream/ump.h"
 #include "util/log.h"
 
@@ -208,6 +209,10 @@ bool SabrSource::on_part(uint32_t type, std::span<const uint8_t> payload, std::s
         log_debug("sabr: SABR_SEEK to " + std::to_string(m.u(1)) + "/" + std::to_string(m.u(2, 1000)));
         return true;
     }
+    case ump::RELOAD_PLAYER_RESPONSE:   // field 1, ReloadPlaybackParams: field 1, the token
+        if (std::string token(PbMsg(PbMsg(payload).bytes(1)).str(1)); !token.empty())
+            set_reload_token(info_.video_id, std::move(token));
+        break;
     case ump::STREAM_PROTECTION_STATUS:
         if (PbMsg(payload).u(1) == 2) log_warn("sabr: attestation pending (stream protection status 2)");
         break;

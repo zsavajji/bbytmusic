@@ -1,5 +1,6 @@
 #include "check.h"
 #include "stream/resolve.h"
+#include "util/json.h"
 
 #include <fstream>
 #include <sstream>
@@ -120,7 +121,20 @@ static void refusals() {
                                  c, si, err));
 }
 
+// SABR's reload token goes into the /player request, quoted; without one the request has no playbackContext.
+static void reload() {
+    const PlayerClient &c = player_clients()[0];
+    JsonDoc doc;
+    std::string err;
+    CHECK(JsonDoc::parse(player_body(c, "vid", "", "a\"b"), doc, err));
+    CHECK_EQ(doc.root()["playbackContext"]["reloadPlaybackContext"]["reloadPlaybackParams"]["token"].string(), "a\"b");
+    CHECK_EQ(doc.root()["videoId"].string(), "vid");
+    CHECK(JsonDoc::parse(player_body(c, "vid", "", ""), doc, err));
+    CHECK(doc.root()["playbackContext"].is_null());
+}
+
 int main() {
+    reload();
     fixture();
     choices();
     refusals();

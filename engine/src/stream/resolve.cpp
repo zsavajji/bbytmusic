@@ -21,6 +21,13 @@ const int kAacItags[] = {140};
 
 std::mutex g_visitor_mutex;
 std::string g_visitor;
+std::mutex g_reload_mutex;
+std::string g_reload_id, g_reload_token;   // the last one asked for; another video's replaces it
+
+std::string reload_token(const std::string &video_id) {
+    std::lock_guard<std::mutex> lock(g_reload_mutex);
+    return g_reload_id == video_id ? g_reload_token : "";
+}
 
 std::string visitor_data(Http &http) {
     std::lock_guard<std::mutex> lock(g_visitor_mutex);
@@ -41,7 +48,10 @@ std::string visitor_data(Http &http) {
     return g_visitor;
 }
 
-std::string player_body(const PlayerClient &c, const std::string &video_id, const std::string &visitor) {
+}  // namespace
+
+std::string player_body(const PlayerClient &c, const std::string &video_id, const std::string &visitor,
+                        const std::string &reload_token) {
     std::string ctx = "{\"clientName\":" + json_quote(c.name) + ",\"clientVersion\":" + json_quote(c.version) +
                       ",\"hl\":\"en\",\"gl\":\"US\",\"userAgent\":" + json_quote(c.user_agent);
     if (!visitor.empty()) ctx += ",\"visitorData\":" + json_quote(visitor);
@@ -51,10 +61,18 @@ std::string player_body(const PlayerClient &c, const std::string &video_id, cons
         if (*value) ctx += std::string(",\"") + key + "\":" + json_quote(value);
     if (c.android_sdk) ctx += ",\"androidSdkVersion\":" + std::to_string(c.android_sdk);
     return "{\"context\":{\"client\":" + ctx + "}},\"videoId\":" + json_quote(video_id) +
-           ",\"contentCheckOk\":true,\"racyCheckOk\":true}";
+           ",\"contentCheckOk\":true,\"racyCheckOk\":true" +
+           (reload_token.empty() ? "" : ",\"playbackContext\":{\"reloadPlaybackContext\":{\"reloadPlaybackParams\":{\"token\":" +
+                                            json_quote(reload_token) + "}}}") + "}";
 }
 
-}  // namespace
+void set_reload_token(const std::string &video_id, std::string token) {
+    std::lock_guard<std::mutex> lock(g_reload_mutex);
+    g_reload_id = video_id;
+    g_reload_token = std::move(token);
+}
+
+bool has_reload_token(const std::string &video_id) { return !reload_token(video_id).empty(); }
 
 void set_visitor_data(std::string visitor) {
     std::lock_guard<std::mutex> lock(g_visitor_mutex);
@@ -142,7 +160,7 @@ bool resolve_client(const std::string &video_id, const PlayerClient &c, StreamIn
                    {"X-YouTube-Client-Version", c.version},
                    {"Origin", "https://www.youtube.com"}};
     if (!visitor.empty()) req.headers.emplace_back("X-Goog-Visitor-Id", visitor);
-    req.body = player_body(c, video_id, visitor);
+    req.body = player_body(c, video_id, visitor, want == Want::Play ? reload_token(video_id) : "");
     HttpResponse r = http.send(req);
     StreamInfo si;
     if (net_error) *net_error = !r.error.empty();
@@ -162,6 +180,11 @@ bool resolve_client(const std::string &video_id, const PlayerClient &c, StreamIn
 }
 
 bool resolve(const std::string &video_id, StreamInfo &out, std::string &err, Want want) {
+    struct Once {   // the token is good for one round of clients
+        const std::string &id;
+        bool play;
+        ~Once() { if (play && has_reload_token(id)) set_reload_token("", ""); }
+    } once{video_id, want == Want::Play};
     // A network that drops for a moment (a car between cells, 2026-11-16: "Could not resolve
     // host" from all three clients at once) is waited out rather than failing the track.
     // ponytail: the waits cannot be cancelled, so a skip during them waits too (at most ~14 s

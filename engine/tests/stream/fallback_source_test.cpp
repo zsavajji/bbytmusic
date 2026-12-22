@@ -41,6 +41,16 @@ static StreamInfo with_url(const FakeSabr &sabr) {
 int main() {
     std::string err;
     {
+        StreamInfo si;
+        si.client = "VISIONOS";
+        si.url = "https://rr1---sn-x.googlevideo.com/videoplayback?expire=1&ip=2001%3Adb8%3A%3A1&itag=251";
+        CHECK_EQ(FallbackSource::describe(si), "VISIONOS, rr1---sn-x.googlevideo.com, ipv6");
+        si.url = "https://rr1---sn-x.googlevideo.com/videoplayback?ip=192.0.2.7";
+        CHECK_EQ(FallbackSource::describe(si), "VISIONOS, rr1---sn-x.googlevideo.com, ipv4");
+        si.url = "";
+        CHECK_EQ(FallbackSource::describe(si), "VISIONOS, ?, no ip");
+    }
+    {
         FakeSabr sabr;
         CHECK(dynamic_cast<FallbackSource *>(make_source(with_url(sabr)).get()) != nullptr);  // nothing refused yet
         FakeUrl url{sabr.file.whole()};

@@ -3,6 +3,7 @@
 #include "check.h"
 #include "fake_sabr.h"
 #include "proto/pb.h"
+#include "stream/resolve.h"
 #include "stream/sabr_source.h"
 #include "stream/ump.h"
 #include "stream/webm_fixture.h"
@@ -97,8 +98,12 @@ static void errors() {
     CHECK(!ok);
     CHECK(fail_at("attest", 1, ok).find("attestation required") != std::string::npos);
     CHECK(!ok);
+    set_reload_token("", "");
     CHECK(fail_at("reload", 3, ok).find("reload") != std::string::npos);
     CHECK(!ok);
+    CHECK(has_reload_token(FakeSabr().info().video_id));   // kept for the next /player of that video
+    CHECK(!has_reload_token("another"));
+    set_reload_token("", "");
     CHECK_EQ(fail_at("http403", 2, ok), "sabr: http 403");
     CHECK(!ok);
     fail_at("redirect", 2, ok);

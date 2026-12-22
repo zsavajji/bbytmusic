@@ -16,6 +16,11 @@ enum class Want { Play, Aac };
 // own), resolve() fetches it once, from a WEB_REMIX search's responseContext.visitorData.
 void set_visitor_data(std::string visitor);
 
+// SABR asked for the /player answer again (RELOAD_PLAYER_RESPONSE): its token, which the next resolve() of
+// that video sends back once. Without it YouTube goes on asking (SmartTube's ReloadPlaybackGate).
+void set_reload_token(const std::string &video_id, std::string token);
+bool has_reload_token(const std::string &video_id);
+
 // Tries the clients of player_clients() in order: the first that gives a direct url wins;
 // otherwise the first that gives SABR (never for Aac). err lists what each client said. When the
 // network itself fails (no DNS, no connection: no client got an answer), it waits and tries again,
@@ -26,6 +31,10 @@ bool resolve(const std::string &video_id, StreamInfo &out, std::string &err, Wan
 // when the request got no answer at all (the transfer failed).
 bool resolve_client(const std::string &video_id, const PlayerClient &client, StreamInfo &out, std::string &err,
                     bool *net_error = nullptr, Want want = Want::Play);
+
+// The /player request's body. visitor and reload_token may be "".
+std::string player_body(const PlayerClient &client, const std::string &video_id, const std::string &visitor,
+                        const std::string &reload_token);
 
 // One /player response: the audio format to play (Opus 251, else 250, else 249; AAC 140 only
 // if there is no Opus) and everything StreamInfo holds. False if it is not playable, or has

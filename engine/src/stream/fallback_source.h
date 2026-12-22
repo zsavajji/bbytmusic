@@ -21,8 +21,12 @@ public:
     void cancel() override;   // both
     bool on_sabr() const { return on_sabr_; }
 
+    // For the log of a refusal: the client, the media host, and the family of the address the url is bound to.
+    static std::string describe(const StreamInfo &info);
+
 private:
     bool to_sabr(std::string &err);   // after a refused GET; false if SABR does not open either
+    std::string what_;
     DashSource dash_;
     SabrSource sabr_;
     std::atomic<bool> on_sabr_{false};

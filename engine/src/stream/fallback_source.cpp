@@ -17,10 +17,23 @@ int64_t now_s() {
 }  // namespace
 
 FallbackSource::FallbackSource(const StreamInfo &info, HttpSend dash_send, HttpSend sabr_send)
-    : dash_(info, std::move(dash_send)), sabr_(info, std::move(sabr_send)) {}
+    : what_(describe(info)), dash_(info, std::move(dash_send)), sabr_(info, std::move(sabr_send)) {}
+
+std::string FallbackSource::describe(const StreamInfo &info) {
+    const size_t at = info.url.find("//");
+    const std::string host = at == std::string::npos ? "?" : info.url.substr(at + 2, info.url.find_first_of("/?", at + 2) - at - 2);
+    size_t ip = info.url.find("&ip=");
+    if (ip == std::string::npos) ip = info.url.find("?ip=");
+    std::string family = "no ip";   // never the address itself: users send their logs
+    if (ip != std::string::npos) {
+        const std::string v = info.url.substr(ip + 4, info.url.find('&', ip + 4) - ip - 4);
+        family = v.find(':') != std::string::npos || v.find("%3A") != std::string::npos || v.find("%3a") != std::string::npos ? "ipv6" : "ipv4";
+    }
+    return info.client + ", " + host + ", " + family;
+}
 
 bool FallbackSource::to_sabr(std::string &err) {
-    log_warn("stream: " + err + ": the url is refused, trying SABR");
+    log_warn("stream: " + err + ": the url is refused (" + what_ + "), trying SABR");
     const int segments = dash_.segment_count();   // 0 when the refusal came at open
     std::string e;
     if (!sabr_.open(e)) {

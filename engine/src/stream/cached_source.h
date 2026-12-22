@@ -32,7 +32,8 @@ public:
     void cancel() override;   // passes through to the real Source, if there is one yet
 
 private:
-    bool open_inner(std::string &err);   // the factory, then open(); checks it against the cached head
+    bool open_inner(std::string &err);   // open_once(), and once more if SABR asked for a new /player answer
+    bool open_once(std::string &err);    // the factory, then open(); checks it against the cached head
     bool passthrough() const { return key_.empty(); }   // nothing of this track is kept
 
     SegmentCache &cache_;
