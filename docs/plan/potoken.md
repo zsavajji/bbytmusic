@@ -53,3 +53,12 @@ token server off the phone (every user would depend on a server; SmartTube dropp
 - How often the scripts change and what breaks when they do: SmartTube's log shows fixes to this
   part every few weeks.
 - Licence of what is ported from SmartTube (MediaServiceCore is MIT since 2026-10-23).
+
+## Looked at and not usable: MorpheApp/PotHelper (2026-12-22)
+
+An Android app that mints PO tokens offline for patched YouTube apps, in place of Google Play services'
+`potokens` service. The minting is all in `libpot.so` (19 kB for armeabi-v7a), which is closed: stripped,
+Android-only (JNI, bionic), and its README says it may not be linked or distributed with GPLv3 code, which
+BBMusic is. The Java around it only encrypts (AES-GCM) and wraps what the library returns. It needs
+Android 8 (`minSdk 26`), so it cannot run beside BBMusic on BB10's Android 4.3 runtime either. Its tokens
+are for the Android client, not VISIONOS, web or TV. The route above stands.

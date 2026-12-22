@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.7 (2026-12-22)
+
+### NEW
+- **Save Logs** in Settings, under "Report a problem": puts the app's two logs in Documents/BBMusic, to
+  attach to an email when something does not work. They show what you searched for and played; your
+  account's name, photo and sign-in code are blanked, and nothing is sent by itself.
+
+### FIXED
+- When YouTube asks the app to start a song's stream again (SABR's reload request), the app now answers
+  with the token it was given, instead of giving the song up.
+
 ## 1.0.6 (2026-12-19)
 
 ### FIXED
