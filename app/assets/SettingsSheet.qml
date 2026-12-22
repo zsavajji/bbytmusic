@@ -571,9 +571,36 @@ Sheet {
                         }
                     }
                 }
+                Header {
+                    title: qsTr("Report a problem")
+                }
+                Container {
+                    leftPadding: ui.du(2)
+                    rightPadding: ui.du(2)
+                    topPadding: ui.du(1)
+                    bottomPadding: ui.du(2)
+                    Label {
+                        text: qsTr("Saves the app's two logs in Documents, in the BBMusic folder, to attach to an email. They show what you searched for and played, never your password or sign-in. Nothing is sent by itself.")
+                        multiline: true
+                        textStyle.base: SystemDefaults.TextStyles.SmallText
+                        textStyle.color: Color.create("#969696")
+                    }
+                    Button {
+                        text: qsTr("Save Logs")
+                        topMargin: ui.du(2)
+                        horizontalAlignment: HorizontalAlignment.Fill
+                        onClicked: {
+                            logNotice.body = engine.saveLogs() ? qsTr("Saved in Documents, BBMusic.") : qsTr("The logs could not be saved.");
+                            logNotice.show();
+                        }
+                    }
+                }
             }
         }
         attachedObjects: [
+            SystemToast {
+                id: logNotice
+            },
             SystemDialog {
                 id: signOutDialog
                 title: qsTr("Sign out")

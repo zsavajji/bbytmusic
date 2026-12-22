@@ -1738,7 +1738,7 @@ verb (keeps the song on the phone), the opposite of &quot;Remove Download&quot;<
     </message>
     <message>
         <location filename="../assets/SettingsSheet.qml" line="314"/>
-        <location filename="../assets/SettingsSheet.qml" line="582"/>
+        <location filename="../assets/SettingsSheet.qml" line="609"/>
         <source>Cancel</source>
         <translation>Скасувати</translation>
     </message>
@@ -1754,8 +1754,8 @@ verb (keeps the song on the phone), the opposite of &quot;Remove Download&quot;<
     </message>
     <message>
         <location filename="../assets/SettingsSheet.qml" line="337"/>
-        <location filename="../assets/SettingsSheet.qml" line="579"/>
-        <location filename="../assets/SettingsSheet.qml" line="581"/>
+        <location filename="../assets/SettingsSheet.qml" line="606"/>
+        <location filename="../assets/SettingsSheet.qml" line="608"/>
         <source>Sign out</source>
         <translation>Вийти</translation>
     </message>
@@ -1849,7 +1849,32 @@ verb (keeps the song on the phone), the opposite of &quot;Remove Download&quot;<
         <translation>Очистити кеш</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="580"/>
+        <location filename="../assets/SettingsSheet.qml" line="575"/>
+        <source>Report a problem</source>
+        <translation>Повідомити про проблему</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="583"/>
+        <source>Saves the app&apos;s two logs in Documents, in the BBMusic folder, to attach to an email. They show what you searched for and played, never your password or sign-in. Nothing is sent by itself.</source>
+        <translation>Зберігає два журнали застосунку в «Документи», у папку BBMusic, щоб додати їх до листа. У них видно, що ви шукали й слухали, але не пароль і не дані входу. Нічого не надсилається автоматично.</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="589"/>
+        <source>Save Logs</source>
+        <translation>Зберегти журнали</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="593"/>
+        <source>Saved in Documents, BBMusic.</source>
+        <translation>Збережено в «Документи», BBMusic.</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="593"/>
+        <source>The logs could not be saved.</source>
+        <translation>Не вдалося зберегти журнали.</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="607"/>
         <source>Sign out of YouTube on this phone? Your Favorites stay.</source>
         <translation>Вийти з YouTube на цьому телефоні? Обране залишиться.</translation>
     </message>

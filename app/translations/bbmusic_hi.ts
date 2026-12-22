@@ -1718,7 +1718,7 @@ verb (keeps the song on the phone), the opposite of &quot;Remove Download&quot;<
     </message>
     <message>
         <location filename="../assets/SettingsSheet.qml" line="314"/>
-        <location filename="../assets/SettingsSheet.qml" line="582"/>
+        <location filename="../assets/SettingsSheet.qml" line="609"/>
         <source>Cancel</source>
         <translation>रद्द करें</translation>
     </message>
@@ -1734,8 +1734,8 @@ verb (keeps the song on the phone), the opposite of &quot;Remove Download&quot;<
     </message>
     <message>
         <location filename="../assets/SettingsSheet.qml" line="337"/>
-        <location filename="../assets/SettingsSheet.qml" line="579"/>
-        <location filename="../assets/SettingsSheet.qml" line="581"/>
+        <location filename="../assets/SettingsSheet.qml" line="606"/>
+        <location filename="../assets/SettingsSheet.qml" line="608"/>
         <source>Sign out</source>
         <translation>साइन आउट करें</translation>
     </message>
@@ -1829,7 +1829,32 @@ verb (keeps the song on the phone), the opposite of &quot;Remove Download&quot;<
         <translation>कैश साफ़ करें</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="580"/>
+        <location filename="../assets/SettingsSheet.qml" line="575"/>
+        <source>Report a problem</source>
+        <translation>समस्या की रिपोर्ट करें</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="583"/>
+        <source>Saves the app&apos;s two logs in Documents, in the BBMusic folder, to attach to an email. They show what you searched for and played, never your password or sign-in. Nothing is sent by itself.</source>
+        <translation>ऐप के दोनों लॉग Documents के BBMusic फ़ोल्डर में सेव करता है, ताकि उन्हें ईमेल में जोड़ा जा सके। इनमें दिखता है कि आपने क्या खोजा और चलाया, आपका पासवर्ड या साइन-इन कभी नहीं। अपने आप कुछ नहीं भेजा जाता।</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="589"/>
+        <source>Save Logs</source>
+        <translation>लॉग सेव करें</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="593"/>
+        <source>Saved in Documents, BBMusic.</source>
+        <translation>Documents, BBMusic में सेव किए गए।</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="593"/>
+        <source>The logs could not be saved.</source>
+        <translation>लॉग सेव नहीं हो सके।</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="607"/>
         <source>Sign out of YouTube on this phone? Your Favorites stay.</source>
         <translation>इस फ़ोन पर YouTube से साइन आउट करें? आपके पसंदीदा बने रहेंगे।</translation>
     </message>

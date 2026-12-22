@@ -1,12 +1,15 @@
 #include "EngineLink.h"
 
+#include <bb/ApplicationInfo>
 #include <bb/data/JsonDataAccess>
+#include <bb/device/HardwareInfo>
 #include <bb/system/InvokeRequest>
 #include <bb/system/InvokeTargetReply>
 #include <math.h>
 #include <QDir>
 #include <QFile>
 #include <QHostAddress>
+#include <QRegExp>
 
 #include "UiLog.h"
 
@@ -241,6 +244,59 @@ void EngineLink::beat()
 void EngineLink::note(const QString &text)
 {
     uiLog("ui " + text);
+}
+
+// One log into the shared folder, line by line, with a first line that says which app and phone.
+// ponytail: on the main thread, so only the last 2 MB; a thread if a phone is seen to hang on it.
+static bool exportLog(const QString &from, const QString &to, const QByteArray &head)
+{
+    static const qint64 Max = 2 * 1024 * 1024;
+    QFile in(from);
+    QFile out(to);
+    if (!in.open(QIODevice::ReadOnly) || !out.open(QIODevice::WriteOnly | QIODevice::Truncate))
+        return false;
+    if (in.size() > Max) {
+        in.seek(in.size() - Max);
+        in.readLine(); // the rest of a cut line
+    }
+    // The account's answers and events: {"state":"in","name":"…","photo":"…","source":…,"code":"…"}.
+    // A logged line is cut at 220 bytes, so a value may have no closing quote.
+    QRegExp personal("\"(name|photo|code)\":\"(?:[^\"\\\\]|\\\\.)*");
+    QRegExp named("\",\"name\":\"((?:[^\"\\\\]|\\\\.)+)\"");
+    QList<QByteArray> lines;
+    QSet<QByteArray> owners; // "• <account's name>": the subtitle of the account's own playlists
+    while (!in.atEnd()) {
+        QByteArray line = in.readLine();
+        if (line.contains("\"state\":\"") && line.contains("\",\"name\":\"")) {
+            QString text = QString::fromUtf8(line);
+            if (named.indexIn(text) >= 0)
+                owners.insert("\xe2\x80\xa2 " + named.cap(1).toUtf8());
+            line = text.replace(personal, "\"\\1\":\"-").toUtf8();
+        }
+        lines.append(line);
+    }
+    bool ok = out.write(head) == head.size();
+    for (int i = 0; ok && i < lines.size(); ++i) {
+        QByteArray line = lines.at(i);
+        foreach (const QByteArray &owner, owners)
+            line.replace(owner, "\xe2\x80\xa2 -");
+        ok = out.write(line) == line.size();
+    }
+    return ok && out.flush();
+}
+
+bool EngineLink::saveLogs()
+{
+    const QString dir = "/accounts/1000/shared/documents/BBMusic";
+    const QByteArray head = QString("BBMusic %1, %2, saved %3\n")
+            .arg(bb::ApplicationInfo().version(), bb::device::HardwareInfo().modelName(),
+                 QDateTime::currentDateTime().toString("yyyy-MM-dd hh:mm:ss")).toUtf8();
+    // ".txt": the Documents pickers show it, and any phone or computer opens it.
+    bool ok = QDir().mkpath(dir);
+    ok = ok && exportLog(QDir::homePath() + "/bbmusicd.log", dir + "/bbmusic-engine-log.txt", head);
+    ok = ok && exportLog(QDir::homePath() + "/bbmusic-ui.log", dir + "/bbmusic-ui-log.txt", head);
+    uiLog(ok ? "logs saved" : "logs NOT saved");
+    return ok;
 }
 
 void EngineLink::writeLine(const QByteArray &json, const QString &logAs)

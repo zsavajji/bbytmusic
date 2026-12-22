@@ -38,6 +38,10 @@ public:
     Q_INVOKABLE QString request(const QString &cmd, const QVariantMap &fields);
     // A line in bbmusic-ui.log from QML ("ui " + text): the steps of a slow page.
     Q_INVOKABLE void note(const QString &text);
+    // Copies the end of both logs to shared/documents/BBMusic, for the user to send (Settings, "Save
+    // Logs"): the app's data folder is closed to them. The account's name, photo and sign-in code are
+    // blanked. False when a file could not be written.
+    Q_INVOKABLE bool saveLogs();
 
 signals:
     void connectedChanged();

@@ -1698,7 +1698,7 @@ verb (keeps the song on the phone), the opposite of &quot;Remove Download&quot;<
     </message>
     <message>
         <location filename="../assets/SettingsSheet.qml" line="314"/>
-        <location filename="../assets/SettingsSheet.qml" line="582"/>
+        <location filename="../assets/SettingsSheet.qml" line="609"/>
         <source>Cancel</source>
         <translation>Hủy</translation>
     </message>
@@ -1714,8 +1714,8 @@ verb (keeps the song on the phone), the opposite of &quot;Remove Download&quot;<
     </message>
     <message>
         <location filename="../assets/SettingsSheet.qml" line="337"/>
-        <location filename="../assets/SettingsSheet.qml" line="579"/>
-        <location filename="../assets/SettingsSheet.qml" line="581"/>
+        <location filename="../assets/SettingsSheet.qml" line="606"/>
+        <location filename="../assets/SettingsSheet.qml" line="608"/>
         <source>Sign out</source>
         <translation>Đăng xuất</translation>
     </message>
@@ -1809,7 +1809,32 @@ verb (keeps the song on the phone), the opposite of &quot;Remove Download&quot;<
         <translation>Xóa bộ nhớ đệm</translation>
     </message>
     <message>
-        <location filename="../assets/SettingsSheet.qml" line="580"/>
+        <location filename="../assets/SettingsSheet.qml" line="575"/>
+        <source>Report a problem</source>
+        <translation>Báo cáo sự cố</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="583"/>
+        <source>Saves the app&apos;s two logs in Documents, in the BBMusic folder, to attach to an email. They show what you searched for and played, never your password or sign-in. Nothing is sent by itself.</source>
+        <translation>Lưu hai tệp nhật ký của ứng dụng vào Tài liệu, thư mục BBMusic, để đính kèm vào email. Chúng cho thấy những gì bạn đã tìm và phát, không bao giờ có mật khẩu hay thông tin đăng nhập. Không có gì được tự động gửi đi.</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="589"/>
+        <source>Save Logs</source>
+        <translation>Lưu nhật ký</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="593"/>
+        <source>Saved in Documents, BBMusic.</source>
+        <translation>Đã lưu trong Tài liệu, BBMusic.</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="593"/>
+        <source>The logs could not be saved.</source>
+        <translation>Không thể lưu nhật ký.</translation>
+    </message>
+    <message>
+        <location filename="../assets/SettingsSheet.qml" line="607"/>
         <source>Sign out of YouTube on this phone? Your Favorites stay.</source>
         <translation>Đăng xuất khỏi YouTube trên điện thoại này? Mục yêu thích vẫn được giữ lại.</translation>
     </message>
