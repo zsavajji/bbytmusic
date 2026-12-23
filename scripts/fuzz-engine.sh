@@ -20,6 +20,8 @@ JSON="$S/util/json.cpp"
 targets="
 webm_demux|$S/media/webm_demux.cpp||65536
 webm_index|$S/stream/webm_index.cpp||16384
+mp4_index|$S/stream/mp4_index.cpp $S/stream/webm_index.cpp||4096
+mp4_demux|$S/media/mp4_demux.cpp||65536
 ump|$S/stream/ump.cpp||4096
 m4a_tags|$S/media/m4a_tags.cpp||65536
 pb|$S/proto/pb.cpp||1024
@@ -65,6 +67,8 @@ echo "$targets" | while IFS='|' read -r name srcs libs maxlen; do
 		printf 'msg::track\ndat::sendData\n' > $d/s4 ;;
 	player_response) prefixed $name '\000' $F/stream/player_visionos.json; prefixed $name '\001' $F/stream/player_visionos.json ;;
 	innertube_json) seed $name $F/innertube/*.json ;;
+	mp4_index) head -c 861 "$F/media/tone_dash_12s.m4a" > "$B/head.tmp"; seed $name "$B/head.tmp" ;;
+	mp4_demux) head -c 16733 "$F/media/tone_dash_12s.m4a" > "$B/head.tmp"; seed $name "$B/head.tmp" ;;
 	m4a_tags) prefixed $name '\001' $F/media/sine_frag_2s.m4a; prefixed $name '\007' $F/media/sine_frag_2s.m4a ;;
 	esac
 	mkdir -p "$B/corpus/$name"

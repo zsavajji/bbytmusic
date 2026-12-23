@@ -21,6 +21,18 @@ fetch() {  # dir url sha file
 	mv "$dest.tmp" "$dest"
 }
 
+# FAAD2: the tarball, pinned, and its libfaad/ and include/ (with its license) out of it.
+FAAD_TAG=2.11.2
+FAAD_SHA=3fcbd305e4abd34768c62050e18ca0986f7d9c5eca343fb98275418013065c0e
+T=$ROOT/engine/third_party
+fetch "$T" "https://github.com/knik0/faad2/archive/refs/tags/$FAAD_TAG.tar.gz" "$FAAD_SHA" "faad2-$FAAD_TAG.tar.gz"
+if [ ! -f "$T/faad2/COPYING" ]; then   # COPYING last: its presence says the rest is there
+	mkdir -p "$T/faad2"
+	for part in libfaad include COPYING; do
+		tar -xzf "$T/faad2-$FAAD_TAG.tar.gz" -C "$T/faad2" --strip-components=1 "faad2-$FAAD_TAG/$part"
+	done
+fi
+
 Y=$ROOT/engine/third_party/yyjson
 base=https://raw.githubusercontent.com/ibireme/yyjson/$YYJSON_TAG/src
 fetch "$Y" "$base/yyjson.c" "$YYJSON_C_SHA" yyjson.c

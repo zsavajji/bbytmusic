@@ -39,7 +39,7 @@ Sheet {
                     }
                     Label {
                         horizontalAlignment: HorizontalAlignment.Center
-                        text: qsTr("Version %1").arg("1.0.7")
+                        text: qsTr("Version %1").arg("1.0.8")
                         textStyle.base: SystemDefaults.TextStyles.SubtitleText
                         textStyle.color: Color.create("#969696")
                     }
@@ -71,6 +71,12 @@ Sheet {
                     Label {
                         topMargin: ui.du(2)
                         text: qsTr("Skipping uses SponsorBlock (sponsor.ajay.app). Built with libcurl, wolfSSL, libopus, SQLite and yyjson.")
+                        multiline: true
+                        textStyle.base: SystemDefaults.TextStyles.SmallText
+                        textStyle.color: Color.create("#969696")
+                    }
+                    Label {
+                        text: "Code from FAAD2 is copyright (c) Nero AG, www.nero.com"   // its license's own words, not translated
                         multiline: true
                         textStyle.base: SystemDefaults.TextStyles.SmallText
                         textStyle.color: Color.create("#969696")

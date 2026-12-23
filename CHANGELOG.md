@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.8 (2026-12-23)
+
+### FIXED
+- Songs that failed at once with "webm: bad element header at 0" now play. YouTube has some songs only
+  as AAC, and the app could play only Opus. They seek, stay in the song cache and can be made available
+  offline like the others.
+
 ## 1.0.7 (2026-12-23)
 
 ### NEW

@@ -39,23 +39,23 @@
         <translation>Pomijanie korzysta z SponsorBlock (sponsor.ajay.app). Zbudowano z użyciem libcurl, wolfSSL, libopus, SQLite i yyjson.</translation>
     </message>
     <message>
-        <location filename="../assets/AboutSheet.qml" line="81"/>
+        <location filename="../assets/AboutSheet.qml" line="87"/>
         <source>Offline icon: &quot;%1&quot; by %2 from Noun Project (CC BY 3.0).</source>
         <extracomment>%1 is the icon&apos;s name, %2 its author, as the Noun Project credits them; keep &quot;Noun Project&quot; and &quot;CC BY 3.0&quot;</extracomment>
         <translation>Ikona offline: „%1” autorstwa %2 z Noun Project (CC BY 3.0).</translation>
     </message>
     <message>
-        <location filename="../assets/AboutSheet.qml" line="94"/>
+        <location filename="../assets/AboutSheet.qml" line="100"/>
         <source>License</source>
         <translation>Licencja</translation>
     </message>
     <message>
-        <location filename="../assets/AboutSheet.qml" line="102"/>
+        <location filename="../assets/AboutSheet.qml" line="108"/>
         <source>Copyright © 2026 Andrea Faggin. Free software under the GNU General Public License v3.0.</source>
         <translation>Copyright © 2026 Andrea Faggin. Wolne oprogramowanie na licencji GNU General Public License v3.0.</translation>
     </message>
     <message>
-        <location filename="../assets/AboutSheet.qml" line="107"/>
+        <location filename="../assets/AboutSheet.qml" line="113"/>
         <source>Not an official YouTube Music app. Not affiliated with or endorsed by YouTube or Google.</source>
         <translation>To nie jest oficjalna aplikacja YouTube Music. Nie jest powiązana z YouTube ani z Google i nie jest przez nie wspierana.</translation>
     </message>

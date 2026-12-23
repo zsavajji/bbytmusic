@@ -39,23 +39,23 @@
         <translation>Пропуск фрагментів працює через SponsorBlock (sponsor.ajay.app). Зібрано з libcurl, wolfSSL, libopus, SQLite та yyjson.</translation>
     </message>
     <message>
-        <location filename="../assets/AboutSheet.qml" line="81"/>
+        <location filename="../assets/AboutSheet.qml" line="87"/>
         <source>Offline icon: &quot;%1&quot; by %2 from Noun Project (CC BY 3.0).</source>
         <extracomment>%1 is the icon&apos;s name, %2 its author, as the Noun Project credits them; keep &quot;Noun Project&quot; and &quot;CC BY 3.0&quot;</extracomment>
         <translation>Значок офлайн: «%1», автор %2, Noun Project (CC BY 3.0).</translation>
     </message>
     <message>
-        <location filename="../assets/AboutSheet.qml" line="94"/>
+        <location filename="../assets/AboutSheet.qml" line="100"/>
         <source>License</source>
         <translation>Ліцензія</translation>
     </message>
     <message>
-        <location filename="../assets/AboutSheet.qml" line="102"/>
+        <location filename="../assets/AboutSheet.qml" line="108"/>
         <source>Copyright © 2026 Andrea Faggin. Free software under the GNU General Public License v3.0.</source>
         <translation>Copyright © 2026 Andrea Faggin. Вільне програмне забезпечення за ліцензією GNU General Public License v3.0.</translation>
     </message>
     <message>
-        <location filename="../assets/AboutSheet.qml" line="107"/>
+        <location filename="../assets/AboutSheet.qml" line="113"/>
         <source>Not an official YouTube Music app. Not affiliated with or endorsed by YouTube or Google.</source>
         <translation>Це не офіційний застосунок YouTube Music. Не пов&apos;язаний із YouTube чи Google і не схвалений ними.</translation>
     </message>

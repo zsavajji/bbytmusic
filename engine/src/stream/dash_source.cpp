@@ -61,7 +61,7 @@ bool DashSource::open(std::string &err) {
     std::vector<uint8_t> head;
     WebmIndex index;
     if (!get(0, info_.index_end, head, err) ||
-        !parse_webm_index(head, info_.content_length, info_.duration_ms, index, err))
+        !parse_index(head, info_.content_length, info_.duration_ms, index, err))
         return false;
     init_ = std::move(head);
     index_ = std::move(index);

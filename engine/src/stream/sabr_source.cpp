@@ -40,7 +40,7 @@ bool SabrSource::open(std::string &err) {
     }
     // Without a content length the last segment's size is unknown; read() then skips its check.
     int64_t len = info_.content_length > 0 ? info_.content_length : INT64_MAX;
-    if (!parse_webm_index(init_, len, info_.duration_ms, index_, err)) {
+    if (!parse_index(init_, len, info_.duration_ms, index_, err)) {
         err = "sabr: init segment: " + err;
         init_.clear();
         return false;

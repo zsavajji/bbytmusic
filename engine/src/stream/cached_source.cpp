@@ -51,7 +51,7 @@ bool CachedSource::open_once(std::string &err) {
         WebmIndex idx;
         std::string perr;
         if (!SegmentCache::valid_id(id_) || info.content_length <= 0 ||
-            !parse_webm_index(init_, info.content_length, info.duration_ms, idx, perr) ||
+            !parse_index(init_, info.content_length, info.duration_ms, idx, perr) ||
             int(idx.segments.size()) != raw->segment_count()) {
             log_warn("cache: " + id_ + " is not cached (" + (perr.empty() ? "no length or index" : perr) + ")");
             return true;

@@ -66,6 +66,16 @@ else()
   endif()
 endif()
 
+# FAAD2 (AAC), from its sources on both sides, with the settings of its own CMakeLists.txt.
+set(FAAD_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/faad2)
+file(GLOB FAAD_SRCS ${FAAD_DIR}/libfaad/*.c)
+add_library(bbm_faad STATIC ${FAAD_SRCS})
+target_include_directories(bbm_faad PUBLIC ${FAAD_DIR}/include PRIVATE ${FAAD_DIR}/libfaad)
+target_compile_definitions(bbm_faad PRIVATE HAVE_INTTYPES_H=1 HAVE_MEMCPY=1 HAVE_STRING_H=1 HAVE_STRINGS_H=1
+  HAVE_SYS_STAT_H=1 HAVE_SYS_TYPES_H=1 HAVE_LRINTF=1 APPLY_DRC PACKAGE_VERSION="2.11.2")
+target_compile_options(bbm_faad PRIVATE -w)
+target_link_libraries(bbm_faad PUBLIC m)
+
 # ---- one library per module -----------------------------------------------------------------
 set(BBM_MODULES util net proto stream media audio innertube player store platform server engine)
 set(deps_util)
@@ -107,7 +117,7 @@ foreach(m ${BBM_MODULES})
   elseif(m STREQUAL "net")
     target_link_libraries(net ${vis} bbm_curl)
   elseif(m STREQUAL "media")
-    target_link_libraries(media ${vis} bbm_opus)
+    target_link_libraries(media ${vis} bbm_opus bbm_faad)
   elseif(m STREQUAL "audio" AND BBM_BB10)
     target_link_libraries(audio ${vis} -lasound -laudio_manager)   # qsa_sink; neither exports an unwinder
   elseif(m STREQUAL "platform" AND BBM_BB10)

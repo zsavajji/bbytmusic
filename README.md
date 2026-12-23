@@ -77,7 +77,7 @@ BBMusic ships as one `.bar` with two processes:
   the bb10-cxx20 clang toolchain, with no Qt in it. It speaks YouTube's InnerTube
   API to `music.youtube.com` over libcurl and OpenSSL (TLS 1.3, with its own root certificates,
   since BB10's are from 2013), fetches audio by DASH ranges or SABR/UMP, decodes Opus with
-  libopus and writes PCM to the speaker itself. It runs as a BB10 headless service, so the music
+  libopus and AAC with FAAD2, and writes PCM to the speaker itself. It runs as a BB10 headless service, so the music
   outlives the UI, and holds the system's now-playing service. It keeps the queue, the history,
   the favorites and the account in SQLite, and the songs in a cache on disk.
 - **`bbmusic`, the UI**, a native Cascades app (Qt 4.8, C++ and QML). It starts the engine and
@@ -111,4 +111,5 @@ BBMusic is free software: you can redistribute it and/or modify it under the ter
 [YTMusicWP](https://github.com/Yasukoisreal/YTMusicWP), which is GPL-3.0.
 
 The libraries keep their own licenses: libcurl is under the curl license, OpenSSL is Apache-2.0,
-libopus is BSD, and yyjson is MIT.
+libopus is BSD, yyjson is MIT, and FAAD2 is GPL-2.0-or-later (code from FAAD2 is copyright (c) Nero AG,
+www.nero.com).

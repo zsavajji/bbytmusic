@@ -1,5 +1,6 @@
-// The segment table of a WebM file, from its head: the bytes from 0 through the end of the Cues.
-// Segment i is cluster i: from cue i's byte offset up to cue i+1's (the last one up to the end
+// The segment table of an audio file, from its head. AAC comes in MP4: the head ends with the sidx, and
+// segment i is its entry i, one moof + mdat. Opus comes in WebM: the head is the bytes from 0 through the
+// end of the Cues, and segment i is cluster i: from cue i's byte offset up to cue i+1's (the last one up to the end
 // of the file), so head + every segment in order is the whole file.
 #pragma once
 #include <cstdint>
@@ -23,5 +24,10 @@ struct WebmIndex {
 // fallback_duration_ms (the /player's approxDurationMs) is used when Info has no Duration.
 bool parse_webm_index(std::span<const uint8_t> head, int64_t content_length, int64_t fallback_duration_ms,
                       WebmIndex &out, std::string &err);
+bool parse_mp4_index(std::span<const uint8_t> head, int64_t content_length, int64_t fallback_duration_ms,
+                     WebmIndex &out, std::string &err);
+// Whichever of the two the head is.
+bool parse_index(std::span<const uint8_t> head, int64_t content_length, int64_t fallback_duration_ms, WebmIndex &out,
+                 std::string &err);
 
 }  // namespace bbm
