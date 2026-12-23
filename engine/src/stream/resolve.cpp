@@ -79,6 +79,11 @@ void set_visitor_data(std::string visitor) {
     g_visitor = std::move(visitor);
 }
 
+void drop_visitor_data(const std::string &visitor) {
+    std::lock_guard<std::mutex> lock(g_visitor_mutex);
+    if (g_visitor == visitor) g_visitor.clear();
+}
+
 bool parse_player_response(std::string_view json, const PlayerClient &client, StreamInfo &out, std::string &err,
                            Want want) {
     const std::string name = client.name;
@@ -171,6 +176,7 @@ bool resolve_client(const std::string &video_id, const PlayerClient &c, StreamIn
     } else if (parse_player_response(r.body, c, si, err, want)) {
         if (si.video_id.empty()) si.video_id = video_id;
         if (si.video_id == video_id) {
+            si.visitor = visitor;
             out = std::move(si);
             return true;
         }
@@ -206,7 +212,7 @@ bool resolve(const std::string &video_id, StreamInfo &out, std::string &err, Wan
                 if (sabr.sabr_url.empty()) sabr = std::move(si);
                 continue;
             }
-            log_info("resolve " + video_id + ": " + e);
+            log_info("resolve " + video_id + ": " + e + " (" + c.version + ")");
             errs += (errs.empty() ? "" : "; ") + e;
             if (net_down) break;   // the same host for every client: the next would fail the same way
         }

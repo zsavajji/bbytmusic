@@ -9,7 +9,7 @@ export PKG_CONFIG_PATH=${PKG_CONFIG_PATH:-}:/opt/homebrew/lib/pkgconfig:/usr/loc
 cmake -S "$ROOT/engine" -B "$B" -DCMAKE_BUILD_TYPE=Debug >/dev/null
 cmake --build "$B" -j"$(getconf _NPROCESSORS_ONLN)"
 if [ "${LIVE:-0}" = 1 ]; then
-	ctest --test-dir "$B" --output-on-failure
+	ctest --test-dir "$B" -j4 --output-on-failure
 else
-	ctest --test-dir "$B" --output-on-failure -LE live
+	ctest --test-dir "$B" -j4 --output-on-failure -LE live
 fi

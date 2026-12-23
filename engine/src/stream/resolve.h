@@ -16,6 +16,10 @@ enum class Want { Play, Aac };
 // own), resolve() fetches it once, from a WEB_REMIX search's responseContext.visitorData.
 void set_visitor_data(std::string visitor);
 
+// YouTube refused (403) a url resolved with this visitor data: the next resolve() fetches another. Some ids
+// get urls that stop at 1 MB, on every song (2026-12-23). Nothing happens if it is no longer the one in use.
+void drop_visitor_data(const std::string &visitor);
+
 // SABR asked for the /player answer again (RELOAD_PLAYER_RESPONSE): its token, which the next resolve() of
 // that video sends back once. Without it YouTube goes on asking (SmartTube's ReloadPlaybackGate).
 void set_reload_token(const std::string &video_id, std::string token);

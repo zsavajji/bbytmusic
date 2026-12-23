@@ -25,6 +25,7 @@ struct Fake {
     int made = 0, opens = 0, cancels = 0, fail_at = -1, reloads = 0;   // reloads: opens that fail as SABR asking for a reload
     int stale_at = -1;   // this segment fails on every Source made before `stale_until` (an expired url)
     int stale_until = 0;
+    int refused_until = 0;   // reads past the first segment are refused (403) on Sources made before this one
     std::vector<int> reads;
     int64_t length() const { return int64_t(file.whole().size()); }
 };
@@ -44,6 +45,8 @@ public:
     int segment_at(int64_t ms) const override { return idx_.segment_at(ms); }
     bool read(int i, Segment &out, std::string &err) override {
         f_.reads.push_back(i);
+        refused_ = i > 0 && born_ < f_.refused_until;
+        if (refused_) { err = "http 403 (test)"; return false; }
         if (i == f_.fail_at) { err = "read failed (test)"; return false; }
         if (i == f_.stale_at && born_ < f_.stale_until) { err = "HTTP 403 (test)"; return false; }
         out.index = i;
@@ -53,10 +56,12 @@ public:
         return true;
     }
     void cancel() override { f_.cancels++; }
+    bool refused() const override { return refused_; }
 
 private:
     Fake &f_;
     int born_;   // f.made when this Source was made
+    bool refused_ = false;
     std::vector<uint8_t> init_;
     WebmIndex idx_;
 };
@@ -365,6 +370,19 @@ int main() {
         CHECK(!source(c, g, "vidR")->open(err));
         CHECK_EQ(g.made, 3);
         set_reload_token("", "");
+    }
+
+    // A refused url (403) is resolved again up to four times in all, each with another visitor id.
+    {
+        SegmentCache c(temp_dir(), big);
+        Fake f;
+        f.refused_until = 4;
+        CHECK(play(c, f, "vidT", {0, 1, 2, 3}));
+        CHECK_EQ(f.made, 4);
+        Fake g;
+        g.refused_until = 99;
+        CHECK(!play(c, g, "vidU", {0, 1}));
+        CHECK_EQ(g.made, 4);
     }
 
     // cancel() passes through; an id that is not a file name is played without the cache.

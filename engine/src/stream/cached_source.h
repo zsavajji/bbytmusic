@@ -32,7 +32,8 @@ public:
     void cancel() override;   // passes through to the real Source, if there is one yet
 
 private:
-    bool open_inner(std::string &err);   // open_once(), and once more if SABR asked for a new /player answer
+    // open_once(), and once more if SABR asked for a new /player answer or the url was refused
+    bool open_inner(std::string &err);
     bool open_once(std::string &err);    // the factory, then open(); checks it against the cached head
     bool passthrough() const { return key_.empty(); }   // nothing of this track is kept
 
@@ -46,6 +47,7 @@ private:
     std::mutex m_;                 // guards inner_ against cancel() from another thread
     std::unique_ptr<Source> inner_;
     std::atomic<bool> cancelled_{false};
+    bool refused_ = false;         // the last failed open_once() or read was a refused url
 };
 
 }  // namespace bbm

@@ -1,5 +1,9 @@
 cmake_minimum_required(VERSION 3.20)
-project(bbmusic LANGUAGES C CXX VERSION 1.0.0)
+# The app's version, for the log and `status`: the package's own.
+file(STRINGS ${CMAKE_CURRENT_SOURCE_DIR}/../app/bar-descriptor.xml BBM_VER REGEX "<versionNumber>")
+string(REGEX REPLACE ".*<versionNumber>([0-9.]+)<.*" "\\1" BBM_VER "${BBM_VER}")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/../app/bar-descriptor.xml)
+project(bbmusic LANGUAGES C CXX VERSION ${BBM_VER})
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

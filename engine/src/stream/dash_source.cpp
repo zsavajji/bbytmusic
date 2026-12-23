@@ -2,9 +2,25 @@
 
 #include <utility>
 
+#include "stream/resolve.h"
+#include "util/log.h"
+
 namespace bbm {
 
 DashSource::DashSource(StreamInfo info, HttpSend send) : info_(std::move(info)), send_(std::move(send)) {}
+
+std::string DashSource::describe(const StreamInfo &info) {
+    const size_t at = info.url.find("//");
+    const std::string host = at == std::string::npos ? "?" : info.url.substr(at + 2, info.url.find_first_of("/?", at + 2) - at - 2);
+    size_t ip = info.url.find("&ip=");
+    if (ip == std::string::npos) ip = info.url.find("?ip=");
+    std::string family = "no ip";   // never the address itself: users send their logs
+    if (ip != std::string::npos) {
+        const std::string v = info.url.substr(ip + 4, info.url.find('&', ip + 4) - ip - 4);
+        family = v.find(':') != std::string::npos || v.find("%3A") != std::string::npos || v.find("%3a") != std::string::npos ? "ipv6" : "ipv4";
+    }
+    return info.client + " " + info.client_version + ", " + host + ", " + family;
+}
 
 bool DashSource::get(int64_t first, int64_t last, std::vector<uint8_t> &out, std::string &err) {
     HttpRequest req;
@@ -22,6 +38,10 @@ bool DashSource::get(int64_t first, int64_t last, std::vector<uint8_t> &out, std
     }
     if (r.status != 206 && r.status != 200) {
         err = what + "http " + std::to_string(r.status);
+        if (refused_) {
+            log_warn("stream: " + err + ": the url is refused (" + describe(info_) + "); another visitor id next");
+            drop_visitor_data(info_.visitor);
+        }
         return false;
     }
     if (int64_t(r.body.size()) != last - first + 1) {  // a 200 that ignored the Range lands here too

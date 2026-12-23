@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.7 (2026-12-22)
+## 1.0.7 (2026-12-23)
 
 ### NEW
 - **Save Logs** in Settings, under "Report a problem": puts the app's two logs in Documents/BBMusic, to
@@ -8,8 +8,14 @@
   account's name, photo and sign-in code are blanked, and nothing is sent by itself.
 
 ### FIXED
+- Songs that stopped after about a minute ("http 403", or "sabr: segment 7: not received"). YouTube
+  gives each start of the app an anonymous id, and with about one id in three it cut every song short.
+  The app now asks in a way that is not cut, and takes another id if it still happens. The change made
+  for this in 1.0.6 did not help and is gone.
+- "Download" (copying into Music) recovers from the same refusal.
 - When YouTube asks the app to start a song's stream again (SABR's reload request), the app now answers
   with the token it was given, instead of giving the song up.
+- The log names the app's real version.
 
 ## 1.0.6 (2026-12-19)
 

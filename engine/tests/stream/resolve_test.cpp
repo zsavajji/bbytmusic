@@ -54,7 +54,7 @@ static void fixture() {
     CHECK_EQ(si.sabr_url, "https://example.invalid/videoplayback?sabr=1&expire=0");
     CHECK_EQ(si.ustreamer_config, "CgQIARAC");
     CHECK_EQ(si.user_agent, std::string(visionos.user_agent));
-    CHECK_EQ(si.client_version, "1.02");
+    CHECK_EQ(si.client_version, "0.1");
     CHECK_EQ(si.client_id, 101);
     CHECK(si.loudness_db > 0.97 && si.loudness_db < 0.99);
 }

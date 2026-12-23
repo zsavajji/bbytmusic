@@ -5,6 +5,10 @@
 
 namespace bbm {
 
+namespace {
+constexpr int kRefusedTries = 4;   // visitor ids tried for one segment; about a third are refused at worst
+}
+
 CachedSource::CachedSource(SegmentCache &cache, std::string video_id, Inner inner)
     : cache_(cache), id_(std::move(video_id)), make_(std::move(inner)) {}
 
@@ -14,13 +18,15 @@ CachedSource::~CachedSource() {
 
 bool CachedSource::open_inner(std::string &err) {
     if (open_once(err)) return true;
-    if (cancelled_ || !has_reload_token(id_)) return false;
-    log_warn("cache: " + id_ + ": " + err + "; resolving again with its token");
+    const bool reload = has_reload_token(id_);
+    if (cancelled_ || !(reload || refused_)) return false;
+    log_warn("cache: " + id_ + ": " + err + "; resolving again" + (reload ? " with its token" : ""));
     err.clear();
     return open_once(err);
 }
 
 bool CachedSource::open_once(std::string &err) {
+    refused_ = false;
     StreamInfo info;
     std::unique_ptr<Source> src = make_(info, err);
     if (!src) {
@@ -35,6 +41,7 @@ bool CachedSource::open_once(std::string &err) {
     cache_.fetches++;
     if (cancelled_ || !raw->open(err) || cancelled_) {
         if (err.empty()) err = "cancelled";
+        refused_ = raw->refused();
         std::lock_guard<std::mutex> lk(m_);
         inner_.reset();
         return false;
@@ -119,10 +126,12 @@ bool CachedSource::read(int index, Segment &out, std::string &err) {
     if (!inner_ && !open_inner(err)) return false;
     cache_.fetches++;
     Segment seg;
-    if (!inner_->read(index, seg, err)) {   // a failed read is not kept
+    for (int tries = 1; !inner_->read(index, seg, err); tries++) {   // a failed read is not kept
         if (cancelled_) return false;
         // A stream's url lasts some hours and a pause can last longer: ask for the stream again,
-        // once, before giving the track up. (A dead network fails here a second time.)
+        // once, before giving the track up. (A dead network fails here a second time.) A refused url
+        // comes back with another visitor id, which may be refused as well: a few of those.
+        if (tries >= (inner_->refused() ? kRefusedTries : 2)) return false;
         log_warn("cache: " + key_ + ": " + err + "; resolving again");
         {
             std::lock_guard<std::mutex> lk(m_);
@@ -131,7 +140,6 @@ bool CachedSource::read(int index, Segment &out, std::string &err) {
         err.clear();
         if (!open_inner(err)) return false;
         cache_.fetches++;
-        if (!inner_->read(index, seg, err)) return false;
     }
     if (int64_t(seg.bytes.size()) == r.size) cache_.put_segment(key_, index, seg.bytes);
     out = std::move(seg);

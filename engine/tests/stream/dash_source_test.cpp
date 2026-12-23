@@ -1,7 +1,6 @@
 // DashSource and make_source against a fake server holding a synthetic WebM file.
 #include "check.h"
 #include "stream/dash_source.h"
-#include "stream/fallback_source.h"
 #include "stream/sabr_source.h"
 #include "stream/webm_fixture.h"
 
@@ -86,6 +85,10 @@ int main() {
         DashSource src(bad.info(), bad.sender());
         CHECK(!src.open(err));
         CHECK(err.find("http 403") != std::string::npos);
+        CHECK(src.refused());
+        bad.status = 500;
+        CHECK(!src.open(err));
+        CHECK(!src.refused());
     }
     {
         FakeDash bad;  // a 200 with the whole file instead of the range
@@ -117,11 +120,22 @@ int main() {
         DashSource src(si, fake.sender());
         CHECK(!src.open(err));
     }
-    // make_source: the url (with SABR behind it) by default, SABR when asked for or when there is no url
+    {
+        StreamInfo si;
+        si.client = "VISIONOS";
+        si.client_version = "0.1";
+        si.url = "https://rr1---sn-x.googlevideo.com/videoplayback?expire=1&ip=2001%3Adb8%3A%3A1&itag=251";
+        CHECK_EQ(DashSource::describe(si), "VISIONOS 0.1, rr1---sn-x.googlevideo.com, ipv6");
+        si.url = "https://rr1---sn-x.googlevideo.com/videoplayback?ip=192.0.2.7";
+        CHECK_EQ(DashSource::describe(si), "VISIONOS 0.1, rr1---sn-x.googlevideo.com, ipv4");
+        si.url = "";
+        CHECK_EQ(DashSource::describe(si), "VISIONOS 0.1, ?, no ip");
+    }
+    // make_source: the url by default, SABR when asked for or when there is no url
     StreamInfo both = fake.info();
     both.sabr_url = "https://example.invalid/sabr";
     both.ustreamer_config = "AAEC";
-    CHECK(dynamic_cast<FallbackSource *>(make_source(both).get()) != nullptr);
+    CHECK(dynamic_cast<DashSource *>(make_source(both).get()) != nullptr);
     CHECK(dynamic_cast<SabrSource *>(make_source(both, true).get()) != nullptr);
     StreamInfo sabr_only = both;
     sabr_only.url.clear();

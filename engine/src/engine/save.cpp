@@ -62,8 +62,10 @@ bool make_dirs(const std::string &path, std::string &err) {
 }
 
 // The track's itag 140 file, whole, in 1 MiB ranges with the client's User-Agent (as DashSource reads).
-bool fetch_aac(Http &http, const std::string &id, const std::atomic<bool> *cancel, std::vector<uint8_t> &file,
-               int64_t &duration_ms, std::string &err) {
+// refused: YouTube answered 403, and the next try gets another visitor id.
+bool fetch_aac_once(Http &http, const std::string &id, const std::atomic<bool> *cancel, std::vector<uint8_t> &file,
+                    int64_t &duration_ms, bool &refused, std::string &err) {
+    refused = false;
     StreamInfo si;
     if (!resolve(id, si, err, Want::Aac)) return false;
     if (si.content_length <= 0 || si.content_length > kMaxFile) {
@@ -85,6 +87,8 @@ bool fetch_aac(Http &http, const std::string &id, const std::atomic<bool> *cance
         const std::string what = "aac: bytes " + std::to_string(first) + "-" + std::to_string(last) + ": ";
         if (!r.error.empty() || (r.status != 206 && r.status != 200) || int64_t(r.body.size()) != last - first + 1) {
             err = what + (!r.error.empty() ? r.error : "http " + std::to_string(r.status) + ", " + std::to_string(r.body.size()) + " bytes");
+            refused = r.error.empty() && r.status == 403;
+            if (refused) drop_visitor_data(si.visitor);
             return false;
         }
         file.insert(file.end(), r.body.begin(), r.body.end());
@@ -95,6 +99,17 @@ bool fetch_aac(Http &http, const std::string &id, const std::atomic<bool> *cance
     }
     duration_ms = si.duration_ms;
     return true;
+}
+
+bool fetch_aac(Http &http, const std::string &id, const std::atomic<bool> *cancel, std::vector<uint8_t> &file,
+               int64_t &duration_ms, std::string &err) {
+    bool refused = false;
+    for (int tries = 1;; tries++) {
+        err.clear();
+        if (fetch_aac_once(http, id, cancel, file, duration_ms, refused, err)) return true;
+        if (!refused || tries >= 4 || (cancel && *cancel)) return false;
+        log_warn("save: " + id + ": " + err + "; again with another visitor id");
+    }
 }
 
 // The cover as a JPEG, or nothing: a failure only loses the cover.

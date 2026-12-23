@@ -15,6 +15,7 @@ struct StreamInfo {               // what resolve() learned from /player
     std::string url;                     // direct url, "" if the client gave none
     std::string sabr_url, ustreamer_config;   // "" if no SABR
     std::string user_agent, client_version; int client_id = 0;
+    std::string visitor;                 // the visitor data /player was asked with
     double loudness_db = 0;
 };
 
@@ -30,12 +31,12 @@ public:
     virtual int segment_at(int64_t ms) const = 0;            // the segment that holds ms
     virtual bool read(int index, Segment &out, std::string &err) = 0;   // blocks; any index, any order
     virtual void cancel() = 0;                               // from another thread: unblocks read()
+    virtual bool refused() const { return false; }           // the last failure was YouTube refusing the url (403)
 };
 // init() + read(0) + read(1) + … is the same file whichever Source gave it (gate 0.2).
 
-// The direct url when the StreamInfo has one, falling back to its SABR url if the url is refused (403);
-// SABR at once if prefer_sabr, if there is no url, or if urls were refused within the last hour; nullptr if
-// it has neither. Not opened yet.
+// The direct url when the StreamInfo has one, else its SABR url (SABR first if prefer_sabr); nullptr if it
+// has neither. Not opened yet.
 std::unique_ptr<Source> make_source(const StreamInfo &info, bool prefer_sabr = false);
 
 }  // namespace bbm
